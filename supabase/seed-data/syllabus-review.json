@@ -1,0 +1,2842 @@
+[
+  {
+    "code": "G10-T01",
+    "parentCode": null,
+    "order": 1,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Perimeter",
+    "si": "පරිමිතයි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T02",
+    "parentCode": null,
+    "order": 2,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Square Root",
+    "si": "වර්ගමූලය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T03",
+    "parentCode": null,
+    "order": 3,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Fractions",
+    "si": "භාග",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T04",
+    "parentCode": null,
+    "order": 4,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Binomial Expressions",
+    "si": "ද්වි පද ප්‍රකාශන",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T05",
+    "parentCode": null,
+    "order": 5,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Triangle Congruence",
+    "si": "තක්‍රි කෝණ අිං ගසාම්‍යය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T06",
+    "parentCode": null,
+    "order": 6,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Area",
+    "si": "වර්ගඵලය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T07",
+    "parentCode": null,
+    "order": 7,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Factors of Quadratic Expressions",
+    "si": "වර්ග ප්‍රකාශනවල සාධක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T08",
+    "parentCode": null,
+    "order": 8,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Triangles I",
+    "si": "තක්‍රි කෝණ I",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T09",
+    "parentCode": null,
+    "order": 9,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Triangles II",
+    "si": "තක්‍රි කෝණ II",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T10",
+    "parentCode": null,
+    "order": 10,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Inverse Proportion",
+    "si": "ප්‍රතිකලෝම ්‍සම්‍ානුපාත",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T11",
+    "parentCode": null,
+    "order": 11,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Data Representation",
+    "si": "දත්ත නිරූපණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T12",
+    "parentCode": null,
+    "order": 12,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Least Common Multiple of Algebraic Expressions",
+    "si": "වීජයී ප්‍රකාශනවල කුඩාම්‍ කපාදු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T13",
+    "parentCode": null,
+    "order": 13,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Algebraic Fractions",
+    "si": "වීජයී භාග",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T14",
+    "parentCode": null,
+    "order": 14,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Percentage",
+    "si": "ප්‍රතිශත",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T15",
+    "parentCode": null,
+    "order": 15,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Equations",
+    "si": "සමීකරණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T16",
+    "parentCode": null,
+    "order": 16,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Parallelograms I",
+    "si": "සම්‍ාන්තරාස්‍ර I",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T17",
+    "parentCode": null,
+    "order": 17,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Parallelograms II",
+    "si": "සම්‍ාන්තරාස්‍ර II",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T18",
+    "parentCode": null,
+    "order": 18,
+    "sourcePage": 6,
+    "textbook": "G10 Part I",
+    "en": "Sets",
+    "si": "කුලක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T19",
+    "parentCode": null,
+    "order": 19,
+    "sourcePage": 6,
+    "textbook": "G10 Part II",
+    "en": "Logarithms I",
+    "si": "ලඝුගණක I",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T20",
+    "parentCode": null,
+    "order": 20,
+    "sourcePage": 6,
+    "textbook": "G10 Part II",
+    "en": "Logarithms II",
+    "si": "ලඝුගණක II",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T21",
+    "parentCode": null,
+    "order": 21,
+    "sourcePage": 6,
+    "textbook": "G10 Part II",
+    "en": "Graphs",
+    "si": "ප්‍රස්තාර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T22",
+    "parentCode": null,
+    "order": 22,
+    "sourcePage": 6,
+    "textbook": "G10 Part II",
+    "en": "Rate",
+    "si": "ශීඝ්‍රතාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T23",
+    "parentCode": null,
+    "order": 23,
+    "sourcePage": 6,
+    "textbook": "G10 Part II",
+    "en": "Formulae",
+    "si": "සතූ ්‍ර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T24",
+    "parentCode": null,
+    "order": 24,
+    "sourcePage": 6,
+    "textbook": "G10 Part II",
+    "en": "Arithmetic Progressions",
+    "si": "සම්‍ාන්තර කේඪි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T25",
+    "parentCode": null,
+    "order": 25,
+    "sourcePage": 6,
+    "textbook": "G10 Part II",
+    "en": "Algebraic Inequalities",
+    "si": "වීජයී අසම්‍ානතා",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T26",
+    "parentCode": null,
+    "order": 26,
+    "sourcePage": 7,
+    "textbook": "G10 Part II",
+    "en": "Frequency Distribution",
+    "si": "සිං ඛ්‍යාත වයාප්ත",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T27",
+    "parentCode": null,
+    "order": 27,
+    "sourcePage": 7,
+    "textbook": "G10 Part II",
+    "en": "Chords of a Circle",
+    "si": "වෘත්තයක ජ්‍යා",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28",
+    "parentCode": null,
+    "order": 28,
+    "sourcePage": 7,
+    "textbook": "G10 Part II",
+    "en": "Constructions",
+    "si": "නිර්ම්‍ාණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T29",
+    "parentCode": null,
+    "order": 29,
+    "sourcePage": 7,
+    "textbook": "G10 Part II",
+    "en": "Surface Area and Volume",
+    "si": "පෘෂ්ඨ වර්ගඵලය හා පරිම්‍ාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T30",
+    "parentCode": null,
+    "order": 30,
+    "sourcePage": 7,
+    "textbook": "G10 Part II",
+    "en": "Probability",
+    "si": "සම්භාි තාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T31",
+    "parentCode": null,
+    "order": 31,
+    "sourcePage": 7,
+    "textbook": "G10 Part II",
+    "en": "Angles in a Circle",
+    "si": "වෘත්තයක කකෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T32",
+    "parentCode": null,
+    "order": 32,
+    "sourcePage": 7,
+    "textbook": "G10 Part II",
+    "en": "Scale Diagrams",
+    "si": "පරිම්‍ාණ රූප",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T01",
+    "parentCode": null,
+    "order": 1,
+    "sourcePage": 7,
+    "textbook": "G11 Part I",
+    "en": "Real Numbers",
+    "si": "තාත්ි ක සිං ඛ්‍යා",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T02",
+    "parentCode": null,
+    "order": 2,
+    "sourcePage": 7,
+    "textbook": "G11 Part I",
+    "en": "Indices and Logarithms I",
+    "si": "දර්ශක හා ලඝුගණක I",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T03",
+    "parentCode": null,
+    "order": 3,
+    "sourcePage": 7,
+    "textbook": "G11 Part I",
+    "en": "Indices and Logarithms II",
+    "si": "දර්ශක හා ලඝුගණක II",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T04",
+    "parentCode": null,
+    "order": 4,
+    "sourcePage": 7,
+    "textbook": "G11 Part I",
+    "en": "Surface Area of Solids",
+    "si": "ඝන වස්ු වල පෘෂ්ඨ වර්ගඵලය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T05",
+    "parentCode": null,
+    "order": 5,
+    "sourcePage": 7,
+    "textbook": "G11 Part I",
+    "en": "Volume of Solids",
+    "si": "ඝන වස්ු වල පරිම්‍ාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T06",
+    "parentCode": null,
+    "order": 6,
+    "sourcePage": 7,
+    "textbook": "G11 Part I",
+    "en": "Binomial Expressions",
+    "si": "ද්වි පද ප්‍රකාශන",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T07",
+    "parentCode": null,
+    "order": 7,
+    "sourcePage": 7,
+    "textbook": "G11 Part I",
+    "en": "Algebraic Fractions",
+    "si": "වීජයී භාග",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T08",
+    "parentCode": null,
+    "order": 8,
+    "sourcePage": 7,
+    "textbook": "G11 Part I",
+    "en": "Area of Plane Figures between Parallel Lines",
+    "si": "සම්‍ාන්තර කර්ඛ්‍ා අතර තල රූපවල",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T09",
+    "parentCode": null,
+    "order": 9,
+    "sourcePage": 7,
+    "textbook": "G11 Part II",
+    "en": "Percentages",
+    "si": "ප්‍රතිශත",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T10",
+    "parentCode": null,
+    "order": 10,
+    "sourcePage": 7,
+    "textbook": "G11 Part II",
+    "en": "Share Market",
+    "si": "කකාටස් කවකෙඳකපාෙ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T11",
+    "parentCode": null,
+    "order": 11,
+    "sourcePage": 7,
+    "textbook": "G11 Part II",
+    "en": "Midpoint Theorem",
+    "si": "මධ්‍ ය ලක්ෂ්‍ය ප්‍රකම්යය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T12",
+    "parentCode": null,
+    "order": 12,
+    "sourcePage": 7,
+    "textbook": "G11 Part II",
+    "en": "Graphs",
+    "si": "ප්‍රස්තාර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T13",
+    "parentCode": null,
+    "order": 13,
+    "sourcePage": 7,
+    "textbook": "G11 Part II",
+    "en": "Equations",
+    "si": "සමීකරණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T14",
+    "parentCode": null,
+    "order": 14,
+    "sourcePage": 7,
+    "textbook": "G11 Part II",
+    "en": "Equiangular Triangles",
+    "si": "සම්‍කකෝණකි තක්‍රි කෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T15",
+    "parentCode": null,
+    "order": 15,
+    "sourcePage": 7,
+    "textbook": "G11 Part II",
+    "en": "Data Representation and Interpretation",
+    "si": "දත්ත නිරූපණය හා අර්ථකථනය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T16",
+    "parentCode": null,
+    "order": 16,
+    "sourcePage": 7,
+    "textbook": "G11 Part II",
+    "en": "Geometric Progressions",
+    "si": "ගුකණෝත්තර කේඪි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T17",
+    "parentCode": null,
+    "order": 17,
+    "sourcePage": 7,
+    "textbook": "G11 Part III",
+    "en": "Pythagoras Theorem",
+    "si": "පයිතගරස් ප්‍රකම්යය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T18",
+    "parentCode": null,
+    "order": 18,
+    "sourcePage": 7,
+    "textbook": "G11 Part III",
+    "en": "Trigonometry",
+    "si": "තක්‍රි කෝණමති ිය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T19",
+    "parentCode": null,
+    "order": 19,
+    "sourcePage": 7,
+    "textbook": "G11 Part III",
+    "en": "Matrices",
+    "si": "නයාස",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T20",
+    "parentCode": null,
+    "order": 20,
+    "sourcePage": 7,
+    "textbook": "G11 Part III",
+    "en": "Inequalities",
+    "si": "අසම්‍ානතා",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T21",
+    "parentCode": null,
+    "order": 21,
+    "sourcePage": 7,
+    "textbook": "G11 Part III",
+    "en": "Cyclic Quadrilaterals",
+    "si": "වෘත්ත චු රස්‍ර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T22",
+    "parentCode": null,
+    "order": 22,
+    "sourcePage": 7,
+    "textbook": "G11 Part III",
+    "en": "Tangents",
+    "si": "ස්පර්ශක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T23",
+    "parentCode": null,
+    "order": 23,
+    "sourcePage": 8,
+    "textbook": "G11 Part III",
+    "en": "Constructions",
+    "si": "නිර්ම්‍ාණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T24",
+    "parentCode": null,
+    "order": 24,
+    "sourcePage": 8,
+    "textbook": "G11 Part III",
+    "en": "Sets",
+    "si": "කුලක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T25",
+    "parentCode": null,
+    "order": 25,
+    "sourcePage": 8,
+    "textbook": "G11 Part III",
+    "en": "Probability",
+    "si": "සම්භාි තාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T01-S01",
+    "parentCode": "G10-T01",
+    "order": 1,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "Perimeter of Plane Figures",
+    "si": "තල රපූ වල පරිමිතිය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T01-S02",
+    "parentCode": "G10-T01",
+    "order": 2,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "finding the area length of a sector of a circle",
+    "si": "වෘත්තයක කක්ෂ්න්ි ක ඛණ්‍ ඩ් යක චාප දගි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T01-S03",
+    "parentCode": "G10-T01",
+    "order": 3,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "finding the perimeter of a sector of a circle",
+    "si": "වෘත්තයක කක්ෂ්න්ි ක ඛණ්‍ ඩ් යක පරිමිතිය කසවීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T01-S04",
+    "parentCode": "G10-T01",
+    "order": 4,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "the perimeter of plane figures containing sectors of circles",
+    "si": "වෘත්ත කක්ෂ්න්ි ක ඛණ්‍ ඩ් අඩිංගු තල",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T02-S01",
+    "parentCode": "G10-T02",
+    "order": 1,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "the sequence root of a positive number",
+    "si": "ධන සිංඛය්‍ ාවක වර්ගමලූ ය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T02-S02",
+    "parentCode": "G10-T02",
+    "order": 2,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "the division method",
+    "si": "කෙදකී ම් ක්‍රම්‍කයන ්වර්ගමලූ ය කසවීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T02-S03",
+    "parentCode": "G10-T02",
+    "order": 3,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "using the square roots of numbers to solve problems",
+    "si": "ගැටලු ි සඳීම්‍ සඳහා වර්ගමලූ භාි තය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T03-S01",
+    "parentCode": "G10-T03",
+    "order": 1,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "applications of fractions",
+    "si": "භාගවල කයදමී ්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T03-S02",
+    "parentCode": "G10-T03",
+    "order": 2,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "further applications of fractions",
+    "si": "භාගවල වැඩදි රු කයදමී ්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T04-S01",
+    "parentCode": "G10-T04",
+    "order": 1,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "product of two binomial expressions",
+    "si": "ද්වි පද ප්‍රකාශන කදකක ගුණිතය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T04-S02",
+    "parentCode": "G10-T04",
+    "order": 2,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "square of binomial expressions",
+    "si": "ද්වි පද ප්‍රකාශනයක වර්ගය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T05-S01",
+    "parentCode": "G10-T05",
+    "order": 1,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "congruence of two plane figures",
+    "si": "තල රපූ කදකක අිංගසාම්‍යය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T05-S02",
+    "parentCode": "G10-T05",
+    "order": 2,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "congruence of two triangles",
+    "si": "තක්‍රි කෝණ කදකක අිංගසාම්‍යය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T06-S01",
+    "parentCode": "G10-T06",
+    "order": 1,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "areas of plane figures",
+    "si": "තල රපූ වල වර්ගඵලය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T06-S02",
+    "parentCode": "G10-T06",
+    "order": 2,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "area of a sector of a circle",
+    "si": "වෘත්තයක කක්ෂ්න්ි ක ඛණ්‍ ඩ් යක වර්ගඵලය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T06-S03",
+    "parentCode": "G10-T06",
+    "order": 3,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "plane figures containing sectors of circle",
+    "si": "වෘත්ත කක්ෂ්න්ි ක ඛණ්‍ ඩ් අඩිංගු තල",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T07-S01",
+    "parentCode": "G10-T07",
+    "order": 1,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "factors of trinomial quadric expressions",
+    "si": "තප්‍රි ද වර්ග ප්‍රකාශනවල සාධක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T07-S02",
+    "parentCode": "G10-T07",
+    "order": 2,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "the factors of trinomial quadric",
+    "si": "තප්‍රි ද වර්ග ප්‍රකාශනවල සාධක - වැඩදි රු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T07-S03",
+    "parentCode": "G10-T07",
+    "order": 3,
+    "sourcePage": 8,
+    "textbook": "G10 Part I",
+    "en": "the factors of expressions which are in the form of the difference of two squares",
+    "si": "වර්ග කදකක අන්තරය ආකාරකේ ප්‍රකාශනවල සාධක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T07-S04",
+    "parentCode": "G10-T07",
+    "order": 4,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "factors of the difference of two squares",
+    "si": "වර්ග කදකක අන්තරකේ සාධක - වැඩදි රු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T08-S01",
+    "parentCode": "G10-T08",
+    "order": 1,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "the interior and exterior angles of a triangle",
+    "si": "තක්‍රි කෝණයක අභයනත් ර හා ොහිර කකෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T08-S02",
+    "parentCode": "G10-T08",
+    "order": 2,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "the formal proof and applications of the theorem that the exterior angle formed when a side of a triangle is produces is equal to the sum of the two interior opposite angles",
+    "si": "තක්‍රි කෝණයක පැත්තක්ෂ් දකි ්ෂ් කෙ ි ට",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T08-S03",
+    "parentCode": "G10-T08",
+    "order": 3,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "theorem related to the interior angles of a triangle",
+    "si": "තක්‍රි කෝණයක අභයනත් ර කකෝණ සම්ෙන්ධ ප්‍රකම්යය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T08-S04",
+    "parentCode": "G10-T08",
+    "order": 4,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "formal proof and applications of the theorem that the sum of the interior angles of a triangle is 180.",
+    "si": "තක්‍රි කෝණයක අභයනත් ර කකෝණ කන්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T09-S01",
+    "parentCode": "G10-T09",
+    "order": 1,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "Isosceles triangles",
+    "si": "සම්‍ද්වි පාද තක්‍රි කෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T09-S02",
+    "parentCode": "G10-T09",
+    "order": 2,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "the formal proof of the theorem on",
+    "si": "සම්‍ද්වි පාද තක්‍රි කෝණ ප්‍රකම්යකේ ි ධිම්‍ත් සාධනය හා කයදමී ්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T09-S03",
+    "parentCode": "G10-T09",
+    "order": 3,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "the converse of the theorem on isosceles triangles",
+    "si": "සම්‍ද්වි පාද තක්‍රි කෝණ ප්‍රකම්යකේ ි කලෝම්‍ය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T10-S01",
+    "parentCode": "G10-T10",
+    "order": 1,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "ratios",
+    "si": "අනුපාත",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T10-S02",
+    "parentCode": "G10-T10",
+    "order": 2,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "inverse proportions",
+    "si": "ප්‍රතිකලෝම්‍ සම්‍ානුපාත",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T10-S03",
+    "parentCode": "G10-T10",
+    "order": 3,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "representing inverse proportions algebraically",
+    "si": "ප්‍රතිකලෝම්‍ සම්‍ානුපාතය වීජයී ව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T11-S01",
+    "parentCode": "G10-T11",
+    "order": 1,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "representing data in pie charts",
+    "si": "දත්ත වෘත්ත ප්‍රසත් ාරයක නිරපූ ණය කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T11-S02",
+    "parentCode": "G10-T11",
+    "order": 2,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "extracting information form a pie chart",
+    "si": "වෘත්ත ප්‍රසත් ාරයකින් කතාරු රු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T12-S01",
+    "parentCode": "G10-T12",
+    "order": 1,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "finding the least common multiple of numbers",
+    "si": "සිංඛය්‍ ාවල කුඩාම්‍ කපාද ුගුණාකාරය කසවීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T12-S02",
+    "parentCode": "G10-T12",
+    "order": 2,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "finding the least common multiple of algebraic terms",
+    "si": "වීජයී පදවල කුඩාම්‍ කපාද ුගුණාකාරය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T12-S03",
+    "parentCode": "G10-T12",
+    "order": 3,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "finding the least common multiple of algebraic expressions which include binomial expressions",
+    "si": "ද්වි පද ප්‍රකාශන අඩිංගු වීජීය ප්‍රකාශනවල කුඩාම්‍ කපාද ුගුණාකාරය කසවීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T12-S04",
+    "parentCode": "G10-T12",
+    "order": 4,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "finding the least common multiple of algebraic expressions, described further",
+    "si": "වීජයී ප්‍රකාශනවල කුඩාම්‍ කපාදු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T13-S01",
+    "parentCode": "G10-T13",
+    "order": 1,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "simplifying fractions with unequal algebraic terms in the denominator",
+    "si": "හරකේ අසම්‍ාන වීජයී පද ඇත ිභාග සරල කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T13-S02",
+    "parentCode": "G10-T13",
+    "order": 2,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "simplifying algebraic fractions with",
+    "si": "හරවල අසම්‍ාන ද්වි පද ප්‍රකාශන ඇති වීජයී භාග සරල කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T14-S01",
+    "parentCode": "G10-T14",
+    "order": 1,
+    "sourcePage": 9,
+    "textbook": "G10 Part I",
+    "en": "taxes",
+    "si": "ෙදු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T14-S02",
+    "parentCode": "G10-T14",
+    "order": 2,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "customs duty",
+    "si": "තරී ුෙදු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T14-S03",
+    "parentCode": "G10-T14",
+    "order": 3,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "income tax",
+    "si": "ආදායම් ෙදු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T14-S04",
+    "parentCode": "G10-T14",
+    "order": 4,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "value added tax (VAT)",
+    "si": "එකු කෙ අගය ම්‍ත ෙදද්ව (VAT)",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T14-S05",
+    "parentCode": "G10-T14",
+    "order": 5,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "interest (simple interest)",
+    "si": "කපාලිය (සරල කපාලිය)",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T15-S01",
+    "parentCode": "G10-T15",
+    "order": 1,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "solving simple equations described",
+    "si": "සරල සමීකරණ ි සඳීම්‍ - වැඩදි රු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T15-S02",
+    "parentCode": "G10-T15",
+    "order": 2,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "simultaneous equations",
+    "si": "සම්‍ගාමී සමීකරණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T15-S03",
+    "parentCode": "G10-T15",
+    "order": 3,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "quadric equations",
+    "si": "වර්ග සමීකරණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T16-S01",
+    "parentCode": "G10-T16",
+    "order": 1,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "In a parallelogram opposite sides are equal, opposite angles are equal, the area of the parallelogram is bisected by each diagonal",
+    "si": "සම්‍ාන්තරාසය්‍ර ක ප්‍රති රදු ධ්ව පාද සම්‍ාන කේ; ප්‍රති රදු ධ්ව කකෝණ සම්‍ාන කේ; එක්ෂ් එක්ෂ් ි කර්ණය සම්‍ාන්තරාසය්‍ර සම්‍ාන වර්ගඵල ඇත ිතක්‍රි කෝණ කදකකට කෙදයි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T16-S02",
+    "parentCode": "G10-T16",
+    "order": 2,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "in a parallelogram, the diagonals bisect each other",
+    "si": "සම්‍ාන්තරාසය්‍ර ක ි කර්ණ එකිකනක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T17-S01",
+    "parentCode": "G10-T17",
+    "order": 1,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "if the opposite sides of a quadrilateral are equal, then it is a parallelogram",
+    "si": "චු රසය්‍ර ක ප්‍රති රදු ධ්ව පාද සම්‍ාන නම් එය සම්‍ාන්තරාසය්‍ර කි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T17-S02",
+    "parentCode": "G10-T17",
+    "order": 2,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "if the opposite angles of a quadrilateral are equal, then it is parallelogram",
+    "si": "චු රසය්‍ර ක ප්‍රති රදු ධ්ව කකෝණ සම්‍ාන",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T17-S03",
+    "parentCode": "G10-T17",
+    "order": 3,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "in a quadrilateral, if a pair of opposite sides is equal and parallel, then the quadrilateral is a parallelogram",
+    "si": "චු රසය්‍ර ක ප්‍රති රදු ධ්ව පාද යුගලයක පාද කදක සම්‍ාන හා සම්‍ාන්තර නම් එය සම්‍ාන්තරාසය්‍ර කි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T17-S04",
+    "parentCode": "G10-T17",
+    "order": 4,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "parallelograms with special properties (rectangle, square, rhombus)",
+    "si": "කේ‍ ගුණ සහිත සම්‍ාන්තරාස ්‍ර-",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T18-S01",
+    "parentCode": "G10-T18",
+    "order": 1,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "set builder methos",
+    "si": "කුලක නිර්ම්‍ාණ ක්‍රම්‍ය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T18-S02",
+    "parentCode": "G10-T18",
+    "order": 2,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "regions in a Venn diagram",
+    "si": "කවන ්රපූ යක ප්‍රකදශ්ව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T18-S03",
+    "parentCode": "G10-T18",
+    "order": 3,
+    "sourcePage": 10,
+    "textbook": "G10 Part I",
+    "en": "relationship between the numbers of elements in two sets",
+    "si": "කුලක කදකක අවයව සිංඛය්‍ ා අතර සම්ෙන්ධතාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T19-S01",
+    "parentCode": "G10-T19",
+    "order": 1,
+    "sourcePage": 10,
+    "textbook": "G10 Part II",
+    "en": "indices",
+    "si": "දර්ශක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T19-S02",
+    "parentCode": "G10-T19",
+    "order": 2,
+    "sourcePage": 10,
+    "textbook": "G10 Part II",
+    "en": "logarithms",
+    "si": "ලඝුගණක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T19-S03",
+    "parentCode": "G10-T19",
+    "order": 3,
+    "sourcePage": 10,
+    "textbook": "G10 Part II",
+    "en": "laws of logarithms",
+    "si": "ලඝුගණක නතී ි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T20-S01",
+    "parentCode": "G10-T20",
+    "order": 1,
+    "sourcePage": 10,
+    "textbook": "G10 Part II",
+    "en": "logarithms table",
+    "si": "ලඝුගණක වගවු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T20-S02",
+    "parentCode": "G10-T20",
+    "order": 2,
+    "sourcePage": 10,
+    "textbook": "G10 Part II",
+    "en": "the logarithm of a number with up to",
+    "si": "1 හා 10 අතර පහි ිටි, උපරිම්‍ දශම්‍සථ් ාන කදකක්ෂ් ඇත ිසිංඛය්‍ ාවක ලඝුගණකය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T20-S03",
+    "parentCode": "G10-T20",
+    "order": 3,
+    "sourcePage": 10,
+    "textbook": "G10 Part II",
+    "en": "the logarithm of a number with up to three decimal places lying between 1 and 10",
+    "si": "1 හා 10 අතර පහි ිටි, උපරිම්‍ දශම්‍සථ් ාන නක්ෂ් ඇත ිසිංඛය්‍ ාවක ලඝුගණකය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T20-S04",
+    "parentCode": "G10-T20",
+    "order": 4,
+    "sourcePage": 10,
+    "textbook": "G10 Part II",
+    "en": "antilogarithm",
+    "si": "ප්‍රතිලඝුගණකය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T20-S05",
+    "parentCode": "G10-T20",
+    "order": 5,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "multiplying and dividing numbers greater than 1 using the logarithms table",
+    "si": "ලඝුගණක වගවු භාි තකයන ්1 ට වැඩි සිංඛය්‍ ා ගුණ කිරීම්‍ හා කෙදමී ්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T20-S06",
+    "parentCode": "G10-T20",
+    "order": 6,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "the calculator",
+    "si": "ගණක යන්තය්‍ර භාි තය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T21-S01",
+    "parentCode": "G10-T21",
+    "order": 1,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "geometrical description of the gradient of a straight line",
+    "si": "සරල කර්ඛා්‍වක අනුක්‍රම්‍ණකේ ජය්‍ ාමිතික අර්ථය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T21-S02",
+    "parentCode": "G10-T21",
+    "order": 2,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "finding the equation of a straight line when the intercept of its graph and the coordinates of a point on the graph are given",
+    "si": "ප්‍රසත් ාරකේ අන්තඃඛණ්‍ ්ඩය සහ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T21-S03",
+    "parentCode": "G10-T21",
+    "order": 3,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "finding the equation of a straight line which passes through two given points",
+    "si": "ද ීඇත ිලක්ෂ්‍ය කදකක්ෂ් හරහා යන සරල කර්ඛා්‍කේ සමීකරණය කසවීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T21-S04",
+    "parentCode": "G10-T21",
+    "order": 4,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "graph of functions of the form y=ax^2",
+    "si": "y = ax² ආකාරකේ ශත්‍රි වල ප්‍රසත් ාර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T21-S05",
+    "parentCode": "G10-T21",
+    "order": 5,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "graph of a function of the form y=ax^2+b",
+    "si": "y = ax² + b ආකාරකේ ශත්‍රි යක ප්‍රසත් ාරය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T21-S06",
+    "parentCode": "G10-T21",
+    "order": 6,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "finding the interval of values of x corresponding to an interval of values of y, for a function of the form y=ax^2+b",
+    "si": "y = ax² + b ශත්‍රි යක y අගයන්කේ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T21-S07",
+    "parentCode": "G10-T21",
+    "order": 7,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "vertical displacement of graphs of functions of the form y=ax^2+b",
+    "si": "y = ax² + b ආකාරකේ ශත්‍රි ප්‍රසත් ාරවල සරස ්ි සථ් ාපනය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T22-S01",
+    "parentCode": "G10-T22",
+    "order": 1,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "speed",
+    "si": "කේගය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T22-S02",
+    "parentCode": "G10-T22",
+    "order": 2,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "average speed",
+    "si": "සාම්‍ානය කේගය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T22-S03",
+    "parentCode": "G10-T22",
+    "order": 3,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "distance-time graphs",
+    "si": "දරු -කාල ප්‍රසත් ාර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T22-S04",
+    "parentCode": "G10-T22",
+    "order": 4,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "volume and time",
+    "si": "පරිම්‍ාව හා කාලය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T23-S01",
+    "parentCode": "G10-T23",
+    "order": 1,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "changing the subject of formulae containing squares and square roots",
+    "si": "වර්ග හා වර්ගමලූ අඩිංගු සූතව්‍ර ල උක්ෂ්තය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T23-S02",
+    "parentCode": "G10-T23",
+    "order": 2,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "substitution",
+    "si": "ආකදශ්ව ය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T24-S01",
+    "parentCode": "G10-T24",
+    "order": 1,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "n^th term of an arithmetic progression",
+    "si": "සම්‍ාන්තර කේඪයි ක n වන පදය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T24-S02",
+    "parentCode": "G10-T24",
+    "order": 2,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "sum of the first n terms of an arithmetic progression",
+    "si": "සම්‍ාන්තර කේඪයි ක පෙම ුn පදවල එකු ව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T25-S01",
+    "parentCode": "G10-T25",
+    "order": 1,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "inequalities of the form ax+b><=c",
+    "si": "ax + b ≤ c, ax + b < c, ax + b ≥ c කහෝ ax + b >",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T25-S02",
+    "parentCode": "G10-T25",
+    "order": 2,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "regions represented by inequalities of the form y><= a and x<>=b",
+    "si": "y ≤ a, y ≥ a, x ≤ b කහෝ x ≥ b ආකාරකේ අසම්‍ානතාවලින ්නිරපූ ති ප්‍රකදශ්ව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T25-S03",
+    "parentCode": "G10-T25",
+    "order": 3,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "inequalities of the form y<>=x",
+    "si": "y ≤ x, y < x, y ≥ x කහෝ y > x ආකාරකේ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T26-S01",
+    "parentCode": "G10-T26",
+    "order": 1,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "grouped data",
+    "si": "සමහූ ිත දත්ත",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T26-S02",
+    "parentCode": "G10-T26",
+    "order": 2,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "mid-value of a class interval",
+    "si": "පන්ත ිප්‍රාන්තරයක ම්‍ධය අගය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T26-S03",
+    "parentCode": "G10-T26",
+    "order": 3,
+    "sourcePage": 11,
+    "textbook": "G10 Part II",
+    "en": "clalculating the mean of grouped data",
+    "si": "සමහූ ිත දත්තවල ම්‍ධයනයය ගණනය කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T26-S04",
+    "parentCode": "G10-T26",
+    "order": 4,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "calculating the mean using the assumed mean",
+    "si": "උපකල් ත ම්‍ධයනයය භාි තකයන්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T27-S01",
+    "parentCode": "G10-T27",
+    "order": 1,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "the straight line segment drawn form the centre of a circle to the midpoint of a chord",
+    "si": "වෘත්තයක කක්ෂ්න්රකයන ්ජය්‍ ාවක ම්‍ධය ලක්ෂ්‍යයට ඇඳි කර්ඛා්‍ ඛණ්‍ ඩ් ය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T27-S02",
+    "parentCode": "G10-T27",
+    "order": 2,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "the formal prrof of the theorem that 'the straight line joining the midpoint of a chord of a circle to the centre is perpendicular to the chord'",
+    "si": "වෘත්තයක ජය්‍ ාවක ම්‍ධය ලක්ෂ්‍යය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T27-S03",
+    "parentCode": "G10-T27",
+    "order": 3,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "converse of the theorem and its application",
+    "si": "ප්‍රකම්යකේ ි කලෝම්‍ය හා එහි කයදමී ්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T27-S04",
+    "parentCode": "G10-T27",
+    "order": 4,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "proving riders using the theorem that 'the perpendicular drawn from the centr of a circle to a chord bisects the chord'",
+    "si": "වෘත්තයක කක්ෂ්න්රකයන ්ජය්‍ ාවකට ඇඳි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28-S01",
+    "parentCode": "G10-T28",
+    "order": 1,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "construction of the basis loci",
+    "si": "මලූ ික පථ නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28-S02",
+    "parentCode": "G10-T28",
+    "order": 2,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "constructing the locus of a point moving at a constant distance from a fixed point",
+    "si": "සථ් ාවර ලක්ෂ්‍යයකින ්නියත දරු ක ගම්‍න්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28-S03",
+    "parentCode": "G10-T28",
+    "order": 3,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "constructing the locus of a point moving at an equal distance from two fixed points",
+    "si": "සථ් ාවර ලක්ෂ්‍ය කදකකින ්සම්‍ාන දරු ක ගම්‍න ්කරන ලක්ෂ්‍යයක පථය නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28-S04",
+    "parentCode": "G10-T28",
+    "order": 4,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "constructing the locus of a point moving",
+    "si": "සරල කර්ඛා්‍වකින් නියත දරු ක ගම්‍න් කරන ලක්ෂ්‍යයක පථය නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28-S05",
+    "parentCode": "G10-T28",
+    "order": 5,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "constructing the locus of a point moving at an equal distance from two intersecting straight lines",
+    "si": "කේදනය වන සරල කර්ඛා්‍ කදකකින් සම්‍ාන දරු ක ගම්‍න ්කරන ලක්ෂ්‍යයක පථය නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28-S06",
+    "parentCode": "G10-T28",
+    "order": 6,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "constructing of triangles",
+    "si": "තක්‍රි කෝණ නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28-S07",
+    "parentCode": "G10-T28",
+    "order": 7,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "when the lengths of the three sides of a trangle are given",
+    "si": "පාද කන ්දගි ද ීඇත ිි ට තක්‍රි කෝණයක්ෂ් නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28-S08",
+    "parentCode": "G10-T28",
+    "order": 8,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "when the length of two sides and the magnitude of the included angle are given",
+    "si": "පාද කදකක දගි සහ ඒවා අතර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28-S09",
+    "parentCode": "G10-T28",
+    "order": 9,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "when the magnitude of two angles and the length of a side are given",
+    "si": "කකෝණ කදකක ි ශාලත්වය සහ එක්ෂ් පාදයක දගි ද ීඇත ිි ට තක්‍රි කෝණයක්ෂ් නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T28-S10",
+    "parentCode": "G10-T28",
+    "order": 10,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "constructing a line parallel to a given straight line through an external points",
+    "si": "ද ීඇත ිසරල කර්ඛා්‍වකට ොහිර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T29-S01",
+    "parentCode": "G10-T29",
+    "order": 1,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "the cylinder",
+    "si": "සලින්ඩරය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T29-S02",
+    "parentCode": "G10-T29",
+    "order": 2,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "surface area of a right circular cylinder",
+    "si": "සෘජු වෘත්තාකාර සලින්ඩරයක පෘෂඨ්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T29-S03",
+    "parentCode": "G10-T29",
+    "order": 3,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "prisms",
+    "si": "ප්‍රිසම් ්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T29-S04",
+    "parentCode": "G10-T29",
+    "order": 4,
+    "sourcePage": 12,
+    "textbook": "G10 Part II",
+    "en": "volume of a cylinder",
+    "si": "සලින්ඩරයක පරිම්‍ාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T29-S05",
+    "parentCode": "G10-T29",
+    "order": 5,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "volume of a prism",
+    "si": "ප්‍රිසම් ්‍යක පරිම්‍ාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T30-S01",
+    "parentCode": "G10-T30",
+    "order": 1,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "events",
+    "si": "සදධ්ව ි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T30-S02",
+    "parentCode": "G10-T30",
+    "order": 2,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "equally likely outcomes",
+    "si": "සම්‍කස ්භවය ප්‍රතිඵල",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T30-S03",
+    "parentCode": "G10-T30",
+    "order": 3,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "the intersection and union of two events",
+    "si": "සදධ්ව ි කදකක කේදනය හා කම්ලය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T30-S04",
+    "parentCode": "G10-T30",
+    "order": 4,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "mutually exclusive events",
+    "si": "අකනයෝනය වශකයන ්ෙැහැර සදධ්ව ි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T30-S05",
+    "parentCode": "G10-T30",
+    "order": 5,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "complement of an event",
+    "si": "සදධ්ව ියක අනුපූරකය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T30-S06",
+    "parentCode": "G10-T30",
+    "order": 6,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "representation of the sample space in a grid",
+    "si": "නියැද ිඅවකාශය ජ්‍ාලකයක නිරූපණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T30-S07",
+    "parentCode": "G10-T30",
+    "order": 7,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "independent events",
+    "si": "සව් ායත්ත සදධ්ව ි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T30-S08",
+    "parentCode": "G10-T30",
+    "order": 8,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "tree diagrams",
+    "si": "රකු ්ෂ් සටහන්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T31-S01",
+    "parentCode": "G10-T31",
+    "order": 1,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "angles subtended by an arc at the centre and on the circle",
+    "si": "චාපයකින් කක්ෂ්න්රය ම්‍ත හා වෘත්තය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T31-S02",
+    "parentCode": "G10-T31",
+    "order": 2,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "the relationship between the angles subtended by an arc at the centre and on the circumference of a circle",
+    "si": "චාපයකින් වෘත්තකේ කක්ෂ්න්රය ම්‍ත හා පරිධිය ම්‍ත ආපාතනය වන කකෝණ අතර සම්ෙන්ධතාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T31-S03",
+    "parentCode": "G10-T31",
+    "order": 3,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "formal proof of the theorem",
+    "si": "ප්‍රකම්යකේ ි ධිම්‍ත ්සාධනය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T31-S04",
+    "parentCode": "G10-T31",
+    "order": 4,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "relationship between the angles in the same segments",
+    "si": "එකම්‍ වෘත්ත ඛණ්‍ ඩ් කේ කකෝණ අතර සම්ෙන්ධතාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T31-S05",
+    "parentCode": "G10-T31",
+    "order": 5,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "proving riders using the theorem \"Angles in the same segment of a circle are equal\"",
+    "si": "වෘත්තයක එකම්‍ ඛණ්‍ ඩ් කේ කකෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T31-S06",
+    "parentCode": "G10-T31",
+    "order": 6,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "angles in a semicircle",
+    "si": "අර්ධ වෘත්තයක කකෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T31-S07",
+    "parentCode": "G10-T31",
+    "order": 7,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "proving riders using the theorem \"the angle in a semicircle is a right angle\"",
+    "si": "අර්ධ වෘත්තයක කකෝණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T32-S01",
+    "parentCode": "G10-T32",
+    "order": 1,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "clinometer",
+    "si": "ක්ෂ්ලිකනෝමීටරය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G10-T32-S02",
+    "parentCode": "G10-T32",
+    "order": 2,
+    "sourcePage": 13,
+    "textbook": "G10 Part II",
+    "en": "scale diagrams in a vertical plane",
+    "si": "සරස ්තලයක පරිම්‍ාණ රපූ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T01-S01",
+    "parentCode": "G11-T01",
+    "order": 1,
+    "sourcePage": 13,
+    "textbook": "G11 Part I",
+    "en": "the set of integers",
+    "si": "පූර්ණ සිංඛය්‍ ා කුලකය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T01-S02",
+    "parentCode": "G11-T01",
+    "order": 2,
+    "sourcePage": 13,
+    "textbook": "G11 Part I",
+    "en": "the set of natural numbers",
+    "si": "සව් ාභාි ක සිංඛය්‍ ා කුලකය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T01-S03",
+    "parentCode": "G11-T01",
+    "order": 3,
+    "sourcePage": 13,
+    "textbook": "G11 Part I",
+    "en": "the set of rational numbers",
+    "si": "පරිකම්ය සිංඛය්‍ ා කුලකය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T01-S04",
+    "parentCode": "G11-T01",
+    "order": 4,
+    "sourcePage": 13,
+    "textbook": "G11 Part I",
+    "en": "the set of irrational numbers",
+    "si": "අපරිකම්ය සිංඛය්‍ ා කුලකය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T01-S05",
+    "parentCode": "G11-T01",
+    "order": 5,
+    "sourcePage": 13,
+    "textbook": "G11 Part I",
+    "en": "the set of real numbers",
+    "si": "තාත්ි ක සිංඛය්‍ ා කුලකය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T01-S06",
+    "parentCode": "G11-T01",
+    "order": 6,
+    "sourcePage": 13,
+    "textbook": "G11 Part I",
+    "en": "the decimal representation of a number",
+    "si": "සිංඛය්‍ ාවක දශම්‍ නිරපූ ණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T01-S07",
+    "parentCode": "G11-T01",
+    "order": 7,
+    "sourcePage": 13,
+    "textbook": "G11 Part I",
+    "en": "surds",
+    "si": "කරණි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T02-S01",
+    "parentCode": "G11-T02",
+    "order": 1,
+    "sourcePage": 13,
+    "textbook": "G11 Part I",
+    "en": "fractional indices of a power",
+    "si": "ෙලයක භාගීය දර්ශක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T02-S02",
+    "parentCode": "G11-T02",
+    "order": 2,
+    "sourcePage": 13,
+    "textbook": "G11 Part I",
+    "en": "solving equation with indices",
+    "si": "දර්ශක අඩිංගු සමීකරණ ි සඳීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T02-S03",
+    "parentCode": "G11-T02",
+    "order": 3,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "laws of logarithms",
+    "si": "ලඝුගණක නතී ි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T03-S01",
+    "parentCode": "G11-T03",
+    "order": 1,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "logarithms of decimal numbers less than one",
+    "si": "1 ට අඩු දශම්‍ සිංඛය්‍ ාවල ලඝුගණක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T03-S02",
+    "parentCode": "G11-T03",
+    "order": 2,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "number corresponding to a logarithm",
+    "si": "ලඝුගණකයකට අනුරපූ සිංඛය්‍ ාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T03-S03",
+    "parentCode": "G11-T03",
+    "order": 3,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "addition and subtraction of logarithms with negative characteristics",
+    "si": "ඍණ ලක්ෂ්‍ණ සහිත ලඝුගණක එකු කිරීම්‍ හා අඩු කිරමී ්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T03-S04",
+    "parentCode": "G11-T03",
+    "order": 4,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "simplification of numerical expressions using the table of logarithms",
+    "si": "ලඝුගණක වගවු භාි තකයන්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T03-S05",
+    "parentCode": "G11-T03",
+    "order": 5,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "multiplication and division of a logarithms of a number by a whole number",
+    "si": "සිංඛය්‍ ාවක ලඝුගණකය පූර්ණ සිංඛය්‍ ාවකින් ගුණ කිරීම්‍ හා කෙදමී ්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T03-S06",
+    "parentCode": "G11-T03",
+    "order": 6,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "finding powers and roots of numbers using the table of logarithms",
+    "si": "ලඝුගණක වගවු භාි තකයන ්සිංඛය්‍ ාවල",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T03-S07",
+    "parentCode": "G11-T03",
+    "order": 7,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "simplification of expressions involving powers and roots using the table of logarithms",
+    "si": "ෙල හා මලූ අඩිංගු ප්‍රකාශන ලඝුගණක වගවු භාි තකයන ්සරල කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T03-S08",
+    "parentCode": "G11-T03",
+    "order": 8,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "applications of logarithms",
+    "si": "ලඝුගණකවල කයදමී ්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T03-S09",
+    "parentCode": "G11-T03",
+    "order": 9,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "using a calculator",
+    "si": "ගණක යන්තය්‍ර භාි තය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T04-S01",
+    "parentCode": "G11-T04",
+    "order": 1,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "surface area of a square based right pyramid",
+    "si": "සම්‍චු රස ්‍රපාදයක්ෂ් සහිත සෘජු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T04-S02",
+    "parentCode": "G11-T04",
+    "order": 2,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "surface are of a right circular cone",
+    "si": "සෘජු වෘත්තාකාර කක්ෂ්ු වක පෘෂඨ් වර්ගඵලය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T04-S03",
+    "parentCode": "G11-T04",
+    "order": 3,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "surface area of a sphere",
+    "si": "කගෝලයක පෘෂඨ් වර්ගඵලය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T05-S01",
+    "parentCode": "G11-T05",
+    "order": 1,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "volume of a square based right pyramid",
+    "si": "සම්‍චු රස ්‍රපාදයක්ෂ් සහිත සෘජු පරි මීඩයක පරිම්‍ාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T05-S02",
+    "parentCode": "G11-T05",
+    "order": 2,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "volume of a right circular cone",
+    "si": "සෘජු වෘත්තාකාර කක්ෂ්ු වක පරිම්‍ාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T05-S03",
+    "parentCode": "G11-T05",
+    "order": 3,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "volume of a sphere",
+    "si": "කගෝලයක පරිම්‍ාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T06-S01",
+    "parentCode": "G11-T06",
+    "order": 1,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "cube of a binomial expression",
+    "si": "ද්වි පද ප්‍රකාශනයක ඝනය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T07-S01",
+    "parentCode": "G11-T07",
+    "order": 1,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "multiplying algebraic fractions",
+    "si": "වීජයී භාග ගුණ කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T07-S02",
+    "parentCode": "G11-T07",
+    "order": 2,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "dividing an algebraic fraction by another algebraic fraction",
+    "si": "වීජයී භාගයක්ෂ් තවත ්වීජයී භාගයකින්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T08-S01",
+    "parentCode": "G11-T08",
+    "order": 1,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "parallelagrams and triangles on the same base and between the same pair of parallel lines",
+    "si": "එකම්‍ පාදය ම්‍ත සහ එකම්‍ සම්‍ාන්තර කර්ඛා්‍ යුගලය අතර පහි ිටි සම්‍ාන්තරාස්‍ර හා තක්‍රි කෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T08-S02",
+    "parentCode": "G11-T08",
+    "order": 2,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "the areas of parallelograms on the same base and between the same pair of parallel lines",
+    "si": "එකම්‍ පාදය ම්‍ත සහ එකම්‍ සම්‍ාන්තර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T08-S03",
+    "parentCode": "G11-T08",
+    "order": 3,
+    "sourcePage": 14,
+    "textbook": "G11 Part I",
+    "en": "the areas of parallelograms and triangles on the same base and between the same pair of parallel lines",
+    "si": "එකම්‍ පාදය ම්‍ත සහ එකම්‍ සම්‍ාන්තර කර්ඛා්‍ යුගලය අතර පහි ිටි සම්‍ාන්තරාස්‍ර හා තක්‍රි කෝණවල වර්ගඵල",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T08-S04",
+    "parentCode": "G11-T08",
+    "order": 4,
+    "sourcePage": 15,
+    "textbook": "G11 Part I",
+    "en": "triangles on the same base and between the same pair of parallel lines",
+    "si": "එකම්‍ පාදය ම්‍ත සහ එකම්‍ සම්‍ාන්තර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T09-S01",
+    "parentCode": "G11-T09",
+    "order": 1,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "calculating interest on the reducing balance",
+    "si": "අඩුවන කේ‍ය ම්‍ත කපාලිය ගණනය කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T09-S02",
+    "parentCode": "G11-T09",
+    "order": 2,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "compound interest",
+    "si": "වැල්ප කපාලිය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T10-S01",
+    "parentCode": "G11-T10",
+    "order": 1,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "shares",
+    "si": "කකාටස්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T10-S02",
+    "parentCode": "G11-T10",
+    "order": 2,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "dividends",
+    "si": "ලාභාිංශ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T10-S03",
+    "parentCode": "G11-T10",
+    "order": 3,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "trading in the stock market",
+    "si": "කකාටස ්කවකෙඳකපාකේ ගනුකදනු කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T10-S04",
+    "parentCode": "G11-T10",
+    "order": 4,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "capital gain",
+    "si": "ප්‍රාේධන ලාභය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T11-S01",
+    "parentCode": "G11-T11",
+    "order": 1,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "the midpoint theorem",
+    "si": "ම්‍ධය ලක්ෂ්‍ය ප්‍රකම්යය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T11-S02",
+    "parentCode": "G11-T11",
+    "order": 2,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "proof of the midpoint theorem",
+    "si": "ම්‍ධය ලක්ෂ්‍ය ප්‍රකම්යකේ සාධනය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T11-S03",
+    "parentCode": "G11-T11",
+    "order": 3,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "converse of the midpoint theorem",
+    "si": "ම්‍ධය ලක්ෂ්‍ය ප්‍රකම්යකේ ි කලෝම්‍ය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T12-S01",
+    "parentCode": "G11-T12",
+    "order": 1,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "finding the solution to a pair of simultaneous equations graphically",
+    "si": "සම්‍ගාමී සමීකරණ යුගලයක ි සඳමු ්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T12-S02",
+    "parentCode": "G11-T12",
+    "order": 2,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "the graph of a function of the form y = ax^2 + bx +c",
+    "si": "y = ax² + bx + c ආකාරකේ ශත්‍රි යක ප්‍රසත් ාරය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T12-S03",
+    "parentCode": "G11-T12",
+    "order": 3,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "the graph of a function of the form y= +/- (x+b)^2+c",
+    "si": "y = ±(x + b)² + c ආකාරකේ ශත්‍රි යක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T12-S04",
+    "parentCode": "G11-T12",
+    "order": 4,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "graphs of functions of the form y= +/- (x + or - a)(x + or - b)",
+    "si": "y = ±(x ± a)(x ± b) ආකාරකේ ශත්‍රි වල ප්‍රසත් ාර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T13-S01",
+    "parentCode": "G11-T13",
+    "order": 1,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "simultaneous equations with fractional coefficient",
+    "si": "භාගීය සිංගුණක සහිත සම්‍ගාමී",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T13-S02",
+    "parentCode": "G11-T13",
+    "order": 2,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "solving quadratic equations by factoring",
+    "si": "සාධකවලට කවන ්කිරීකම්‍න් වර්ග සමීකරණ ි සඳීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T13-S03",
+    "parentCode": "G11-T13",
+    "order": 3,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "solving a quadratic equation by",
+    "si": "වර්ගපූරණකයන් වර්ග සමීකරණ ි සඳීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T13-S04",
+    "parentCode": "G11-T13",
+    "order": 4,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "solving quadratic equations by using the quadratic formula",
+    "si": "වර්ග සමීකරණ සූතය්‍ර භාි තකයන ්වර්ග සමීකරණ ි සඳීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T14-S01",
+    "parentCode": "G11-T14",
+    "order": 1,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "ratios of lengths",
+    "si": "දගි අනුපාත",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T14-S02",
+    "parentCode": "G11-T14",
+    "order": 2,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "dividing two sides of a triangle by a line drawn parallel to the other side",
+    "si": "තක්‍රි කෝණයක එක්ෂ් පාදයකට සම්‍ාන්තර කර්ඛා්‍වකින් අකනක්ෂ් පාද කදක කෙදමී ්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T14-S03",
+    "parentCode": "G11-T14",
+    "order": 3,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "more on dividing two sides of a triangle proportionally",
+    "si": "තක්‍රි කෝණයක පාද කදක සම්‍ානුපාතිකව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T14-S04",
+    "parentCode": "G11-T14",
+    "order": 4,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "the converse of the theorem \"a line drawn parallel to a side of a triangle divides the other two sides proportionally\"",
+    "si": "තක්‍රි කෝණයක එක්ෂ් පාදයකට සම්‍ාන්තර කර්ඛා්‍වක්ෂ් අකනක්ෂ් පාද කදක සම්‍ානුපාතිකව කෙදය ියන ප්‍රකම්යකේ කලෝම්‍ය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T14-S05",
+    "parentCode": "G11-T14",
+    "order": 5,
+    "sourcePage": 15,
+    "textbook": "G11 Part II",
+    "en": "similar figures and equiangular figure",
+    "si": "සම්‍රපූ ීරපූ හා සම්‍කකෝණකි රපූ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T14-S06",
+    "parentCode": "G11-T14",
+    "order": 6,
+    "sourcePage": 16,
+    "textbook": "G11 Part II",
+    "en": "proving riders using the theorem of equiangular triangles",
+    "si": "සම්‍කකෝණකි තක්‍රි කෝණ ප්‍රකම්යය භාි තකයන ්අනුකම්ය සාධනය කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T15-S01",
+    "parentCode": "G11-T15",
+    "order": 1,
+    "sourcePage": 16,
+    "textbook": "G11 Part II",
+    "en": "histogram of a grouped frequency distribution",
+    "si": "සමහූ ිත සිංඛය්‍ ාත වයාප් යක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T15-S02",
+    "parentCode": "G11-T15",
+    "order": 2,
+    "sourcePage": 16,
+    "textbook": "G11 Part II",
+    "en": "frequency polugon",
+    "si": "සිංඛය්‍ ාත ෙහඅු සය්‍ර",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T15-S03",
+    "parentCode": "G11-T15",
+    "order": 3,
+    "sourcePage": 16,
+    "textbook": "G11 Part II",
+    "en": "cumulative frequency curve of a grouped frequency distribution",
+    "si": "සමහූ ිත සිංඛය්‍ ාත වයාප් යක සමචු ්ි ත",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T15-S04",
+    "parentCode": "G11-T15",
+    "order": 4,
+    "sourcePage": 16,
+    "textbook": "G11 Part II",
+    "en": "quartiles and interquartile range frequency distribution",
+    "si": "චු ර්ථක හා අන්තර්චු ර්ථක පරාසය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T15-S05",
+    "parentCode": "G11-T15",
+    "order": 5,
+    "sourcePage": 16,
+    "textbook": "G11 Part II",
+    "en": "more on interquartile range",
+    "si": "අන්තර්චු ර්ථක පරාසය - වැඩදි රු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T16-S01",
+    "parentCode": "G11-T16",
+    "order": 1,
+    "sourcePage": 16,
+    "textbook": "G11 Part II",
+    "en": "n^th term of a geometric progression",
+    "si": "ගුකණෝත්තර කේඪයි ක n වන පදය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T16-S02",
+    "parentCode": "G11-T16",
+    "order": 2,
+    "sourcePage": 16,
+    "textbook": "G11 Part II",
+    "en": "using the formula Tn=ar^(n-1)",
+    "si": "Tₙ = arⁿ⁻¹ සූතය්‍ර භාි තය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T16-S03",
+    "parentCode": "G11-T16",
+    "order": 3,
+    "sourcePage": 16,
+    "textbook": "G11 Part II",
+    "en": "the sum of the first n terms of a geometric progression",
+    "si": "ගුකණෝත්තර කේඪයි ක පෙම ුn පදවල එකු ව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T16-S04",
+    "parentCode": "G11-T16",
+    "order": 4,
+    "sourcePage": 16,
+    "textbook": "G11 Part II",
+    "en": "problem solving related to geometric progressions",
+    "si": "ගුකණෝත්තර කේඪ ිසම්ෙන්ධ ගැටලු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T17-S01",
+    "parentCode": "G11-T17",
+    "order": 1,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "introduction",
+    "si": "පයති ගරස ්ප්‍රකම්යයට හැඳින්වීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T17-S02",
+    "parentCode": "G11-T17",
+    "order": 2,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "further applications of",
+    "si": "පයති ගරස ්ප්‍රකම්යකේ වැඩිදරු කයදමී ්",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T17-S03",
+    "parentCode": "G11-T17",
+    "order": 3,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "Pythagoras triples",
+    "si": "පයති ගරස ්තක්‍රි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T18-S01",
+    "parentCode": "G11-T18",
+    "order": 1,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "right angled triangles",
+    "si": "සෘජුකකෝණකි තක්‍රි කෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T18-S02",
+    "parentCode": "G11-T18",
+    "order": 2,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "trigonometric ratios",
+    "si": "තක්‍රි කෝණමිතික අනුපාත",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T18-S03",
+    "parentCode": "G11-T18",
+    "order": 3,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "the trigonometric ratios of the angles of magnitude 30, 45 and 60 degrees",
+    "si": "30°, 45° හා 60° කකෝණවල",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T18-S04",
+    "parentCode": "G11-T18",
+    "order": 4,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "the trigonometric tables",
+    "si": "තක්‍රි කෝණමිතික වගු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T18-S05",
+    "parentCode": "G11-T18",
+    "order": 5,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "solving problems using the trigonometric tables",
+    "si": "තක්‍රි කෝණමිතික වගු භාි තකයන ්ගැටලු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T18-S06",
+    "parentCode": "G11-T18",
+    "order": 6,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "angles in a verticle plane",
+    "si": "සරස ්තලයක කකෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T18-S07",
+    "parentCode": "G11-T18",
+    "order": 7,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "angles in a horizontal plane",
+    "si": "තිරස ්තලයක කකෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T18-S08",
+    "parentCode": "G11-T18",
+    "order": 8,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "using the calculator to find trigonometric ratios",
+    "si": "ගණක යන්තක්‍ර යන ්තක්‍රි කෝණමිතික අනුපාත කසවීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T19-S01",
+    "parentCode": "G11-T19",
+    "order": 1,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "introducing matrices",
+    "si": "නයාස හඳනු ්වාදමී ්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T19-S02",
+    "parentCode": "G11-T19",
+    "order": 2,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "order of a matrix",
+    "si": "නයාසයක ගණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T19-S03",
+    "parentCode": "G11-T19",
+    "order": 3,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "identity matrices and symmetric",
+    "si": "ඒකක නයාස හා සම්‍මිතික නයාස",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T19-S04",
+    "parentCode": "G11-T19",
+    "order": 4,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "addition and subtraction of matrices",
+    "si": "නයාස එකු කිරීම්‍ හා අඩු කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T19-S05",
+    "parentCode": "G11-T19",
+    "order": 5,
+    "sourcePage": 16,
+    "textbook": "G11 Part III",
+    "en": "equality of two matrices",
+    "si": "නයාස කදකක සම්‍ානතාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T19-S06",
+    "parentCode": "G11-T19",
+    "order": 6,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "multiplication of a matrix by a number",
+    "si": "නයාසයක්ෂ් සිංඛය්‍ ාවකින් ගුණ කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T19-S07",
+    "parentCode": "G11-T19",
+    "order": 7,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "multiplication of matrices",
+    "si": "නයාස ගුණ කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T20-S01",
+    "parentCode": "G11-T20",
+    "order": 1,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "solving inequalities of the form ax+b ><= cx+d",
+    "si": "ax + b ≤ cx + d, ax + b < cx + d, ax + b ≥ cx + d කහෝ ax + b > cx + d ආකාරකේ අසම්‍ානතා සඳීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T20-S02",
+    "parentCode": "G11-T20",
+    "order": 2,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "solving problems using inequalities",
+    "si": "අසම්‍ානතා භාි තකයන ්ගැටලු ි සඳීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T21-S01",
+    "parentCode": "G11-T21",
+    "order": 1,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "the opposite angles of a cyclic quadrilateral are supplementary",
+    "si": "වෘත්ත චු රසය්‍ර ක ප්‍රති රදු ධ්ව කකෝණ පරිපූරක කේ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T21-S02",
+    "parentCode": "G11-T21",
+    "order": 2,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "if the opposite angles of quadrilateral",
+    "si": "චු රසය්‍ර ක ප්‍රති රදු ධ්ව කකෝණ පරිපූරක නම් එහි ශරී ්‍ වෘත්තයක්ෂ් ම්‍ත පහි ිටයි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T21-S03",
+    "parentCode": "G11-T21",
+    "order": 3,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "the relationship between the exterior angle and the interior opposite angle",
+    "si": "ොහිර කකෝණය හා අභයනත් ර ප්‍රති රදු ධ්ව කකෝණය අතර සම්ෙන්ධතාව",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T22-S01",
+    "parentCode": "G11-T22",
+    "order": 1,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "line drawn through a point on a circle, perpendicular to the radius",
+    "si": "වෘත්තය ම්‍ත ලක්ෂ්‍යයක්ෂ් හරහා අරයට",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T22-S02",
+    "parentCode": "G11-T22",
+    "order": 2,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "tangents drawn to a circle from an external point",
+    "si": "ොහිර ලක්ෂ්‍යයකින ්වෘත්තයකට ඇඳි සප් ර්ශක",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T22-S03",
+    "parentCode": "G11-T22",
+    "order": 3,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "angles in the alternate segments",
+    "si": "කල් වෘත්ත ඛණ්‍ ඩ් කේ කකෝණ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T22-S04",
+    "parentCode": "G11-T22",
+    "order": 4,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "theorems related to angles in the alternate segment",
+    "si": "කල් වෘත්ත ඛණ්‍ ඩ් කේ කකෝණ සම්ෙන්ධ ප්‍රකම්ය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T23-S01",
+    "parentCode": "G11-T23",
+    "order": 1,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "construction of the perpendicular bisector of a straight line segment",
+    "si": "සරල කර්ඛා්‍ ඛණ්‍ ඩ් යක ලම්ෙ",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T23-S02",
+    "parentCode": "G11-T23",
+    "order": 2,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "construction of an angle bisector",
+    "si": "කකෝණ සම්‍ච්කේදකය නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T23-S03",
+    "parentCode": "G11-T23",
+    "order": 3,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "construction of a perpendicular to a line through a given point on the line",
+    "si": "කර්ඛා්‍ව ම්‍ත ද ීඇත ිලක්ෂ්‍යයක්ෂ් හරහා",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T23-S04",
+    "parentCode": "G11-T23",
+    "order": 4,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "construction of a perpendicular to a straight line segment from an external point",
+    "si": "ොහිර ලක්ෂ්‍යයකින ්සරල කර්ඛා්‍වකට ලම්ෙයක්ෂ් නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T23-S05",
+    "parentCode": "G11-T23",
+    "order": 5,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "construction of the circumcirle of a",
+    "si": "තක්‍රි කෝණයක පරිවෘත්තය නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T23-S06",
+    "parentCode": "G11-T23",
+    "order": 6,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "construction of the incircle of a triangle",
+    "si": "තක්‍රි කෝණයක අන්තර්වෘත්තය නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T23-S07",
+    "parentCode": "G11-T23",
+    "order": 7,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "construction of the excircle of a triangle",
+    "si": "තක්‍රි කෝණයක ොහිරවෘත්තය නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T23-S08",
+    "parentCode": "G11-T23",
+    "order": 8,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "construction of a tangent to a circle through a point on the circle",
+    "si": "වෘත්තය ම්‍ත ලක්ෂ්‍යයක්ෂ් හරහා සප් ර්ශකයක්ෂ් නිර්ම්‍ාණය",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T23-S09",
+    "parentCode": "G11-T23",
+    "order": 9,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "construction of a tangent to a circle from an external point",
+    "si": "ොහිර ලක්ෂ්‍යයකින ්වෘත්තයකට",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T24-S01",
+    "parentCode": "G11-T24",
+    "order": 1,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "expressing a subnet denoted by a shaded region in a Venn diagram using set notaions",
+    "si": "කවන ්රපූ යක කසවන කෙ ප්‍රකදශ්ව යකින් නිරපූ ති කුලකය කුලක අිංකනකයන් ප්‍රකාශ කිරීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T24-S02",
+    "parentCode": "G11-T24",
+    "order": 2,
+    "sourcePage": 17,
+    "textbook": "G11 Part III",
+    "en": "more problems related to sets",
+    "si": "කුලක සම්ෙන්ධ වැඩදි රු ගැටලු",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T25-S01",
+    "parentCode": "G11-T25",
+    "order": 1,
+    "sourcePage": 18,
+    "textbook": "G11 Part III",
+    "en": "independent and dependent events",
+    "si": "ස්වායත්ත හා පරායත්ත සද්වධි",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T25-S02",
+    "parentCode": "G11-T25",
+    "order": 2,
+    "sourcePage": 18,
+    "textbook": "G11 Part III",
+    "en": "solving problems using a grid",
+    "si": "ජ්‍ාලකයක්ෂ් භාිතකයන් ගැටලු ිසඳීම්‍",
+    "sourceVerified": false
+  },
+  {
+    "code": "G11-T25-S03",
+    "parentCode": "G11-T25",
+    "order": 3,
+    "sourcePage": 18,
+    "textbook": "G11 Part III",
+    "en": "solving problems using tree diagrams",
+    "si": "රුක්ෂ් සටහන් භාිතකයන් ගැටලු ිසඳීම්‍",
+    "sourceVerified": false
+  }
+]

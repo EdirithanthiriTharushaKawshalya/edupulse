@@ -1,0 +1,2 @@
+-- Source-controlled reference data may be added in seed-data in lexicographic order.
+-- The role vocabulary is installed by migration. The syllabus waits for source verification.

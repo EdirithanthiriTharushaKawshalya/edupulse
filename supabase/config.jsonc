@@ -1,0 +1,22 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "edupulse",
+  "api": {
+    "schemas": ["public", "graphql_public"],
+    "auto_expose_new_tables": false
+  },
+  "db": {
+    "major_version": 17,
+    "migrations": { "enabled": true },
+    "seed": {
+      "enabled": true,
+      "sql_paths": ["./seed.sql", "./seed-data/*.sql"]
+    }
+  },
+  "auth": {
+    "enable_signup": false,
+    "enable_anonymous_sign_ins": false,
+    "minimum_password_length": 8,
+    "password_requirements": "lower_upper_letters_digits_symbols"
+  }
+}

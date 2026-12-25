@@ -1,0 +1,32 @@
+# Development progress
+
+The web and mobile foundation, shared UI, typed status API and Android sync remain in place. Work now runs with no external credentials.
+
+| Slice | Implemented | Remaining |
+| --- | --- | --- |
+| Identity | Lazy browser, SSR and admin Supabase clients; verified bearer identity plus private session and privileged-state lookup; password hook, student admission, device replacement and activity tracking | Provisioning and first-password-change orchestration, hosted password hook verification, privileged email OTP, session management UI, refresh and native secure token storage |
+| Batches and payments | Private tables, indexes, revocable staff roles and audited, idempotent manual settlement RPC; protected backend endpoint | Batch/student screens, obligation scheduling and initial enrolment transaction, payment history UI and hosted concurrency tests |
+| Syllabus | Normalized schema and review worksheet for all 57 topics and 227 subtopics | Compare every displayed Sinhala label and source spelling before generating approved seed SQL |
+| Exams | Draft schema for paper releases, assignments, quarantined documents, submissions, marker allocations and results; deadline window classifier | Authoring, content scanning, version promotion, marking forms and release workflows |
+| Analytics | Exact threshold arithmetic and question difficulty over weighted eligible scores | Evidence selection, optional-question eligibility queries, release snapshots and charts |
+| Media and classes | Canonical YouTube embed URLs, Zoom host validation and attendance streak calculation | Class CRUD, attendance and notification UI. Hosted Cron scheduling remains unverified. |
+| Transactional email | Server-only Resend adapter with idempotent send requests | Real-account domain verification, Auth SMTP, delivery and bounce monitoring |
+| Preview | Explicit development-only four-account previews on web and mobile with synthetic exam, marking, result release, payment, learning and activity workflows | Functional role workflows, native authentication, submissions and learning |
+| Packages and operations | Private package, assessment, notifications and attention schema; frozen MCQ order, answer persistence, resume and score API | Package authoring and full stage progression, authorized retries and solution release, Attention Centre, encrypted backup execution, restoration and deletion controls |
+
+The private tables remain closed to direct clients. Service-bearing integrations require configured hosted credentials at runtime. Demo mode uses synthetic records and tab-local state. It does not issue login sessions or write to any backend.
+
+The PDF header and size check is an early rejection step. A separate scanner and parser must verify the complete quarantined object before any version becomes accessible. The private bucket migration supplies no direct browser or mobile read policy.
+
+Additional implemented boundaries include student overview (batch-scoped, released results only), version-checked marking autosave, assignment-scoped signed quarantine uploads, PDF clean-document enforcement, an idempotent Zoom reminder job, and backup artifact manifests. Device-session issuance and login safeguards must be completed before authenticated workflows are exposed.
+
+## Verification record
+
+The migration chain ran against a standalone PostgreSQL 18 fixture with stub provider schemas. Synthetic SQL checks covered out-of-batch payment denial, idempotency, audit, restoration of paid access, reminder replay, student result visibility, upload quarantine, stale marking rejection, device replacement, lockout, and frozen MCQ resume and scoring. Hosted tests are prepared for execution with the isolated Supabase project. No hosted project was accessed.
+
+The syllabus worksheet includes 284 ordered codes and candidate text in both languages. The seed generator rejects any row without source verification and does not load the worksheet.
+
+
+Final application checks passed for ESLint, strict TypeScript, both production builds, 35 Vitest tests and eight Playwright tests. The browser suite exercises the cross-origin mobile status API, retry, unauthenticated payment and MCQ rejection, and marking practice. A production smoke run returned HTTP 404 for the demo route even with the demo flag set. Native Android asset sync is distinct from APK and device verification. The installed Capacitor version needs Android SDK 37, which was unavailable on this workstation. iOS has not been built on Windows.
+
+The approved hosted plan must cover the Password Verification Attempt hook or an independently verified provider-side alternative. The migration does not enable the hook on any account.

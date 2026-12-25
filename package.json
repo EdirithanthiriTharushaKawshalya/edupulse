@@ -1,0 +1,35 @@
+{
+  "name": "edupulse",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "vitest run",
+    "dev:web": "npm run dev --workspace apps/web",
+    "dev:mobile": "npm run dev --workspace apps/mobile -- --port 3001",
+    "build:web": "npm run build --workspace apps/web",
+    "build:mobile": "npm run build --workspace apps/mobile",
+    "build": "npm run build:web && npm run build:mobile",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "test:db": "node scripts/test-hosted-db.mjs",
+    "android:sync": "npm run build:mobile && npm exec --workspace apps/mobile -- cap sync android",
+    "android:open": "npm exec --workspace apps/mobile -- cap open android",
+    "seed:validate": "node scripts/validate-syllabus.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "supabase": "^3.8.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}

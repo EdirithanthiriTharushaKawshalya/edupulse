@@ -1,0 +1,9 @@
+@import "@edupulse/ui/styles.css";
+@source "../";
+
+@layer base {
+  body {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+}

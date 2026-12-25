@@ -36,6 +36,10 @@ Open a new query for each file, paste the **entire file**, and run it. Run each 
 
 21. [20261226001000_development_staff_password_login.sql](migrations/20261226001000_development_staff_password_login.sql)
 
+22. [20261226002000_class_and_video_workflows.sql](migrations/20261226002000_class_and_video_workflows.sql)
+
+23. [20261226003000_zoom_schedule_and_attendance.sql](migrations/20261226003000_zoom_schedule_and_attendance.sql)
+
 ## After the migrations
 
 - Confirm the two private buckets and the app schema exist. Use the read-only query below.

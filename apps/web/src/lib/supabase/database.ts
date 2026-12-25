@@ -6,6 +6,24 @@ export type Database = {
     Enums: Record<never, never>;
     CompositeTypes: Record<never, never>;
     Functions: {
+      save_teacher_video_lesson: {
+        Args: { p_user_id: string; p_session_id: string; p_id: string; p_batch_id: string; p_title: string; p_video_id: string; p_publish: boolean };
+        Returns: undefined;
+      };
+      update_teacher_class_resource: {
+        Args: { p_user_id: string; p_session_id: string; p_id: string; p_cancel: boolean;
+          p_recording_url: string | null; p_recording_title: string | null; p_recording_description: string | null; p_expires_at: string | null };
+        Returns: undefined;
+      };
+      set_teacher_batch_zoom: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_url: string }; Returns: undefined };
+      set_teacher_learning_extension: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_until: string | null }; Returns: undefined };
+      save_teacher_zoom_class: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_batch_id: string;
+        p_title: string; p_starts_at: string; p_url: string | null; p_edit: boolean }; Returns: undefined };
+      teacher_class_attendance: { Args: { p_user_id: string; p_session_id: string; p_class_id: string }; Returns: unknown };
+      save_class_attendance: { Args: { p_user_id: string; p_session_id: string; p_class_id: string; p_records: { id: string; status: string }[] }; Returns: undefined };
+      student_attendance: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
+      teacher_attendance_alerts: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
+      review_attendance_alert: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_note: string }; Returns: undefined };
       list_teacher_batches: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
       create_teacher_batch: {
         Args: { p_user_id: string; p_session_id: string; p_id: string; p_name: string; p_starts_on: string; p_ends_on: string; p_medium: string; p_due_day: number };

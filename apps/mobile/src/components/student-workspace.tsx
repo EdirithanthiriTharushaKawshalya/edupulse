@@ -2,6 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
+import { StudentAttendance } from "@edupulse/ui/components/student-attendance";
+import { PaymentStanding } from "@edupulse/ui/components/payment-standing";
+import { LearningMaterials } from "@edupulse/ui/components/learning-materials";
 import { Button } from "@edupulse/ui";
 import { getApiClient } from "@/lib/api/client";
 
@@ -126,9 +129,12 @@ export function StudentWorkspace() {
               <h2 className="text-lg font-semibold">{batch.title}</h2>
               {batch.overview.access === "RESTRICTED" && <p className="mt-2 text-sm">Protected work is restricted. Contact your teacher about access.</p>}
               {batch.nextClass && <p className="mt-3 text-sm">
-                Next class: {batch.nextClass.title}{" "}
-                {batch.nextClass.url && <a className="font-medium text-primary underline" href={batch.nextClass.url} target="_blank" rel="noreferrer">Open Zoom</a>}
+                {batch.nextClass.isLive ? "Class in progress" : "Next class"}: {batch.nextClass.title}{" "}
+                {batch.nextClass.url && <a className="font-medium text-primary underline" href={batch.nextClass.url} target="_blank" rel="noreferrer">Join Zoom</a>}
               </p>}
+              <PaymentStanding payments={batch.payments} />
+              <StudentAttendance attendance={batch.attendance} />
+              <LearningMaterials lessons={batch.lessons} recordings={batch.recordings} classHistory={batch.classHistory} />
               <h3 className="mt-4 font-semibold">Current papers</h3>
               {batch.overview.papers.length ? <ul className="mt-2 grid gap-3 text-sm">{batch.overview.papers.map((item) => (
                 <li key={item.id} className="rounded-lg border border-border p-3">

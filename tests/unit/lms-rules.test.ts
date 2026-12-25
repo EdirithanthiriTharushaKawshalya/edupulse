@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { studentDashboardSchema } from "@edupulse/validation";
+import { parseYoutubeVideoId, recordingUrl, studentDashboardSchema } from "@edupulse/validation";
 import { performanceCategory, questionDifficulty } from "../../apps/web/src/features/analytics/domain/academic-rules";
 import { submissionWindow } from "../../apps/web/src/features/submissions/domain/submission-window";
 import { consecutiveAbsences } from "../../apps/web/src/features/classes/domain/attendance";
@@ -41,6 +41,14 @@ test("only canonical video identifiers and Zoom meeting hosts are accepted", () 
   expect(zoomMeetingUrl.safeParse("").success).toBe(false);
 });
 
+test("publication accepts canonical YouTube links and recordings reject lookalike hosts", () => {
+  expect(parseYoutubeVideoId("https://youtu.be/AbCDeFG1234?si=hi")).toBe("AbCDeFG1234");
+  expect(parseYoutubeVideoId("https://www.youtube.com/watch?v=AbCDeFG1234")).toBe("AbCDeFG1234");
+  expect(parseYoutubeVideoId("https://youtube.com.example.com/watch?v=AbCDeFG1234")).toBeUndefined();
+  expect(recordingUrl.safeParse("https://us02web.zoom.us/rec/share/test").success).toBe(true);
+  expect(recordingUrl.safeParse("https://zoom.us.example.com/rec/share/test").success).toBe(false);
+});
+
 test.each(["", "invalid URL", "https://example.com/j/123456", null])(
   "the student dashboard preserves class details without an actionable Zoom link for %j",
   (url) => {
@@ -54,6 +62,6 @@ test.each(["", "invalid URL", "https://example.com/j/123456", null])(
         nextClass,
       }],
     });
-    expect(parsed.records[0]?.nextClass).toEqual({ ...nextClass, url: "" });
+    expect(parsed.records[0]?.nextClass).toEqual({ ...nextClass, url: "", isLive: false });
   },
 );

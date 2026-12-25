@@ -11,6 +11,8 @@ const notifications = z.array(z.object({
 }));
 
 const labels: Record<string, string> = {
+  ZOOM_CLASS_CHANGED: "A Zoom class was updated",
+  ZOOM_CLASS_CANCELLED: "A Zoom class was cancelled",
   ZOOM_REMINDER_1H: "Your Zoom class starts in one hour",
   ZOOM_REMINDER_24H: "Your Zoom class starts within 24 hours",
 };

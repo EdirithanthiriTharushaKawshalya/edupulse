@@ -67,11 +67,55 @@ export const zoomMeetingUrl = z.string().refine((value) => {
     && !link.username && !link.password && !link.port && /^\/j\/\d+\/?$/.test(link.pathname);
 }, "Use an HTTPS Zoom meeting link.");
 
+export const youtubeVideoId = z.string().regex(/^[A-Za-z0-9_-]{11}$/);
+
+export function parseYoutubeVideoId(value: string): string | undefined {
+  if (youtubeVideoId.safeParse(value).success) return value;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password || url.port) return;
+    const id = url.hostname === "youtu.be" ? /^\/([^/]+)\/?$/.exec(url.pathname)?.[1]
+      : ["youtube.com", "www.youtube.com", "m.youtube.com"].includes(url.hostname) && url.pathname === "/watch"
+        ? url.searchParams.get("v") : undefined;
+    if (typeof id === "string" && youtubeVideoId.safeParse(id).success) return id;
+  } catch {
+    return;
+  }
+}
+
+export function youtubeEmbedUrl(videoId: string) {
+  return new URL(`/embed/${youtubeVideoId.parse(videoId)}`, "https://www.youtube-nocookie.com").toString();
+}
+
+export const recordingUrl = z.string().refine((value) => {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password || url.port) return false;
+    return Boolean(parseYoutubeVideoId(value)) ||
+      ((url.hostname === "zoom.us" || url.hostname.endsWith(".zoom.us")) && /^\/rec\/(share|play)\/.+/.test(url.pathname));
+  } catch {
+    return false;
+  }
+}, "Use an HTTPS YouTube video or Zoom recording link.");
+
+export const attendanceStatus = z.enum(["PRESENT", "ABSENT", "EXCUSED", "NOT_APPLICABLE"]);
+
 export const studentDashboardSchema = z.object({
   role: z.literal("student"),
   records: z.array(z.object({
     id: z.uuid(), title: z.string(), overview: studentOverviewSchema,
-    nextClass: z.object({ title: z.string(), startsAt: zonedDate, url: zoomMeetingUrl.catch("") }).nullish(),
+    nextClass: z.object({ title: z.string(), startsAt: zonedDate, url: zoomMeetingUrl.catch(""),
+      isLive: z.boolean().default(false) }).nullish(),
+    lessons: z.array(z.object({ id: z.uuid(), title: z.string(), video_id: youtubeVideoId })).default([]),
+    recordings: z.array(z.object({ id: z.uuid(), title: z.string(), description: z.string().nullable(),
+      url: recordingUrl.catch(""), starts_at: zonedDate })).default([]),
+    payments: z.array(z.object({ id: z.uuid(), installment: z.number().int(), cents: z.number().int(),
+      due_at: zonedDate, grace_ends_at: zonedDate, paid_on: z.iso.date().nullable() })).default([]),
+    attendance: z.object({ percent: z.number().min(0).max(100).nullable(), history: z.array(z.object({
+      id: z.uuid(), title: z.string(), starts_at: zonedDate, status: attendanceStatus,
+    })) }).nullish(),
+    classHistory: z.array(z.object({ id: z.uuid(), title: z.string(), starts_at: zonedDate,
+      status: z.enum(["CANCELLED", "FINISHED"]) })).default([]),
   })),
 });
 

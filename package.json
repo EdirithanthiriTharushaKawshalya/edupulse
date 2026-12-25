@@ -15,7 +15,12 @@
     "test:db": "node scripts/test-hosted-db.mjs",
     "android:sync": "npm run build:mobile && npm exec --workspace apps/mobile -- cap sync android",
     "android:open": "npm exec --workspace apps/mobile -- cap open android",
-    "seed:validate": "node scripts/validate-syllabus.mjs"
+    "seed:validate": "node scripts/validate-syllabus.mjs",
+    "db:migrate": "node scripts/database/cli.mjs migrate",
+    "db:seed:reference": "node scripts/database/cli.mjs seed-reference",
+    "db:seed:dev": "node scripts/database/cli.mjs seed-dev",
+    "db:verify": "node scripts/database/cli.mjs verify",
+    "db:clean:dev": "node scripts/database/cli.mjs clean-dev"
   },
   "keywords": [],
   "author": "",

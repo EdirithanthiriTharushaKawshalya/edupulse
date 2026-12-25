@@ -1,0 +1,2114 @@
+[
+  {
+    "category": "users.account_status",
+    "code": "INVITED",
+    "label": "Invited",
+    "page": 24
+  },
+  {
+    "category": "users.account_status",
+    "code": "ACTIVE",
+    "label": "Active",
+    "page": 24
+  },
+  {
+    "category": "users.account_status",
+    "code": "LOCKED",
+    "label": "Locked",
+    "page": 24
+  },
+  {
+    "category": "users.account_status",
+    "code": "SUSPENDED",
+    "label": "Suspended",
+    "page": 24
+  },
+  {
+    "category": "users.account_status",
+    "code": "DELETED",
+    "label": "Deleted",
+    "page": 24
+  },
+  {
+    "category": "auth_otp_codes.purpose",
+    "code": "LOGIN_2FA",
+    "label": "Login 2Fa",
+    "page": 24
+  },
+  {
+    "category": "auth_otp_codes.purpose",
+    "code": "SENSITIVE_ACTION",
+    "label": "Sensitive Action",
+    "page": 24
+  },
+  {
+    "category": "notifications.delivery_status",
+    "code": "PENDING",
+    "label": "Pending",
+    "page": 24
+  },
+  {
+    "category": "notifications.delivery_status",
+    "code": "SENT",
+    "label": "Sent",
+    "page": 24
+  },
+  {
+    "category": "notifications.delivery_status",
+    "code": "FAILED",
+    "label": "Failed",
+    "page": 24
+  },
+  {
+    "category": "notifications.delivery_status",
+    "code": "CANCELLED",
+    "label": "Cancelled",
+    "page": 25
+  },
+  {
+    "category": "file_assets.validation_status",
+    "code": "PENDING",
+    "label": "Pending",
+    "page": 25
+  },
+  {
+    "category": "file_assets.validation_status",
+    "code": "VALID",
+    "label": "Valid",
+    "page": 25
+  },
+  {
+    "category": "file_assets.validation_status",
+    "code": "REJECTED",
+    "label": "Rejected",
+    "page": 25
+  },
+  {
+    "category": "file_assets.validation_status",
+    "code": "CORRUPT",
+    "label": "Corrupt",
+    "page": 25
+  },
+  {
+    "category": "file_assets.malware_scan_status",
+    "code": "PENDING",
+    "label": "Pending",
+    "page": 25
+  },
+  {
+    "category": "file_assets.malware_scan_status",
+    "code": "CLEAN",
+    "label": "Clean",
+    "page": 25
+  },
+  {
+    "category": "file_assets.malware_scan_status",
+    "code": "INFECTED",
+    "label": "Infected",
+    "page": 25
+  },
+  {
+    "category": "file_assets.malware_scan_status",
+    "code": "ERROR",
+    "label": "Error",
+    "page": 25
+  },
+  {
+    "category": "system_settings.scope_type",
+    "code": "SYSTEM",
+    "label": "System",
+    "page": 25
+  },
+  {
+    "category": "system_settings.scope_type",
+    "code": "BATCH",
+    "label": "Batch",
+    "page": 25
+  },
+  {
+    "category": "system_settings.scope_type",
+    "code": "USER",
+    "label": "User",
+    "page": 25
+  },
+  {
+    "category": "batches.batch_status",
+    "code": "PLANNED",
+    "label": "Planned",
+    "page": 25
+  },
+  {
+    "category": "batches.batch_status",
+    "code": "ACTIVE",
+    "label": "Active",
+    "page": 25
+  },
+  {
+    "category": "batches.batch_status",
+    "code": "COMPLETED",
+    "label": "Completed",
+    "page": 25
+  },
+  {
+    "category": "batches.batch_status",
+    "code": "DELETION_PENDING",
+    "label": "Deletion Pending",
+    "page": 25
+  },
+  {
+    "category": "batch_staff.staff_role",
+    "code": "TEACHER",
+    "label": "Teacher",
+    "page": 25
+  },
+  {
+    "category": "batch_staff.staff_role",
+    "code": "MARKER",
+    "label": "Marker",
+    "page": 25
+  },
+  {
+    "category": "course_weeks.week_status",
+    "code": "PLANNED",
+    "label": "Planned",
+    "page": 25
+  },
+  {
+    "category": "course_weeks.week_status",
+    "code": "ACTIVE",
+    "label": "Active",
+    "page": 25
+  },
+  {
+    "category": "course_weeks.week_status",
+    "code": "CLOSED",
+    "label": "Closed",
+    "page": 25
+  },
+  {
+    "category": "course_weeks.week_status",
+    "code": "CANCELLED",
+    "label": "Cancelled",
+    "page": 25
+  },
+  {
+    "category": "enrollments.enrollment_status",
+    "code": "ACTIVE",
+    "label": "Active",
+    "page": 25
+  },
+  {
+    "category": "enrollments.enrollment_status",
+    "code": "COMPLETED",
+    "label": "Completed",
+    "page": 25
+  },
+  {
+    "category": "enrollments.enrollment_status",
+    "code": "WITHDRAWN",
+    "label": "Withdrawn",
+    "page": 25
+  },
+  {
+    "category": "enrollments.enrollment_status",
+    "code": "DELETED",
+    "label": "Deleted",
+    "page": 25
+  },
+  {
+    "category": "payment_plans.plan_code",
+    "code": "MONTHLY",
+    "label": "Monthly",
+    "page": 25
+  },
+  {
+    "category": "payment_plans.plan_code",
+    "code": "FULL_COURSE",
+    "label": "Full course",
+    "page": 25
+  },
+  {
+    "category": "payment_plans.plan_code",
+    "code": "COMPLIMENTARY",
+    "label": "Complimentary",
+    "page": 25
+  },
+  {
+    "category": "payment_obligations.obligation_type",
+    "code": "MONTHLY_INSTALLMENT",
+    "label": "Monthly Installment",
+    "page": 25
+  },
+  {
+    "category": "payment_obligations.obligation_type",
+    "code": "FULL_COURSE",
+    "label": "Full Course",
+    "page": 25
+  },
+  {
+    "category": "payment_obligations.obligation_type",
+    "code": "COMPLIMENTARY",
+    "label": "Complimentary",
+    "page": 26
+  },
+  {
+    "category": "payment_obligations.status",
+    "code": "PENDING",
+    "label": "Pending",
+    "page": 26
+  },
+  {
+    "category": "payment_obligations.status",
+    "code": "PAID",
+    "label": "Paid",
+    "page": 26
+  },
+  {
+    "category": "payment_obligations.status",
+    "code": "OVERDUE_GRACE",
+    "label": "Overdue Grace",
+    "page": 26
+  },
+  {
+    "category": "payment_obligations.status",
+    "code": "SUSPENDED",
+    "label": "Suspended",
+    "page": 26
+  },
+  {
+    "category": "payment_obligations.status",
+    "code": "WAIVED",
+    "label": "Waived",
+    "page": 26
+  },
+  {
+    "category": "payment_obligations.status",
+    "code": "CANCELLED",
+    "label": "Cancelled",
+    "page": 26
+  },
+  {
+    "category": "weekly_papers.paper_status",
+    "code": "DRAFT",
+    "label": "Draft",
+    "page": 26
+  },
+  {
+    "category": "weekly_papers.paper_status",
+    "code": "SCHEDULED",
+    "label": "Scheduled",
+    "page": 26
+  },
+  {
+    "category": "weekly_papers.paper_status",
+    "code": "RELEASED",
+    "label": "Released",
+    "page": 26
+  },
+  {
+    "category": "weekly_papers.paper_status",
+    "code": "LATE_WINDOW",
+    "label": "Late Window",
+    "page": 26
+  },
+  {
+    "category": "weekly_papers.paper_status",
+    "code": "CLOSED",
+    "label": "Closed",
+    "page": 26
+  },
+  {
+    "category": "weekly_papers.paper_status",
+    "code": "ARCHIVED",
+    "label": "Archived",
+    "page": 26
+  },
+  {
+    "category": "paper_documents.document_type",
+    "code": "QUESTION_PAPER",
+    "label": "Question Paper",
+    "page": 26
+  },
+  {
+    "category": "paper_documents.document_type",
+    "code": "MARKING_SCHEME",
+    "label": "Marking Scheme",
+    "page": 26
+  },
+  {
+    "category": "paper_questions.question_mode",
+    "code": "COMPULSORY",
+    "label": "Compulsory",
+    "page": 26
+  },
+  {
+    "category": "paper_questions.question_mode",
+    "code": "OPTIONAL",
+    "label": "Optional",
+    "page": 26
+  },
+  {
+    "category": "student_paper_assignments.assignment_type",
+    "code": "STANDARD",
+    "label": "Standard",
+    "page": 26
+  },
+  {
+    "category": "student_paper_assignments.assignment_type",
+    "code": "CATCH_UP",
+    "label": "Catch Up",
+    "page": 26
+  },
+  {
+    "category": "student_paper_assignments.assignment_status",
+    "code": "ASSIGNED",
+    "label": "Assigned",
+    "page": 26
+  },
+  {
+    "category": "student_paper_assignments.assignment_status",
+    "code": "NOT_ASSIGNED_ACCESS_SUSPENDED",
+    "label": "Not Assigned Access Suspended",
+    "page": 26
+  },
+  {
+    "category": "student_paper_assignments.assignment_status",
+    "code": "CANCELLED",
+    "label": "Cancelled",
+    "page": 26
+  },
+  {
+    "category": "submission_versions.replacement_type",
+    "code": "INITIAL",
+    "label": "Initial",
+    "page": 26
+  },
+  {
+    "category": "submission_versions.replacement_type",
+    "code": "PRE_DEADLINE",
+    "label": "Pre Deadline",
+    "page": 26
+  },
+  {
+    "category": "submission_versions.replacement_type",
+    "code": "TECHNICAL_REUPLOAD",
+    "label": "Technical Reupload",
+    "page": 26
+  },
+  {
+    "category": "submission_versions.academic_submission_status",
+    "code": "ON_TIME",
+    "label": "On Time",
+    "page": 26
+  },
+  {
+    "category": "submission_versions.academic_submission_status",
+    "code": "LATE",
+    "label": "Late",
+    "page": 27
+  },
+  {
+    "category": "reupload_requests.request_status",
+    "code": "FLAGGED",
+    "label": "Flagged",
+    "page": 27
+  },
+  {
+    "category": "reupload_requests.request_status",
+    "code": "AUTHORISED",
+    "label": "Authorised",
+    "page": 27
+  },
+  {
+    "category": "reupload_requests.request_status",
+    "code": "REPLACED",
+    "label": "Replaced",
+    "page": 27
+  },
+  {
+    "category": "reupload_requests.request_status",
+    "code": "REJECTED",
+    "label": "Rejected",
+    "page": 27
+  },
+  {
+    "category": "reupload_requests.request_status",
+    "code": "EXPIRED",
+    "label": "Expired",
+    "page": 27
+  },
+  {
+    "category": "script_assignments.assignment_method",
+    "code": "AUTOMATIC",
+    "label": "Automatic",
+    "page": 27
+  },
+  {
+    "category": "script_assignments.assignment_method",
+    "code": "MANUAL",
+    "label": "Manual",
+    "page": 27
+  },
+  {
+    "category": "script_assignments.assignment_method",
+    "code": "REASSIGNMENT",
+    "label": "Reassignment",
+    "page": 27
+  },
+  {
+    "category": "script_assignments.assignment_status",
+    "code": "ASSIGNED",
+    "label": "Assigned",
+    "page": 27
+  },
+  {
+    "category": "script_assignments.assignment_status",
+    "code": "IN_PROGRESS",
+    "label": "In Progress",
+    "page": 27
+  },
+  {
+    "category": "script_assignments.assignment_status",
+    "code": "COMPLETED",
+    "label": "Completed",
+    "page": 27
+  },
+  {
+    "category": "script_assignments.assignment_status",
+    "code": "RETURNED",
+    "label": "Returned",
+    "page": 27
+  },
+  {
+    "category": "script_assignments.assignment_status",
+    "code": "REASSIGNED",
+    "label": "Reassigned",
+    "page": 27
+  },
+  {
+    "category": "marking_records.marking_status",
+    "code": "DRAFT",
+    "label": "Draft",
+    "page": 27
+  },
+  {
+    "category": "marking_records.marking_status",
+    "code": "SUBMITTED",
+    "label": "Submitted",
+    "page": 27
+  },
+  {
+    "category": "marking_records.marking_status",
+    "code": "RETURNED",
+    "label": "Returned",
+    "page": 27
+  },
+  {
+    "category": "marking_records.marking_status",
+    "code": "RESUBMITTED",
+    "label": "Resubmitted",
+    "page": 27
+  },
+  {
+    "category": "marking_records.validation_status",
+    "code": "INCOMPLETE",
+    "label": "Incomplete",
+    "page": 27
+  },
+  {
+    "category": "marking_records.validation_status",
+    "code": "VALID",
+    "label": "Valid",
+    "page": 27
+  },
+  {
+    "category": "marking_records.validation_status",
+    "code": "BLOCKED",
+    "label": "Blocked",
+    "page": 27
+  },
+  {
+    "category": "optional_question_selections.selection_status",
+    "code": "ATTEMPTED",
+    "label": "Attempted",
+    "page": 27
+  },
+  {
+    "category": "optional_question_selections.selection_status",
+    "code": "SELECTED_UNANSWERED",
+    "label": "Selected Unanswered",
+    "page": 27
+  },
+  {
+    "category": "marking_entries.answer_status",
+    "code": "ANSWERED",
+    "label": "Answered",
+    "page": 27
+  },
+  {
+    "category": "marking_entries.answer_status",
+    "code": "UNANSWERED",
+    "label": "Unanswered",
+    "page": 27
+  },
+  {
+    "category": "marking_entries.answer_status",
+    "code": "NOT_APPLICABLE",
+    "label": "Not Applicable",
+    "page": 27
+  },
+  {
+    "category": "marking_workflow_actions.action_type",
+    "code": "SUBMITTED",
+    "label": "Submitted",
+    "page": 27
+  },
+  {
+    "category": "marking_workflow_actions.action_type",
+    "code": "RETURNED",
+    "label": "Returned",
+    "page": 27
+  },
+  {
+    "category": "marking_workflow_actions.action_type",
+    "code": "RESUBMITTED",
+    "label": "Resubmitted",
+    "page": 27
+  },
+  {
+    "category": "marking_workflow_actions.action_type",
+    "code": "TEACHER_CORRECTION",
+    "label": "Teacher Correction",
+    "page": 27
+  },
+  {
+    "category": "marking_workflow_actions.action_type",
+    "code": "TECHNICAL_PAUSE",
+    "label": "Technical Pause",
+    "page": 27
+  },
+  {
+    "category": "quality_sample_items.sample_status",
+    "code": "PENDING",
+    "label": "Pending",
+    "page": 28
+  },
+  {
+    "category": "quality_sample_items.sample_status",
+    "code": "REVIEWED",
+    "label": "Reviewed",
+    "page": 28
+  },
+  {
+    "category": "quality_sample_items.sample_status",
+    "code": "SKIPPED",
+    "label": "Skipped",
+    "page": 28
+  },
+  {
+    "category": "quality_sample_items.sample_status",
+    "code": "REPLACED",
+    "label": "Replaced",
+    "page": 28
+  },
+  {
+    "category": "performance_recommendations.priority",
+    "code": "NORMAL",
+    "label": "Normal",
+    "page": 28
+  },
+  {
+    "category": "performance_recommendations.priority",
+    "code": "HIGH",
+    "label": "High",
+    "page": 28
+  },
+  {
+    "category": "performance_recommendations.decision_status",
+    "code": "PENDING",
+    "label": "Pending",
+    "page": 28
+  },
+  {
+    "category": "performance_recommendations.decision_status",
+    "code": "DECIDED",
+    "label": "Decided",
+    "page": 28
+  },
+  {
+    "category": "improvement_packages.package_status",
+    "code": "DRAFT",
+    "label": "Draft",
+    "page": 28
+  },
+  {
+    "category": "improvement_packages.package_status",
+    "code": "PUBLISHED",
+    "label": "Published",
+    "page": 28
+  },
+  {
+    "category": "improvement_packages.package_status",
+    "code": "RETIRED",
+    "label": "Retired",
+    "page": 28
+  },
+  {
+    "category": "package_versions.version_status",
+    "code": "DRAFT",
+    "label": "Draft",
+    "page": 28
+  },
+  {
+    "category": "package_versions.version_status",
+    "code": "PUBLISHED",
+    "label": "Published",
+    "page": 28
+  },
+  {
+    "category": "package_versions.version_status",
+    "code": "SUPERSEDED",
+    "label": "Superseded",
+    "page": 28
+  },
+  {
+    "category": "package_resources.stage_code",
+    "code": "LEARNING_MATERIALS",
+    "label": "Learning Materials",
+    "page": 28
+  },
+  {
+    "category": "package_resources.stage_code",
+    "code": "WORKED_EXAMPLES",
+    "label": "Worked Examples",
+    "page": 28
+  },
+  {
+    "category": "package_resources.stage_code",
+    "code": "TEXTBOOK_EXERCISE",
+    "label": "Textbook Exercise",
+    "page": 28
+  },
+  {
+    "category": "package_resources.stage_code",
+    "code": "SOLUTIONS",
+    "label": "Solutions",
+    "page": 29
+  },
+  {
+    "category": "package_resources.resource_type",
+    "code": "VIDEO_LINK",
+    "label": "Video Link",
+    "page": 29
+  },
+  {
+    "category": "package_resources.resource_type",
+    "code": "FILE",
+    "label": "File",
+    "page": 29
+  },
+  {
+    "category": "package_resources.resource_type",
+    "code": "TEXT",
+    "label": "Text",
+    "page": 29
+  },
+  {
+    "category": "package_resources.resource_type",
+    "code": "SOLUTION",
+    "label": "Solution",
+    "page": 29
+  },
+  {
+    "category": "package_assignments.assignment_mode",
+    "code": "CURRENT_WEEK",
+    "label": "Current Week",
+    "page": 29
+  },
+  {
+    "category": "package_assignments.assignment_mode",
+    "code": "FUTURE_WEEK",
+    "label": "Future Week",
+    "page": 29
+  },
+  {
+    "category": "package_assignments.assignment_mode",
+    "code": "REASSIGNMENT",
+    "label": "Reassignment",
+    "page": 29
+  },
+  {
+    "category": "package_assignments.assignment_status",
+    "code": "SCHEDULED",
+    "label": "Scheduled",
+    "page": 29
+  },
+  {
+    "category": "package_assignments.assignment_status",
+    "code": "ACTIVATION_BLOCKED",
+    "label": "Activation Blocked",
+    "page": 29
+  },
+  {
+    "category": "package_assignments.assignment_status",
+    "code": "ACTIVE",
+    "label": "Active",
+    "page": 29
+  },
+  {
+    "category": "package_assignments.assignment_status",
+    "code": "OVERDUE",
+    "label": "Overdue",
+    "page": 29
+  },
+  {
+    "category": "package_assignments.assignment_status",
+    "code": "COMPLETED",
+    "label": "Completed",
+    "page": 29
+  },
+  {
+    "category": "package_assignments.assignment_status",
+    "code": "CANCELLED",
+    "label": "Cancelled",
+    "page": 29
+  },
+  {
+    "category": "package_stage_progress.stage_code",
+    "code": "INITIAL_MCQ",
+    "label": "Initial diagnostic MCQ",
+    "page": 29
+  },
+  {
+    "category": "package_stage_progress.stage_code",
+    "code": "LEARNING_MATERIALS",
+    "label": "Learning materials",
+    "page": 29
+  },
+  {
+    "category": "package_stage_progress.stage_code",
+    "code": "WORKED_EXAMPLES",
+    "label": "Worked examples",
+    "page": 29
+  },
+  {
+    "category": "package_stage_progress.stage_code",
+    "code": "TEXTBOOK_EXERCISE",
+    "label": "Textbook exercise and confirmation",
+    "page": 29
+  },
+  {
+    "category": "package_stage_progress.stage_code",
+    "code": "FINAL_MCQ",
+    "label": "Final MCQ",
+    "page": 29
+  },
+  {
+    "category": "package_stage_progress.stage_code",
+    "code": "RESULTS_SOLUTIONS",
+    "label": "Results and solutions",
+    "page": 29
+  },
+  {
+    "category": "package_stage_progress.stage_status",
+    "code": "LOCKED",
+    "label": "Locked",
+    "page": 29
+  },
+  {
+    "category": "package_stage_progress.stage_status",
+    "code": "AVAILABLE",
+    "label": "Available",
+    "page": 29
+  },
+  {
+    "category": "package_stage_progress.stage_status",
+    "code": "IN_PROGRESS",
+    "label": "In Progress",
+    "page": 29
+  },
+  {
+    "category": "package_stage_progress.stage_status",
+    "code": "COMPLETED",
+    "label": "Completed",
+    "page": 29
+  },
+  {
+    "category": "mcq_attempts.attempt_status",
+    "code": "IN_PROGRESS",
+    "label": "In Progress",
+    "page": 29
+  },
+  {
+    "category": "mcq_attempts.attempt_status",
+    "code": "SUBMITTED",
+    "label": "Submitted",
+    "page": 29
+  },
+  {
+    "category": "monitoring_tasks.task_status",
+    "code": "OPEN",
+    "label": "Open",
+    "page": 30
+  },
+  {
+    "category": "monitoring_tasks.task_status",
+    "code": "RESOLVED",
+    "label": "Resolved",
+    "page": 30
+  },
+  {
+    "category": "monitoring_tasks.task_status",
+    "code": "CLOSED",
+    "label": "Closed",
+    "page": 30
+  },
+  {
+    "category": "zoom_classes.class_status",
+    "code": "SCHEDULED",
+    "label": "Scheduled",
+    "page": 30
+  },
+  {
+    "category": "zoom_classes.class_status",
+    "code": "CHANGED",
+    "label": "Changed",
+    "page": 30
+  },
+  {
+    "category": "zoom_classes.class_status",
+    "code": "CANCELLED",
+    "label": "Cancelled",
+    "page": 30
+  },
+  {
+    "category": "zoom_classes.class_status",
+    "code": "COMPLETED",
+    "label": "Completed",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "NON_SUBMISSION",
+    "label": "Non Submission",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "ABSENCE",
+    "label": "Absence",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "PACKAGE_OVERDUE",
+    "label": "Package Overdue",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "FURTHER_SUPPORT",
+    "label": "Further Support",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "WORKLOAD_CONFLICT",
+    "label": "Workload Conflict",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "MONITORING_OUTCOME",
+    "label": "Monitoring Outcome",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "NO_EVIDENCE",
+    "label": "No Evidence",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "MARKING_ISSUE",
+    "label": "Marking Issue",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "RESULT_REVIEW",
+    "label": "Result Review",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "BACKUP_FAILURE",
+    "label": "Backup Failure",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "SECURITY",
+    "label": "Security",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_type",
+    "code": "OTHER",
+    "label": "Other",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.severity",
+    "code": "INFO",
+    "label": "Info",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.severity",
+    "code": "WARNING",
+    "label": "Warning",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.severity",
+    "code": "HIGH",
+    "label": "High",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.severity",
+    "code": "CRITICAL",
+    "label": "Critical",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_status",
+    "code": "OPEN",
+    "label": "Open",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_status",
+    "code": "REVIEWED",
+    "label": "Reviewed",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_status",
+    "code": "RESOLVED",
+    "label": "Resolved",
+    "page": 30
+  },
+  {
+    "category": "attention_alerts.alert_status",
+    "code": "DISMISSED",
+    "label": "Dismissed",
+    "page": 30
+  },
+  {
+    "category": "backup_runs.run_type",
+    "code": "DAILY_BACKUP",
+    "label": "Daily Backup",
+    "page": 30
+  },
+  {
+    "category": "backup_runs.run_type",
+    "code": "TEST_RESTORE",
+    "label": "Test Restore",
+    "page": 30
+  },
+  {
+    "category": "backup_runs.run_status",
+    "code": "RUNNING",
+    "label": "Running",
+    "page": 30
+  },
+  {
+    "category": "backup_runs.run_status",
+    "code": "SUCCESS",
+    "label": "Success",
+    "page": 31
+  },
+  {
+    "category": "backup_runs.run_status",
+    "code": "FAILED",
+    "label": "Failed",
+    "page": 31
+  },
+  {
+    "category": "deletion_requests.request_status",
+    "code": "REQUESTED",
+    "label": "Requested",
+    "page": 31
+  },
+  {
+    "category": "deletion_requests.request_status",
+    "code": "APPROVED",
+    "label": "Approved",
+    "page": 31
+  },
+  {
+    "category": "deletion_requests.request_status",
+    "code": "REJECTED",
+    "label": "Rejected",
+    "page": 31
+  },
+  {
+    "category": "deletion_requests.request_status",
+    "code": "EXECUTING",
+    "label": "Executing",
+    "page": 31
+  },
+  {
+    "category": "deletion_requests.request_status",
+    "code": "COMPLETED",
+    "label": "Completed",
+    "page": 31
+  },
+  {
+    "category": "deletion_requests.request_status",
+    "code": "FAILED",
+    "label": "Failed",
+    "page": 31
+  },
+  {
+    "category": "deletion_audit_records.final_status",
+    "code": "COMPLETED",
+    "label": "Completed",
+    "page": 31
+  },
+  {
+    "category": "deletion_audit_records.final_status",
+    "code": "FAILED",
+    "label": "Failed",
+    "page": 31
+  },
+  {
+    "category": "maintenance_windows.maintenance_type",
+    "code": "SCHEDULED",
+    "label": "Scheduled",
+    "page": 31
+  },
+  {
+    "category": "maintenance_windows.maintenance_type",
+    "code": "EMERGENCY",
+    "label": "Emergency",
+    "page": 31
+  },
+  {
+    "category": "maintenance_windows.maintenance_status",
+    "code": "PLANNED",
+    "label": "Planned",
+    "page": 31
+  },
+  {
+    "category": "maintenance_windows.maintenance_status",
+    "code": "IN_PROGRESS",
+    "label": "In Progress",
+    "page": 31
+  },
+  {
+    "category": "maintenance_windows.maintenance_status",
+    "code": "COMPLETED",
+    "label": "Completed",
+    "page": 31
+  },
+  {
+    "category": "maintenance_windows.maintenance_status",
+    "code": "CANCELLED",
+    "label": "Cancelled",
+    "page": 31
+  },
+  {
+    "category": "support_incidents.severity",
+    "code": "CRITICAL",
+    "label": "Critical",
+    "page": 31
+  },
+  {
+    "category": "support_incidents.severity",
+    "code": "MAJOR",
+    "label": "Major",
+    "page": 31
+  },
+  {
+    "category": "support_incidents.severity",
+    "code": "MINOR",
+    "label": "Minor",
+    "page": 31
+  },
+  {
+    "category": "support_incidents.incident_status",
+    "code": "OPEN",
+    "label": "Open",
+    "page": 31
+  },
+  {
+    "category": "support_incidents.incident_status",
+    "code": "INVESTIGATING",
+    "label": "Investigating",
+    "page": 31
+  },
+  {
+    "category": "support_incidents.incident_status",
+    "code": "MONITORING",
+    "label": "Monitoring",
+    "page": 31
+  },
+  {
+    "category": "support_incidents.incident_status",
+    "code": "RESOLVED",
+    "label": "Resolved",
+    "page": 31
+  },
+  {
+    "category": "support_incidents.incident_status",
+    "code": "CLOSED",
+    "label": "Closed",
+    "page": 31
+  },
+  {
+    "category": "system_health_events.health_status",
+    "code": "OK",
+    "label": "Ok",
+    "page": 31
+  },
+  {
+    "category": "system_health_events.health_status",
+    "code": "WARNING",
+    "label": "Warning",
+    "page": 31
+  },
+  {
+    "category": "system_health_events.health_status",
+    "code": "CRITICAL",
+    "label": "Critical",
+    "page": 31
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PAPER_RELEASED",
+    "label": "Paper released",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PAPER_DUE_24H",
+    "label": "Paper due in 24 hours",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PAPER_LATE_WINDOW_STARTED",
+    "label": "Late window started",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PAPER_LATE_WINDOW_CLOSING",
+    "label": "Late window closing soon",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "RESULT_RELEASED",
+    "label": "Result released",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "RESULT_REVISED",
+    "label": "Result revised",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PACKAGE_ASSIGNED",
+    "label": "Improvement package assigned",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PACKAGE_ACTIVATED",
+    "label": "Scheduled package activated",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PACKAGE_DUE_24H",
+    "label": "Package due in 24 hours",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PACKAGE_OVERDUE",
+    "label": "Package overdue",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PACKAGE_OVERDUE_7D",
+    "label": "Package overdue for seven days",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PACKAGE_ACTIVATION_BLOCKED",
+    "label": "Package activation blocked",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "ZOOM_REMINDER_24H",
+    "label": "Zoom class in 24 hours",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "ZOOM_REMINDER_1H",
+    "label": "Zoom class in one hour",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "ZOOM_CHANGED",
+    "label": "Zoom class changed",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "ZOOM_CANCELLED",
+    "label": "Zoom class cancelled",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PAYMENT_DUE_3D",
+    "label": "Payment due in three days",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PAYMENT_DUE_TODAY",
+    "label": "Payment due today",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "PAYMENT_GRACE_ENDING_1D",
+    "label": "Grace period ends tomorrow",
+    "page": 32
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "COMPREHEND_REQUIREMENT",
+    "label": "Understand the question requirement",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "EXTRACT_GIVEN_DATA",
+    "label": "Extract given information",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "INTERPRET_MATH_LANGUAGE",
+    "label": "Interpret mathematical language",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "MODEL_PROBLEM",
+    "label": "Form a mathematical model",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "SELECT_METHOD",
+    "label": "Select an appropriate method",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "EXPLAIN_REASONING",
+    "label": "Explain mathematical reasoning",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "CHECK_REASONABLENESS",
+    "label": "Check reasonableness",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "SHOW_WORKING",
+    "label": "Show clear working",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "USE_CORRECT_NOTATION",
+    "label": "Use correct notation",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "ARITHMETIC_OPERATIONS",
+    "label": "Perform arithmetic operations",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "FRACTION_OPERATIONS",
+    "label": "Operate with fractions",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "DECIMAL_PERCENT_OPERATION",
+    "label": "Operate with decimals and percentages",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "RATIO_PROPORTION",
+    "label": "Apply ratio and proportion",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "UNIT_CONVERSION",
+    "label": "Convert units",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "ESTIMATE_ROUND",
+    "label": "Estimate and round",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "EXPAND_EXPRESSIONS",
+    "label": "Expand algebraic expressions",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "FACTORISE_EXPRESSIONS",
+    "label": "Factorise algebraic expressions",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "SIMPLIFY_ALGEBRA",
+    "label": "Simplify algebraic expressions",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "SUBSTITUTE_VALUES",
+    "label": "Substitute values",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "SOLVE_LINEAR_EQUATION",
+    "label": "Solve a linear equation",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "SOLVE_SIMULTANEOUS",
+    "label": "Solve simultaneous equations",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "SOLVE_QUADRATIC",
+    "label": "Solve a quadratic equation",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "CHANGE_FORMULA_SUBJECT",
+    "label": "Change the subject of a formula",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "SOLVE_INEQUALITY",
+    "label": "Solve and represent inequalities",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "APPLY_INDEX_LAWS",
+    "label": "Apply index laws",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "APPLY_LOG_LAWS",
+    "label": "Apply logarithm laws",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "IDENTIFY_SEQUENCE_RULE",
+    "label": "Identify a sequence rule",
+    "page": 18
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "FIND_NTH_TERM",
+    "label": "Find an nth term",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "FIND_SEQUENCE_SUM",
+    "label": "Find a sequence sum",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "DRAW_GEOMETRIC_DIAGRAM",
+    "label": "Draw and label a diagram",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "APPLY_ANGLE_FACTS",
+    "label": "Apply angle facts",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "APPLY_CONGRUENCE",
+    "label": "Apply congruence",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "APPLY_SIMILARITY",
+    "label": "Apply similarity and proportionality",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "APPLY_CIRCLE_THEOREM",
+    "label": "Apply circle theorems",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "PROVE_GEOMETRIC_RESULT",
+    "label": "Prove a geometric result",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "GEOMETRIC_CONSTRUCTION",
+    "label": "Perform a geometric construction",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "MEASURE_SCALE_DIAGRAM",
+    "label": "Use measurement and scale diagrams",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "MENSURATION_PERIMETER",
+    "label": "Calculate perimeter or arc length",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "MENSURATION_AREA",
+    "label": "Calculate area",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "MENSURATION_SURFACE_AREA",
+    "label": "Calculate surface area",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "MENSURATION_VOLUME",
+    "label": "Calculate volume",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "CHOOSE_GRAPH_SCALE",
+    "label": "Choose a graph scale",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "PLOT_GRAPH",
+    "label": "Plot a graph",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "INTERPRET_GRAPH",
+    "label": "Interpret a graph",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "FIND_LINE_EQUATION",
+    "label": "Find a straight-line equation",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "REPRESENT_DATA",
+    "label": "Represent statistical data",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "CALCULATE_STATISTIC",
+    "label": "Calculate a statistic",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "INTERPRET_DATA",
+    "label": "Interpret data",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "BUILD_SAMPLE_SPACE",
+    "label": "Construct a sample space",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "CALCULATE_PROBABILITY",
+    "label": "Calculate probability",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "USE_SET_NOTATION",
+    "label": "Use set notation and Venn diagrams",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "APPLY_TRIG_RATIO",
+    "label": "Apply a trigonometric ratio",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "USE_TRIG_TABLE_CALCULATOR",
+    "label": "Use trigonometric table or calculator",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "APPLY_PYTHAGORAS",
+    "label": "Apply Pythagoras theorem",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "MATRIX_OPERATION",
+    "label": "Perform matrix operations",
+    "page": 19
+  },
+  {
+    "category": "skills.skill_code",
+    "code": "FINANCIAL_CALCULATION",
+    "label": "Perform a financial calculation",
+    "page": 19
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "NOE_NO_ERROR",
+    "label": "No error",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_CONCEPT_NOT_UNDERSTOOD",
+    "label": "Concept not understood",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_CONCEPTS_CONFUSED",
+    "label": "Related concepts confused",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_WRONG_METHOD_SELECTED",
+    "label": "Wrong method selected",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_METHOD_INCOMPLETE",
+    "label": "Method incomplete",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_FORMULA_NOT_KNOWN",
+    "label": "Required formula not known",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_FORMULA_RECALLED_INCORRECTLY",
+    "label": "Formula recalled incorrectly",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_FORMULA_APPLIED_INCORRECTLY",
+    "label": "Formula applied incorrectly",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_THEOREM_NOT_KNOWN",
+    "label": "Required theorem not known",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_THEOREM_CONDITIONS_IGNORED",
+    "label": "Theorem conditions ignored",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_THEOREM_APPLIED_INCORRECTLY",
+    "label": "Theorem applied incorrectly",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_DEFINITION_PROPERTY_MISUNDERSTOOD",
+    "label": "Definition or property misunderstood",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_REQUIREMENT_MISINTERPRETED",
+    "label": "Question requirement misinterpreted",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_MODEL_INCORRECT",
+    "label": "Mathematical model or representation incorrect",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_EQUATION_SETUP_INCORRECT",
+    "label": "Equation setup incorrect",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_ALGEBRA_TRANSFORMATION_INVALID",
+    "label": "Invalid algebraic transformation",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_INEQUALITY_RULE_INCORRECT",
+    "label": "Inequality rule used incorrectly",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_RATIO_PROPORTION_SETUP_INCORRECT",
+    "label": "Ratio or proportion setup incorrect",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_SEQUENCE_RULE_INCORRECT",
+    "label": "Sequence rule incorrect",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_INDEX_LOG_LAW_INCORRECT",
+    "label": "Index or logarithm law incorrect",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_SET_RELATION_INCORRECT",
+    "label": "Set relationship incorrect",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_PROBABILITY_MODEL_INCORRECT",
+    "label": "Probability model incorrect",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_STATISTICAL_METHOD_INCORRECT",
+    "label": "Statistical method incorrect",
+    "page": 20
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_GRAPH_RELATIONSHIP_INCORRECT",
+    "label": "Graph relationship misunderstood",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_GEOMETRIC_REASONING_INCORRECT",
+    "label": "Geometric reasoning incorrect",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_PROOF_REASON_MISSING",
+    "label": "Proof reason or justification missing",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_CONSTRUCTION_METHOD_INCORRECT",
+    "label": "Construction method incorrect",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_TRIG_RATIO_INCORRECT",
+    "label": "Wrong trigonometric ratio selected",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_MENSURATION_MODEL_INCORRECT",
+    "label": "Mensuration model incorrect",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_MATRIX_RULE_INCORRECT",
+    "label": "Matrix rule incorrect",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_UNIT_CONVERSION_METHOD_INCORRECT",
+    "label": "Unit-conversion method incorrect",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "ACA_ANSWER_FORM_INCORRECT",
+    "label": "Answer not in required mathematical form",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_ARITHMETIC_ERROR",
+    "label": "Arithmetic calculation error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_SIGN_ERROR",
+    "label": "Sign error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_DECIMAL_PLACE_ERROR",
+    "label": "Decimal-place error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_FRACTION_OPERATION_ERROR",
+    "label": "Fraction operation error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_ROUNDING_ERROR",
+    "label": "Rounding or approximation error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_TRANSPOSITION_ERROR",
+    "label": "Transposition error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_SUBSTITUTION_ERROR",
+    "label": "Substitution error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_COPYING_ERROR",
+    "label": "Copying or transcription error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_SIMPLIFICATION_ERROR",
+    "label": "Simplification error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_FACTORISATION_ERROR",
+    "label": "Factorisation execution error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_EXPANSION_ERROR",
+    "label": "Expansion execution error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_ORDER_OF_OPERATIONS_ERROR",
+    "label": "Order-of-operations error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_UNIT_OMITTED",
+    "label": "Unit omitted",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_UNIT_INCORRECT",
+    "label": "Incorrect unit",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_NOTATION_INCORRECT",
+    "label": "Notation or symbol incorrect",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_LABEL_MISSING",
+    "label": "Required label missing",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_DIAGRAM_INACCURATE",
+    "label": "Diagram drawn inaccurately",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_GRAPH_SCALE_ERROR",
+    "label": "Graph scale error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_GRAPH_PLOTTING_ERROR",
+    "label": "Graph plotting error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_GRAPH_LINE_CURVE_ERROR",
+    "label": "Graph line or curve error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_MEASUREMENT_READING_ERROR",
+    "label": "Measurement or table-reading error",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_WORKING_STEP_OMITTED",
+    "label": "Working step omitted",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_INCOMPLETE_ANSWER",
+    "label": "Answer incomplete",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_FINAL_ANSWER_NOT_STATED",
+    "label": "Final answer not stated",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_CORRECT_METHOD_WRONG_FINAL",
+    "label": "Correct method but wrong final answer",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_EXTRA_CONTRADICTORY_ANSWER",
+    "label": "Extra contradictory answer",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_QUESTION_MISREAD",
+    "label": "Question detail misread",
+    "page": 21
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "EXE_CARELESS_SELECTION",
+    "label": "Careless answer selection",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_NOT_ATTEMPTED",
+    "label": "Question not attempted",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_SELECTED_UNANSWERED",
+    "label": "Selected optional question left unanswered",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_ANSWER_UNREADABLE",
+    "label": "Answer unreadable",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_PAGE_MISSING",
+    "label": "Answer page missing",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_SCAN_CROPPED",
+    "label": "Answer cropped in scan",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_WRONG_PAGE_ORDER",
+    "label": "PDF pages in wrong order",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_WRONG_QUESTION_NUMBER",
+    "label": "Wrong or missing question number",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_OPTIONAL_SELECTION_UNCLEAR",
+    "label": "Optional-question selection unclear",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_MULTIPLE_OPTIONAL_ANSWERS",
+    "label": "Too many optional questions answered",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_ANSWER_UNEXPECTED_LOCATION",
+    "label": "Answer written in unexpected location",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_DUPLICATE_PAGE",
+    "label": "Duplicate page uploaded",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_BLANK_PAGE",
+    "label": "Blank page uploaded",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_TECHNICAL_REUPLOAD_REQUIRED",
+    "label": "Technical re-upload required",
+    "page": 22
+  },
+  {
+    "category": "mistake_types.mistake_code",
+    "code": "PRO_OTHER_PROCESS_ISSUE",
+    "label": "Other process or submission issue",
+    "page": 22
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "ACCESS_SUSPENDED",
+    "label": "Academic access suspended",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "ACCESS_RESTORED",
+    "label": "Academic access restored",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "ACCOUNT_LOCKED",
+    "label": "Account temporarily locked",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "MAINTENANCE_ANNOUNCED",
+    "label": "Scheduled maintenance announced",
+    "page": 32
+  },
+  {
+    "category": "notifications.event_code",
+    "code": "SYSTEM_MESSAGE",
+    "label": "System message",
+    "page": 32
+  }
+]

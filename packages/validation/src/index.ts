@@ -55,3 +55,27 @@ export const submissionIntentSchema = z.strictObject({
   }),
   state: z.literal("QUARANTINE"),
 });
+
+export const zoomMeetingUrl = z.string().refine((value) => {
+  let link: URL;
+  try {
+    link = new URL(value);
+  } catch {
+    return false;
+  }
+  return link.protocol === "https:" && (link.hostname === "zoom.us" || link.hostname.endsWith(".zoom.us"))
+    && !link.username && !link.password && !link.port && /^\/j\/\d+\/?$/.test(link.pathname);
+}, "Use an HTTPS Zoom meeting link.");
+
+export const studentDashboardSchema = z.object({
+  role: z.literal("student"),
+  records: z.array(z.object({
+    id: z.uuid(), title: z.string(), overview: studentOverviewSchema,
+    nextClass: z.object({ title: z.string(), startsAt: zonedDate, url: zoomMeetingUrl.catch("") }).nullish(),
+  })),
+});
+
+export const studentSessionSchema = {
+  success: z.object({ accessToken: z.string().min(1) }),
+  error: z.object({ code: z.string() }),
+};

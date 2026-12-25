@@ -1,0 +1,29 @@
+﻿"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Bell, BookOpen, LayoutGrid, Monitor } from "lucide-react";
+
+export function WorkspaceNav({ role }: { role: "student" | "teacher" | "marker" | "technical_admin" }) {
+  const pathname = usePathname();
+  const links = [
+    { href: `/dashboard/${role}`, label: "Overview", icon: LayoutGrid },
+    ...(role === "teacher" ? [{ href: "/teaching", label: "Batches and classes", icon: BookOpen }] : []),
+    { href: "/notifications", label: "Notifications", icon: Bell },
+    { href: "/sessions", label: "Sessions", icon: Monitor },
+  ];
+
+  return (
+    <nav aria-label="Workspace" className="flex flex-wrap gap-1 px-3 pb-3 lg:grid lg:px-4">
+      {links.map(({ href, label, icon: Icon }) => {
+        const current = pathname === href || pathname.startsWith(`${href}/`);
+        return (
+          <Link key={href} href={href} aria-current={current ? "page" : undefined}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-teal-200 lg:gap-3 ${current ? "bg-white/12 text-white" : "hover:bg-white/8 hover:text-white"}`}>
+            <Icon size={17} aria-hidden />{label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}

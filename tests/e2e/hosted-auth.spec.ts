@@ -1,0 +1,100 @@
+import { readFile } from "node:fs/promises";
+import { expect, test, type Locator } from "@playwright/test";
+
+const ref = process.env.EDUPULSE_HOSTED_AUTH_TEST_REF;
+const approved = Boolean(ref && /^[a-z]{20}$/.test(ref)
+  && ref === process.env.SUPABASE_DEV_PROJECT_REF && ref !== process.env.SUPABASE_PROD_PROJECT_REF);
+
+const folder = `.local-tools/edupulse-seed`;
+const identities = [
+  { key: "student-01", dashboard: "student", otp: false },
+  { key: "teacher", dashboard: "teacher", otp: true },
+  { key: "marker-1", dashboard: "marker", otp: true },
+  { key: "administrator", dashboard: "technical_admin", otp: true },
+] as const;
+
+async function credentials(key: typeof identities[number]["key"]) {
+  if (!approved) throw new Error("An explicit hosted development target is required.");
+  const manifest = JSON.parse(await readFile(`${folder}/${ref}.json`, "utf8"));
+  const account = manifest.accounts?.[key];
+  if (manifest.projectRef !== ref || manifest.seedTag !== "edupulse-dev-v1" ||
+      account?.email !== `${key}@edu-demo.example` || typeof account.password !== "string" ||
+      !/^[a-f0-9-]{36}$/i.test(account.id ?? "")) throw new Error("Synthetic credential inventory could not be verified.");
+  return account as { email: string; password: string; id: string };
+}
+
+// Pass fixture secrets directly to the DOM without including them in locator action logs.
+async function enterSecret(locator: Locator, value: string) {
+  await locator.evaluate((node, secret) => {
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+    setter?.call(node, secret);
+    node.dispatchEvent(new Event("input", { bubbles: true }));
+  }, value);
+}
+
+test.use({ trace: "off", video: "off", screenshot: "off" });
+
+test.describe("authorized hosted synthetic Auth", () => {
+  test.skip(!approved, "Requires an explicitly selected hosted development project and its local seed manifest.");
+
+  for (const entry of identities) {
+    test(`${entry.dashboard} signs in, opens its dashboard and signs out`, async ({ page }) => {
+      const account = await credentials(entry.key);
+      await page.goto("/login");
+      await page.getByLabel("Account email").fill(account.email);
+      await enterSecret(page.getByLabel("Password", { exact: true }), account.password);
+      const started = Date.now();
+      await page.getByRole("button", { name: "Sign in", exact: true }).click();
+      if (entry.otp) {
+        await expect(page).toHaveURL(new RegExp(`/(verify-email|dashboard/${entry.dashboard})$`));
+      }
+      if (entry.otp && new URL(page.url()).pathname === "/verify-email") {
+        let code: string | undefined;
+        await expect.poll(async () => {
+          try {
+            const delivery = JSON.parse(await readFile(`${folder}/otp/${ref}/${account.id}.json`, "utf8"));
+            if (delivery.email === account.email && delivery.expiresAt >= started + 540000
+              && /^\d{6}$/.test(delivery.code)) code = delivery.code;
+          } catch {}
+          return Boolean(code);
+        }).toBe(true);
+        await enterSecret(page.getByLabel("Verification code"), code!);
+        await page.getByRole("button", { name: "Verify code" }).click();
+      }
+      await expect(page).toHaveURL(new RegExp(`/dashboard/${entry.dashboard}$`));
+      if (entry.dashboard === "student" || entry.dashboard === "teacher") {
+        const sidebar = page.getByRole("navigation", { name: "Workspace" });
+        const originalSidebar = await sidebar.elementHandle();
+        const destinations = [
+          ["Notifications", "Notifications"],
+          ["Sessions", "Active sessions"],
+          ...(entry.dashboard === "teacher" ? [["Batches and classes", "Batches and classes"]] : []),
+        ];
+        for (const [label, heading] of destinations) {
+          const link = sidebar.getByRole("link", { name: label });
+          await link.click();
+          await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+          await expect(link).toHaveAttribute("aria-current", "page");
+          expect(await sidebar.evaluate((current, original) => current === original, originalSidebar)).toBe(true);
+        }
+        await sidebar.getByRole("link", { name: "Overview" }).click();
+        await expect(page).toHaveURL(new RegExp(`/dashboard/${entry.dashboard}$`));
+      }
+      await page.getByRole("button", { name: "Sign out" }).click();
+      await expect(page).toHaveURL(/\/login$/);
+      await page.goto(`/dashboard/${entry.dashboard}`);
+      await expect(page).toHaveURL(/\/login$/);
+    });
+  }
+
+  test("mobile student authenticates, loads its batch and signs out", async ({ page }) => {
+    const account = await credentials("student-01");
+    await page.goto("http://localhost:3301/dashboard/");
+    await page.getByLabel("Account email").fill(account.email);
+    await enterSecret(page.getByLabel("Password", { exact: true }), account.password);
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Demo Grade 10 Mathematics English" })).toBeVisible();
+    await page.getByRole("button", { name: "Sign out", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Student sign-in" })).toBeVisible();
+  });
+});

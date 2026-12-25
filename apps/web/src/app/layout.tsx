@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "EduPulse",
   description: "O/L Mathematics learning and assessment.",
-  icons: { icon: "/edupulse.svg" },
+  icons: { icon: "/edupulse-mark.png", apple: "/edupulse-mark.png" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

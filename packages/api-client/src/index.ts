@@ -1,5 +1,5 @@
 import type { ApiStatus, StudentOverview } from "@edupulse/types";
-import { apiOriginSchema, apiStatusSchema, studentOverviewSchema, submissionIntentSchema, validatePdfEnvelope } from "@edupulse/validation";
+import { apiOriginSchema, apiStatusSchema, studentOverviewSchema, studentDashboardSchema, studentSessionSchema, submissionIntentSchema, validatePdfEnvelope } from "@edupulse/validation";
 
 export function createApiClient(
   origin: string,
@@ -10,6 +10,33 @@ export function createApiClient(
 ) {
   const base = apiOriginSchema(allowHttpLoopback).parse(origin);
   return {
+    async signInStudent(input: { email: string; password: string }) {
+      const response = await fetcher(new URL("/api/v1/student/session", base), {
+        method: "POST", cache: "no-store", credentials: "omit", redirect: "error",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify(input),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) {
+        const failure = studentSessionSchema.error.safeParse(await response.json());
+        throw new Error(failure.success ? failure.data.code : "SIGN_IN_FAILED");
+      }
+      return studentSessionSchema.success.parse(await response.json()).accessToken;
+    },
+    async studentDashboard(token: string) {
+      const response = await fetcher(new URL("/api/v1/student/dashboard", base), {
+        cache: "no-store", credentials: "omit", redirect: "error",
+        headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw new Error(response.status === 401 ? "SESSION_EXPIRED" : "DASHBOARD_UNAVAILABLE");
+      return studentDashboardSchema.parse(await response.json());
+    },
+    async endStudentSession(token: string) {
+      const response = await fetcher(new URL("/api/v1/student/session", base), {
+        method: "DELETE", cache: "no-store", credentials: "omit", redirect: "error",
+        headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(8000),
+      });
+      if (!response.ok && response.status !== 401) throw new Error("REVOKE_FAILED");
+    },
     async status(signal?: AbortSignal): Promise<ApiStatus> {
       const response = await fetcher(new URL("/api/v1/status", base), {
         cache: "no-store",
@@ -47,16 +74,20 @@ export function createApiClient(
         headers: { Authorization: `Bearer ${token}` },
       });
       if (!response.ok) throw new Error("The PDF upload could not be authorized.");
-      const intent = submissionIntentSchema.parse(await response.json());
-      const form = new FormData();
-      form.append("cacheControl", "0");
-      form.append("", new Blob([file], { type: "application/pdf" }), "submission.pdf");
-      const uploaded = await fetcher(intent.uploadUrl, {
-        method: "PUT", credentials: "omit", redirect: "error", signal, body: form,
-        headers: { "x-upsert": "false" },
-      });
-      if (!uploaded.ok) throw new Error("The PDF upload did not reach quarantine.");
-      return { assetId: intent.assetId, state: intent.state };
+      return uploadQuarantinedPdf(await response.json(), file, signal, fetcher);
     },
   };
+}
+
+export async function uploadQuarantinedPdf(value: unknown, file: Blob, signal?: AbortSignal, fetcher = fetch) {
+  const intent = submissionIntentSchema.parse(value);
+  const form = new FormData();
+  form.append("cacheControl", "0");
+  form.append("", new Blob([file], { type: "application/pdf" }), "submission.pdf");
+  const uploaded = await fetcher(intent.uploadUrl, {
+    method: "PUT", credentials: "omit", redirect: "error", signal, body: form,
+    headers: { "x-upsert": "false" },
+  });
+  if (!uploaded.ok) throw new Error("The PDF upload did not reach quarantine.");
+  return { assetId: intent.assetId, state: intent.state };
 }

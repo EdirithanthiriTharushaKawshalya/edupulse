@@ -30,3 +30,8 @@ The syllabus worksheet includes 284 ordered codes and candidate text in both lan
 Final application checks passed for ESLint, strict TypeScript, both production builds, 35 Vitest tests and eight Playwright tests. The browser suite exercises the cross-origin mobile status API, retry, unauthenticated payment and MCQ rejection, and marking practice. A production smoke run returned HTTP 404 for the demo route even with the demo flag set. Native Android asset sync is distinct from APK and device verification. The installed Capacitor version needs Android SDK 37, which was unavailable on this workstation. iOS has not been built on Windows.
 
 The approved hosted plan must cover the Password Verification Attempt hook or an independently verified provider-side alternative. The migration does not enable the hook on any account.
+
+
+## Live application entry point
+
+The web home route now directs signed-out visitors to /login and admitted users to their role dashboard. The feature audit records the connected workflows and remaining implementation gaps. The mobile app has a static student sign-in and dashboard, with in-memory credentials and signed PDF quarantine uploads. The hosted project returned HTTP 200 for the public Auth settings check, which reported that public signup was enabled. No hosted rows, configuration, credentials, or migrations were changed during this check.

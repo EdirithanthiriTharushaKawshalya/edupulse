@@ -8,6 +8,8 @@ Use the Supabase HTTPS project URL and publishable key in apps/web/.env.local. D
 
 Use an explicitly named development target when reviewing migrations. Review with npm exec -- supabase db push --remote=<development-project-ref> --dry-run. Apply only reviewed migrations to that development project. SQL under migrations is the schema source of truth. Load reference seeds after catalogue verification, using the configured ordering.
 
+If you are initializing a fresh project through the Dashboard, see the [SQL Editor sequence](SQL_EDITOR_SETUP.md).
+
 ## Hosted permission tests
 
 Use PostgreSQL 17 or newer psql with TLS certificate verification. Set SUPABASE_DEV_PROJECT_REF to the authorized development project reference and SUPABASE_DEV_DB_URL to its direct or session pooler connection string. Provide these via a secure local environment. SUPABASE_DEV_SSL_ROOT_CERT optionally points at the project's trusted CA file. Use the direct endpoint on an IPv6-capable network or the session pooler on IPv4. The test runner checks that the hostname and database user match the development reference, and passes credentials through the process environment. It runs the checked-in transaction-scoped pgTAP test and requires all assertions to pass.

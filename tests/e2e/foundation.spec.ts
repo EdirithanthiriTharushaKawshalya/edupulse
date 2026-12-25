@@ -2,12 +2,13 @@ import { expect, test } from "@playwright/test";
 
 test("web presents the EduPulse workspace", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "O/L Mathematics" })).toBeVisible();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole("heading", { name: "Sign in to EduPulse" })).toBeVisible();
 });
 
 test("mobile calls the web API across origins at phone width", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("http://localhost:3001/");
+  await page.goto("http://localhost:3301/");
   await page.getByRole("button", { name: "Check connection" }).click();
   await expect(page.getByRole("status")).toHaveText("Connected to EduPulse API v1.");
   expect(await page.locator("body").evaluate((el) => el.scrollWidth))
@@ -25,7 +26,7 @@ test("status API rejects an origin outside the allowlist", async ({ request }) =
 test("mobile offers a retry after a network failure", async ({ page }) => {
   const statusUrl = "**/api/v1/status";
   await page.route(statusUrl, (route) => route.abort());
-  await page.goto("http://localhost:3001/");
+  await page.goto("http://localhost:3301/");
   const check = page.getByRole("button", { name: "Check connection" });
   await check.click();
   await expect(page.getByRole("status"))
@@ -81,7 +82,7 @@ test("demo accounts share a sample marking, release and payment workflow", async
 test("mobile demo accounts and learning materials work without backend requests", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.route("**/api/v1/**", (route) => route.abort());
-  await page.goto("http://localhost:3001/");
+  await page.goto("http://localhost:3301/");
   await page.getByRole("link", { name: "Open demo workspace" }).click();
   await expect(page.getByRole("button", { name: /Continue as/ })).toHaveCount(4);
   await page.getByRole("button", { name: "Continue as Student", exact: true }).click();
@@ -96,4 +97,26 @@ test("unauthenticated users cannot load the MCQ attempt endpoint", async ({ requ
     data: { action: "load", attemptId: "a0c7483b-87fa-4fd8-9ad6-ca5bd55a68e8" },
   });
   expect(response.status()).toBe(401);
+});
+
+test("signed-out users are sent to login from every role dashboard and session page", async ({ request }) => {
+  for (const path of ["/dashboard/student", "/dashboard/teacher", "/dashboard/marker", "/dashboard/technical_admin", "/sessions", "/teaching", "/notifications", "/first-login", "/reset-password"]) {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status()).toBe(307);
+    expect(response.headers().location).toBe("/login");
+  }
+});
+
+test("web sign-in links to a password recovery form", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Forgot password?" }).click();
+  await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Account email" })).toBeVisible();
+});
+
+test("mobile opens the student sign-in without requiring configured services", async ({ page }) => {
+  await page.goto("http://localhost:3301/");
+  await page.getByRole("link", { name: "Student sign-in" }).click();
+  await expect(page.getByRole("heading", { name: "Student sign-in" })).toBeVisible();
+  await expect(page.getByLabel("Account email")).toBeVisible();
 });

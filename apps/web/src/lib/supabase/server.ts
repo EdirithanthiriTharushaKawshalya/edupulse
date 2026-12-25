@@ -6,13 +6,14 @@ import { cookies } from "next/headers";
 import { getSupabaseBrowserEnv } from "./config";
 import type { Database } from "./database";
 
-export async function createRequestSupabase() {
+export async function createRequestSupabase(writable = true) {
   const { url, publishableKey } = getSupabaseBrowserEnv();
   const cookieStore = await cookies();
   return createServerClient<Database>(url, publishableKey, {
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll: (values) => {
+        if (!writable) return;
         for (const { name, value, options } of values) {
           cookieStore.set(name, value, { ...options, secure: true, httpOnly: true, sameSite: "lax" });
         }

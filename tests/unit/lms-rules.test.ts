@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { studentDashboardSchema } from "@edupulse/validation";
 import { performanceCategory, questionDifficulty } from "../../apps/web/src/features/analytics/domain/academic-rules";
 import { submissionWindow } from "../../apps/web/src/features/submissions/domain/submission-window";
 import { consecutiveAbsences } from "../../apps/web/src/features/classes/domain/attendance";
@@ -37,4 +38,22 @@ test("only canonical video identifiers and Zoom meeting hosts are accepted", () 
   expect(() => youtubeEmbedUrl("https://example.com")).toThrow();
   expect(zoomMeetingUrl.safeParse("https://us02web.zoom.us/j/123456?pwd=example").success).toBe(true);
   expect(zoomMeetingUrl.safeParse("https://zoom.us.example.com/j/123456").success).toBe(false);
+  expect(zoomMeetingUrl.safeParse("").success).toBe(false);
 });
+
+test.each(["", "invalid URL", "https://example.com/j/123456", null])(
+  "the student dashboard preserves class details without an actionable Zoom link for %j",
+  (url) => {
+    const nextClass = { title: "Algebra revision", startsAt: "2026-12-26T15:00:00Z", url };
+    const parsed = studentDashboardSchema.parse({
+      role: "student",
+      records: [{
+        id: "9344a726-90cf-42fc-a59d-a5dc76491088",
+        title: "Grade 10 Mathematics",
+        overview: { access: "ACTIVE", papers: [], releasedResults: [] },
+        nextClass,
+      }],
+    });
+    expect(parsed.records[0]?.nextClass).toEqual({ ...nextClass, url: "" });
+  },
+);

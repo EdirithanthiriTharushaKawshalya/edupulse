@@ -1,2 +1,22 @@
 @import "@edupulse/ui/styles.css";
 @source "../";
+
+@media (min-width: 40rem) {
+  .student-study-banner {
+    background-image:
+      linear-gradient(90deg, #102039 0%, #102039 28%, rgb(16 32 57 / 16%) 76%),
+      url("/edupulse-mathematics.webp");
+    background-position: center, right 47%;
+    background-repeat: no-repeat;
+    background-size: cover, 72% auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .auth-study-panel {
+    background-image:
+      linear-gradient(180deg, rgb(12 25 43 / 28%) 0%, transparent 36%, rgb(12 25 43 / 92%) 92%),
+      url("/edupulse-study.webp");
+    background-position: center, 55% center;
+  }
+}

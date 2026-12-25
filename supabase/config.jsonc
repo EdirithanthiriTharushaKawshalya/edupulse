@@ -9,8 +9,8 @@
     "major_version": 17,
     "migrations": { "enabled": true },
     "seed": {
-      "enabled": true,
-      "sql_paths": ["./seed.sql", "./seed-data/*.sql"]
+      "enabled": false,
+      "sql_paths": ["./seed.sql"]
     }
   },
   "auth": {

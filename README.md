@@ -64,3 +64,11 @@ To disable the preview, remove the flag or set it to `false` in each app and res
 - [Development progress](docs/DEVELOPMENT_PROGRESS.md)
 - [Deployment guide](docs/DEPLOYMENT_GUIDE.md)
 - [External services setup](docs/EXTERNAL_SERVICES_SETUP.md)
+
+For the live entry point and remaining workflow coverage, see the [feature audit](docs/FEATURE_AUDIT.md) and [hosted account bootstrap](supabase/ACCOUNT_BOOTSTRAP.md).
+
+For hosted development data and clean production initialization, see [database setup](docs/DATABASE_SETUP.md), [seed data guide](docs/SEED_DATA_GUIDE.md), and [production database setup](docs/PRODUCTION_DATABASE_SETUP.md).
+
+## Same-project SQL Editor seeding
+
+For development on the current hosted project and a later production cutover on that same project, use the [SQL Editor seed guide](supabase/SQL_EDITOR_SEED_GUIDE.md). It covers reference import, manual Auth account creation, optional PDF uploads, and confirmed cleanup.

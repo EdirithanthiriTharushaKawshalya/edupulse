@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@edupulse/ui";
 import { validatePdfEnvelope } from "@edupulse/validation";
 import { uploadQuarantinedPdf } from "@edupulse/api-client";
 import { createWebSubmissionIntent } from "@/features/submissions/server/web-upload";
 
 export function PaperUpload({ assignmentId }: { assignmentId: string }) {
+  const router = useRouter();
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -19,10 +21,11 @@ export function PaperUpload({ assignmentId }: { assignmentId: string }) {
     try {
       validatePdfEnvelope(new Uint8Array(await file.slice(0, 8).arrayBuffer()), file.size);
       const intent = await createWebSubmissionIntent(assignmentId);
-      if (!intent) throw new Error("An upload could not be authorized for this paper.");
+      if (!intent) throw new Error("Upload not authorized. Check the submission deadline and your batch access, or ask your teacher for help.");
       await uploadQuarantinedPdf(intent, file, AbortSignal.timeout(120000));
       form.reset();
       setMessage("PDF uploaded for verification. It has not been accepted yet.");
+      router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "The upload could not be completed.");
     } finally {

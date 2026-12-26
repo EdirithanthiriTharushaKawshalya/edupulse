@@ -1,4 +1,6 @@
-﻿type Lesson = { id: string; title: string; video_id: string };
+import { VideoLessonCard } from "./video-lesson-card";
+
+type Lesson = { id: string; title: string; video_id: string };
 type Recording = { id: string; title: string; description: string | null; url: string };
 type ClassHistoryItem = { id: string; title: string; starts_at: string; status: "CANCELLED" | "FINISHED" };
 const classDate = new Intl.DateTimeFormat("en-LK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Colombo" });
@@ -17,12 +19,7 @@ export function LearningMaterials({ lessons, recordings, classHistory = [] }: {
         <h3 className="font-semibold">Video lessons</h3>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">{lessons.map((lesson) => (
           <article key={lesson.id} className="min-w-0 rounded-xl border border-border p-3">
-            <h4 className="mb-2 text-sm font-medium">{lesson.title}</h4>
-            <iframe className="aspect-video w-full rounded-lg bg-muted"
-              src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(lesson.video_id)}`} title={lesson.title}
-              loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowFullScreen />
-            <a className="mt-2 inline-flex min-h-11 items-center text-sm text-primary underline"
-              href={`https://www.youtube.com/watch?v=${encodeURIComponent(lesson.video_id)}`} target="_blank" rel="noreferrer">Open on YouTube</a>
+            <VideoLessonCard key={lesson.video_id} title={lesson.title} videoId={lesson.video_id} />
           </article>
         ))}</div>
       </div>}

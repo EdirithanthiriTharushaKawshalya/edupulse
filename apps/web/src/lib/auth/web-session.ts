@@ -30,7 +30,9 @@ export async function getWebActor() {
 
 export function authDigest(scope: string, value: string) {
   const key = process.env.EDUPULSE_AUTH_SECRET;
-  if (!key || key.length < 32) throw new Error("The application authentication secret is not configured.");
+  if (!key || key.length < 32) {
+    throw Object.assign(new Error("The application authentication secret is not configured."), { code: "CONFIG_AUTH_SECRET_INVALID" });
+  }
   return createHmac("sha256", key).update(scope).update("\0").update(value).digest("hex");
 }
 

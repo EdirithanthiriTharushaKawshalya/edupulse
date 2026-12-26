@@ -39,10 +39,14 @@ export async function loginAction(_state: State, form: FormData): Promise<State>
   let stage = "login-policy";
   try {
     const synthetic = isSyntheticEmail(input.data.email);
+    if (synthetic && process.env.NODE_ENV !== "development") {
+      logAuthFailure("synthetic-login-outside-development");
+      return { message: "Demo accounts are available in local development. Use an account provisioned for this deployment." };
+    }
     const devRef = synthetic ? await approvedSyntheticTarget(input.data.email) : null;
     if (synthetic && !devRef) return { message: unavailable };
     if (!synthetic && process.env.EDUPULSE_PASSWORD_HOOK_VERIFIED !== "true") {
-      logAuthFailure("password-hook-unverified");
+      logAuthFailure("password-hook-unverified", { code: "CONFIG_PASSWORD_HOOK_UNVERIFIED" });
       return { message: unavailable };
     }
     stage = "initialize-supabase";
@@ -74,6 +78,7 @@ export async function loginAction(_state: State, form: FormData): Promise<State>
     }
     const state = accountState.safeParse(account.data);
     if (!state.success || (state.data.setupRequired && !state.data.temporaryValid)) {
+      logAuthFailure("account-not-activated");
       await auth.auth.signOut({ scope: "local" });
       return { message: "Contact your administrator to activate this account." };
     }
@@ -120,11 +125,19 @@ export async function loginAction(_state: State, form: FormData): Promise<State>
         }
         stage = "deliver-privileged-login-code";
         if (devRef) await captureSyntheticCode(devRef, user.id, login.data.user.email, code);
-        else await sendTransactionalEmail({
-          to: login.data.user.email, subject: "Your EduPulse sign-in code",
-          text: `Your EduPulse sign-in code is ${code}. It expires in 10 minutes. If you did not attempt to sign in, you can ignore this email.`,
-          idempotencyKey: `edupulse-otp/${user.sessionId}`,
-        });
+        else {
+          try {
+            await sendTransactionalEmail({
+              to: login.data.user.email, subject: "Your EduPulse sign-in code",
+              text: `Your EduPulse sign-in code is ${code}. It expires in 10 minutes. If you did not attempt to sign in, you can ignore this email.`,
+              idempotencyKey: `edupulse-otp/${user.sessionId}`,
+            });
+          } catch (error) {
+            logAuthFailure(stage, error);
+            await auth.auth.signOut({ scope: "local" });
+            return { message: "The verification email could not be sent. Contact your EduPulse administrator." };
+          }
+        }
         destination = "/verify-email";
       }
     }
@@ -147,10 +160,14 @@ export async function verifyEmailAction(_state: State, form: FormData): Promise<
       p_digest: authDigest("privileged-email-otp", `${user.sessionId}:${code.data}`),
       p_replace_session_id: replacementId(form),
     });
-    if (response.error) return { message: unavailable };
+    if (response.error) {
+      logAuthFailure("verify-privileged-login-code", response.error);
+      return { message: unavailable };
+    }
     if (response.data === "DEVICE_LIMIT") return replacementState(user.id);
     if (response.data !== "ADMITTED") return { message: "That code is invalid or has expired." };
-  } catch {
+  } catch (error) {
+    logAuthFailure("verify-privileged-session", error);
     return { message: unavailable };
   }
   redirect("/");
@@ -163,10 +180,12 @@ export async function requestResetAction(_state: State, form: FormData): Promise
   try {
     const origin = apiOriginSchema(process.env.NODE_ENV === "development").parse(process.env.EDUPULSE_APP_URL);
     const auth = await createRequestSupabase();
-    await auth.auth.resetPasswordForEmail(address.data, {
+    const recovery = await auth.auth.resetPasswordForEmail(address.data, {
       redirectTo: new URL("/auth/recovery", origin).href,
     });
-  } catch {
+    if (recovery.error) logAuthFailure("request-password-recovery", recovery.error);
+  } catch (error) {
+    logAuthFailure("initialize-password-recovery", error);
     return { message: "Password recovery is unavailable. Contact your administrator." };
   }
   return { success: true, message: "If recovery is available for that account, follow the link sent to your email." };

@@ -40,6 +40,34 @@ Open a new query for each file, paste the **entire file**, and run it. Run each 
 
 23. [20261226003000_zoom_schedule_and_attendance.sql](migrations/20261226003000_zoom_schedule_and_attendance.sql)
 
+24. [20261226004000_video_library.sql](migrations/20261226004000_video_library.sql)
+
+25. [20261226005000_class_recording_library.sql](migrations/20261226005000_class_recording_library.sql)
+
+26. [20261226006000_teacher_class_planning.sql](migrations/20261226006000_teacher_class_planning.sql)
+
+27. [20261226007000_teacher_communications.sql](migrations/20261226007000_teacher_communications.sql)
+
+28. [20261226008000_student_zoom_schedule.sql](migrations/20261226008000_student_zoom_schedule.sql)
+
+29. [20261226009000_completed_batch_export.sql](migrations/20261226009000_completed_batch_export.sql)
+
+30. [20261226010000_paper_work_queue.sql](migrations/20261226010000_paper_work_queue.sql)
+
+31. [20261226011000_marker_handback_and_release.sql](migrations/20261226011000_marker_handback_and_release.sql)
+
+32. [20261226012000_student_pdf_scan_promotion.sql](migrations/20261226012000_student_pdf_scan_promotion.sql)
+
+33. [20261226013000_teacher_paper_progress.sql](migrations/20261226013000_teacher_paper_progress.sql)
+
+34. [20261226014000_marker_total_and_pdf.sql](migrations/20261226014000_marker_total_and_pdf.sql)
+
+35. [20261226015000_marker_total_denominator.sql](migrations/20261226015000_marker_total_denominator.sql)
+
+36. [20261226016000_result_release_queue.sql](migrations/20261226016000_result_release_queue.sql)
+
+37. [20261226017000_paper_lesson_groups.sql](migrations/20261226017000_paper_lesson_groups.sql)
+
 ## After the migrations
 
 - Confirm the two private buckets and the app schema exist. Use the read-only query below.
@@ -63,3 +91,9 @@ order by id;
 Both bucket rows should show public = false.
 
 [Supabase migration workflow and tracking](https://supabase.com/docs/guides/deployment/database-migrations)
+
+### Verify uploaded student PDFs
+
+After migration 32, teachers can expand **Papers → Awaiting PDF verification** and click **Scan and verify PDF**. Accepted PDFs move to the submission list, where teachers can review anonymity and assign a marker. Submission timing comes from the original Storage upload rather than the scan time. Scanner errors leave files quarantined.
+
+On Windows, local development can use Microsoft Defender by enabling EDUPULSE_DEV_PDF_DEFENDER in apps/web/.env.development.local. This requires an active Defender installation and a matching Supabase development marker. Hosted deployments require EDUPULSE_PDF_SCANNER_URL and EDUPULSE_PDF_SCANNER_TOKEN for an approved HTTPS endpoint. It accepts raw application/pdf bytes with bearer authentication and returns JSON with a verdict of clean or infected. Configure only a service approved to process student documents.

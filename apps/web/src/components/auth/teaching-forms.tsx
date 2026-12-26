@@ -1,30 +1,33 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { Button } from "@edupulse/ui";
-import { createBatchAction, scheduleClassAction, saveVideoLessonAction, setBatchZoomAction, setLearningExtensionAction, updateClassResourceAction } from "@/features/batches/server/actions";
+import { createBatchAction, scheduleClassAction, publishZoomLinkAction, setBatchZoomAction, setLearningExtensionAction, updateClassResourceAction } from "@/features/batches/server/actions";
 
 const field = "min-h-11 rounded-lg border border-border px-3";
 
-export function CreateBatchForm({ id }: { id: string }) {
+export function CreateBatchForm({ id, existing }: { id: string; existing?: {
+  name: string; startsOn: string; endsOn: string; medium: "si" | "en"; dueDay?: number;
+} }) {
   const [state, action, pending] = useActionState(createBatchAction, { message: "" });
   return (
     <form action={action} className="grid gap-3">
       <input name="id" type="hidden" value={id} />
-      <label className="grid gap-1 text-sm">Batch name<input className={field} name="name" maxLength={120} required /></label>
-      <label className="grid gap-1 text-sm">Start date<input className={field} name="startsOn" type="date" required /></label>
-      <label className="grid gap-1 text-sm">End date<input className={field} name="endsOn" type="date" required /></label>
-      <label className="grid gap-1 text-sm">Language<select className={field} name="medium"><option value="si">Sinhala</option><option value="en">English</option></select></label>
-      <label className="grid gap-1 text-sm">Monthly payment day<input className={field} name="dueDay" type="number" min="1" max="31" required /></label>
-      <Button type="submit" disabled={pending}>{pending ? "Saving..." : "Create batch"}</Button>
+      <input name="edit" type="hidden" value={existing ? "true" : "false"} />
+      <label className="grid gap-1 text-sm">Batch name<input className={field} name="name" defaultValue={existing?.name} maxLength={120} required /></label>
+      <label className="grid gap-1 text-sm">Start date<input className={field} name="startsOn" defaultValue={existing?.startsOn} type="date" required /></label>
+      <label className="grid gap-1 text-sm">End date<input className={field} name="endsOn" defaultValue={existing?.endsOn} type="date" required /></label>
+      <label className="grid gap-1 text-sm">Language<select className={field} name="medium" defaultValue={existing?.medium ?? "si"}><option value="si">Sinhala</option><option value="en">English</option></select></label>
+      <label className="grid gap-1 text-sm">Monthly payment day<input className={field} name="dueDay" defaultValue={existing?.dueDay} type="number" min="1" max="31" required /></label>
+      <Button type="submit" disabled={pending}>{pending ? "Saving..." : existing ? "Save batch details" : "Create batch"}</Button>
       {state.message && <p role="status" className="text-sm">{state.message}</p>}
     </form>
   );
 }
 
-export function ScheduleClassForm({ id, batchId, defaultZoomUrl, existing }: {
-  id: string; batchId: string; defaultZoomUrl?: string | null;
-  existing?: { title: string; startsLocal: string; overrideUrl?: string | null };
+export function ScheduleClassForm({ id, batchId, existing }: {
+  id: string; batchId: string;
+  existing?: { title: string; startsLocal: string };
 }) {
   const [state, action, pending] = useActionState(scheduleClassAction, { message: "" });
   return (
@@ -34,42 +37,21 @@ export function ScheduleClassForm({ id, batchId, defaultZoomUrl, existing }: {
       <input name="edit" type="hidden" value={existing ? "true" : "false"} />
       <label className="grid gap-1 text-sm">Class title<input className={field} name="title" defaultValue={existing?.title} maxLength={120} required /></label>
       <label className="grid gap-1 text-sm">Starts in Asia/Colombo<input className={field} type="datetime-local" name="startsAt" defaultValue={existing?.startsLocal} required /></label>
-      <label className="grid gap-1 text-sm">{defaultZoomUrl ? "Override Zoom link (optional)" : "Zoom meeting link"}<input className={field} type="url" name="url" defaultValue={existing?.overrideUrl ?? ""} required={!defaultZoomUrl} /></label>
-      <Button type="submit" disabled={pending}>{pending ? "Saving..." : existing ? "Save changes" : "Schedule class"}</Button>
+      <Button type="submit" disabled={pending}>{pending ? "Saving..." : existing ? "Save class details" : "Add class"}</Button>
       {state.message && <p role="status" className="text-sm">{state.message}</p>}
     </form>
   );
 }
 
-export function VideoLessonForm({ id, batchId, lesson }: {
-  id: string; batchId: string; lesson?: { title: string; video_id: string; published_at: string | null };
-}) {
-  const [state, action, pending] = useActionState(saveVideoLessonAction, { message: "" });
-  return (
-    <form action={action} className="mt-3 grid gap-3">
-      <input name="id" type="hidden" value={id} />
-      <input name="batchId" type="hidden" value={batchId} />
-      <label className="grid gap-1 text-sm">Lesson title<input className={field} name="title" defaultValue={lesson?.title} maxLength={120} required /></label>
-      <label className="grid gap-1 text-sm">YouTube link<input className={field} name="video"
-        defaultValue={lesson ? `https://www.youtube.com/watch?v=${lesson.video_id}` : undefined} required /></label>
-      {lesson && <a href={`https://www.youtube.com/watch?v=${lesson.video_id}`} target="_blank" rel="noreferrer" className="text-sm text-primary underline">Preview on YouTube</a>}
-      <div className="flex flex-wrap gap-2">
-        <Button type="submit" name="publish" value="yes" disabled={pending}>Publish lesson</Button>
-        <Button type="submit" name="publish" value="no" disabled={pending} className="border border-border bg-card text-primary">Save unpublished</Button>
-      </div>
-      {state.message && <p role="status" className="text-sm">{state.message}</p>}
-    </form>
-  );
-}
-
-export function ClassResourceForm({ id, upcoming, url, title, description, expiresOn }: {
+export function ClassResourceForm({ id, upcoming, url, title, description, expiresOn, returnToLibrary = false }: {
   id: string; upcoming: boolean; url?: string | null; title?: string | null;
-  description?: string | null; expiresOn?: string | null;
+  description?: string | null; expiresOn?: string | null; returnToLibrary?: boolean;
 }) {
   const [state, action, pending] = useActionState(updateClassResourceAction, { message: "" });
   return (
     <form action={action} className="mt-3 grid gap-3">
       <input name="id" type="hidden" value={id} />
+      {returnToLibrary && <input name="returnToLibrary" type="hidden" value="true" />}
       {upcoming ? (
         <Button type="submit" name="operation" value="cancel" disabled={pending}>Confirm class cancellation</Button>
       ) : (
@@ -115,6 +97,34 @@ export function LearningExtensionForm({ batchId, until, defaultExpiry }: {
       </label>
       <p className="text-sm text-muted-foreground">Leave blank to use the default expiry of {defaultExpiry}.</p>
       <Button type="submit" disabled={pending}>Save learning access</Button>
+      {state.message && <p role="status" className="text-sm">{state.message}</p>}
+    </form>
+  );
+}
+
+export function ZoomLinkForm({ batchId, defaultZoomUrl, classes }: {
+  batchId: string;
+  defaultZoomUrl?: string | null;
+  classes: { id: string; label: string; url?: string | null }[];
+}) {
+  const [state, action, pending] = useActionState(publishZoomLinkAction, { message: "" });
+  const [classId, setClassId] = useState("");
+  const selected = classes.find((item) => item.id === classId);
+  return (
+    <form action={action} className="grid gap-3">
+      <input name="batchId" type="hidden" value={batchId} />
+      <label className="grid gap-1 text-sm">Class
+        <select className={field} name="id" value={classId} onChange={(event) => setClassId(event.target.value)} required>
+          <option value="">Select a class</option>
+          {classes.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+        </select>
+      </label>
+      <label className="grid gap-1 text-sm">Zoom meeting link
+        <input key={classId} className={field} name="url" type="url" defaultValue={selected?.url ?? ""}
+          placeholder="https://zoom.us/j/…" required={!defaultZoomUrl} />
+      </label>
+      {defaultZoomUrl && <p className="text-sm text-muted-foreground">Leave the link blank to use this batch’s recurring link.</p>}
+      <Button type="submit" disabled={pending || !selected}>{pending ? "Sharing..." : "Share with batch"}</Button>
       {state.message && <p role="status" className="text-sm">{state.message}</p>}
     </form>
   );

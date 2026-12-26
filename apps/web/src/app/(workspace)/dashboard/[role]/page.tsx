@@ -1,4 +1,4 @@
-import { randomUUID } from "node:crypto";
+import Link from "next/link";
 import { CalendarDays } from "lucide-react";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -7,18 +7,12 @@ import { PaymentStanding } from "@edupulse/ui/components/payment-standing";
 import { LearningMaterials } from "@edupulse/ui/components/learning-materials";
 import { studentDashboardSchema } from "@edupulse/validation";
 import { PaperUpload } from "@/components/auth/paper-upload";
-import { PaymentForm } from "@/components/auth/payment-form";
 import { requireWorkspaceActor } from "@/lib/auth/workspace-actor";
 import { WorkspaceHeading } from "@/components/workspace";
 import { createAdminSupabase } from "@/lib/supabase/server";
 
 const dashboard = z.discriminatedUnion("role", [
   studentDashboardSchema,
-  z.object({ role: z.literal("teacher"), records: z.array(z.object({
-    id: z.uuid(), batch: z.string(), student: z.string().nullable(), cents: z.number().int(), deadline: z.string(),
-  })), paymentHistory: z.array(z.object({
-    id: z.uuid(), batch: z.string(), student: z.string().nullable(), cents: z.number().int(), paid_on: z.iso.date(), reference: z.string().nullable(),
-  })).default([]) }),
   z.object({ role: z.literal("marker"), records: z.array(z.object({
     id: z.uuid(), code: z.string(), title: z.string(), assigned: z.string(), state: z.string(),
   })) }),
@@ -34,11 +28,53 @@ const title = {
 
 const panel = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6";
 const date = new Intl.DateTimeFormat("en-LK", { dateStyle: "medium", timeZone: "Asia/Colombo" });
-const amount = new Intl.NumberFormat("en-LK", { style: "currency", currency: "LKR" });
+const paperProgress = z.array(z.object({ reviewed: z.boolean(), state: z.string().nullable(), released: z.boolean().default(false) }));
 
 export default async function DashboardPage({ params }: { params: Promise<{ role: string }> }) {
   const actor = await requireWorkspaceActor();
   if ((await params).role !== actor.role) redirect(`/dashboard/${actor.role}`);
+
+  if (actor.role === "teacher") {
+    const admin = createAdminSupabase();
+    const scope = { p_user_id: actor.id, p_session_id: actor.sessionId };
+    const progress = await admin.rpc("teacher_paper_progress", scope);
+    const fallback = progress.error?.code === "PGRST202" ? await admin.rpc("paper_work_queue", scope) : progress;
+    const papers = paperProgress.safeParse(fallback.data);
+    return (
+      <>
+        <WorkspaceHeading>Teaching workspace</WorkspaceHeading>
+        {papers.success && <section className="mb-5" aria-label="Paper marking summary">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Link href="/papers?view=assigned" className={`${panel} hover:border-primary`}>
+              <p className="text-sm font-semibold text-primary">Awaiting marking</p>
+              <p className="mt-1 text-2xl font-bold">{papers.data.filter((paper) => paper.reviewed && paper.state !== "SUBMITTED" && !paper.released).length}</p>
+            </Link>
+            <Link href="/papers?view=marked" className={`${panel} hover:border-primary`}>
+              <p className="text-sm font-semibold text-primary">Marked · Ready for review</p>
+              <p className="mt-1 text-2xl font-bold">{papers.data.filter((paper) => paper.state === "SUBMITTED" && !paper.released).length}</p>
+            </Link>
+          </div>
+        </section>}
+        <nav aria-label="Teaching tools" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {[
+            { href: "/teaching", label: "Batches and classes", description: "Create batches and plan class dates and topics." },
+            { href: "/zoom", label: "Zoom", description: "Share meeting links and manage Zoom sessions and recordings." },
+            { href: "/payments", label: "Payments", description: "Confirm payments and review payment history." },
+            { href: "/videos", label: "Video library", description: "Publish lessons and manage which batches can watch." },
+            { href: "/recordings", label: "Class recordings", description: "Add, review, or update saved class recordings." },
+            { href: "/papers", label: "Papers", description: "Assign uploaded scripts and track marking progress." },
+            { href: "/notifications", label: "Notifications", description: "Send announcements to a batch or an individual student." },
+            { href: "/messages", label: "Messages", description: "Reply privately to students and markers." },
+          ].map(({ href, label, description }) => (
+            <Link key={href} href={href} className={`${panel} block hover:border-primary focus-visible:outline-2 focus-visible:outline-ring`}>
+              <span className="font-semibold text-primary">{label}</span>
+              <span className="mt-2 block text-sm text-muted-foreground">{description}</span>
+            </Link>
+          ))}
+        </nav>
+      </>
+    );
+  }
 
   const admin = createAdminSupabase();
   const scope = { p_user_id: actor.id, p_session_id: actor.sessionId };
@@ -49,6 +85,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
   return (
     <>
       <WorkspaceHeading featured={actor.role === "student"}>{title[actor.role]}</WorkspaceHeading>
+      {actor.role === "student" && <Link href="/videos" className="mb-5 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Browse video lessons</Link>}
       {!content && <p role="alert" className={panel}>The workspace could not be loaded. Try again or contact your administrator.</p>}
       {content?.role === "student" && (
         <div className="grid gap-4">
@@ -82,35 +119,6 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
           ))}
         </div>
       )}
-      {content?.role === "teacher" && <section>
-        <h2 className="mb-4 text-xl font-semibold">Outstanding payments</h2>
-        {!content.records.length && <p className={panel}>No outstanding payments in your assigned batches.</p>}
-        <ul className="grid gap-4 md:grid-cols-2">{content.records.map((item) => <li key={item.id} className={panel}>
-          <h3 className="break-all font-semibold">{item.student ?? "Student account"}</h3>
-          <p className="mt-1 text-sm text-muted-foreground">{item.batch} · Due {date.format(new Date(item.deadline))}</p>
-          <p className="mt-2 font-medium">{amount.format(item.cents / 100)}</p>
-          <PaymentForm id={item.id} cents={item.cents} requestId={randomUUID()} />
-        </li>)}</ul>
-        <section className="mt-8">
-          <h2 className="mb-4 text-xl font-semibold">Recent payment history</h2>
-          {content.paymentHistory.length ? (
-            <ul className="divide-y divide-border rounded-2xl border border-border bg-white px-5">
-              {content.paymentHistory.map((payment) => (
-                <li key={payment.id} className="flex flex-wrap justify-between gap-x-4 gap-y-2 py-4 text-sm">
-                  <div>
-                    <p className="break-all font-medium">{payment.student ?? "Student account"}</p>
-                    <p className="text-muted-foreground">{payment.batch}{payment.reference ? ` · ${payment.reference}` : ""}</p>
-                  </div>
-                  <div>
-                    <p className="font-semibold">{amount.format(payment.cents / 100)}</p>
-                    <p className="text-muted-foreground">{date.format(new Date(payment.paid_on))}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : <p className={panel}>No payments have been recorded for your batches.</p>}
-        </section>
-      </section>}
       {content?.role === "marker" && (
         <section aria-label="Anonymous marking queue">
           {!content.records.length && <p className={panel}>No active scripts are assigned to you.</p>}

@@ -2,13 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, BookOpen, LayoutGrid, Monitor } from "lucide-react";
+import { Bell, BookOpen, FileText, LayoutGrid, MessageSquare, Monitor, PlaySquare, Video, Wallet } from "lucide-react";
 
 export function WorkspaceNav({ role }: { role: "student" | "teacher" | "marker" | "technical_admin" }) {
   const pathname = usePathname();
   const links = [
     { href: `/dashboard/${role}`, label: "Overview", icon: LayoutGrid },
-    ...(role === "teacher" ? [{ href: "/teaching", label: "Batches and classes", icon: BookOpen }] : []),
+    ...(role === "teacher" ? [{ href: "/teaching", label: "Batches", icon: BookOpen }] : []),
+    ...(role === "teacher" || role === "student" ? [
+      { href: "/zoom", label: "Zoom", icon: Video },
+      { href: "/recordings", label: "Recordings", icon: Video },
+      { href: "/videos", label: "Video library", icon: PlaySquare },
+      { href: "/payments", label: "Payments", icon: Wallet },
+    ] : []),
+    ...(role !== "technical_admin" ? [
+      { href: "/papers", label: "Papers", icon: FileText },
+      { href: "/messages", label: "Messages", icon: MessageSquare },
+    ] : []),
     { href: "/notifications", label: "Notifications", icon: Bell },
     { href: "/sessions", label: "Sessions", icon: Monitor },
   ];

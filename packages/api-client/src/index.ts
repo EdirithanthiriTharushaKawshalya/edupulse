@@ -1,5 +1,6 @@
 import type { ApiStatus, StudentOverview } from "@edupulse/types";
-import { apiOriginSchema, apiStatusSchema, studentOverviewSchema, studentDashboardSchema, studentSessionSchema, submissionIntentSchema, validatePdfEnvelope } from "@edupulse/validation";
+import { apiOriginSchema, apiStatusSchema, studentOverviewSchema, studentDashboardSchema, studentSessionSchema,
+  studentVideoLibrary, submissionIntentSchema, validatePdfEnvelope } from "@edupulse/validation";
 
 export function createApiClient(
   origin: string,
@@ -29,6 +30,16 @@ export function createApiClient(
       });
       if (!response.ok) throw new Error(response.status === 401 ? "SESSION_EXPIRED" : "DASHBOARD_UNAVAILABLE");
       return studentDashboardSchema.parse(await response.json());
+    },
+    async studentVideos(token: string, query: string, page: number) {
+      const url = new URL("/api/v1/student/videos", base);
+      url.search = new URLSearchParams({ q: query, page: String(page) }).toString();
+      const response = await fetcher(url, {
+        cache: "no-store", credentials: "omit", redirect: "error",
+        headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw new Error(response.status === 401 ? "SESSION_EXPIRED" : "VIDEOS_UNAVAILABLE");
+      return studentVideoLibrary.parse(await response.json());
     },
     async endStudentSession(token: string) {
       const response = await fetcher(new URL("/api/v1/student/session", base), {

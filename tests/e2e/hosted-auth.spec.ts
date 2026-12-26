@@ -67,8 +67,10 @@ test.describe("authorized hosted synthetic Auth", () => {
         const originalSidebar = await sidebar.elementHandle();
         const destinations = [
           ["Notifications", "Notifications"],
+          ["Messages", "Messages"],
           ["Sessions", "Active sessions"],
-          ...(entry.dashboard === "teacher" ? [["Batches and classes", "Batches and classes"]] : []),
+          ["Recordings", "Class recordings"],
+          ...(entry.dashboard === "teacher" ? [["Batches", "Batches and classes"], ["Zoom", "Zoom"], ["Payments", "Payments"]] : []),
         ];
         for (const [label, heading] of destinations) {
           const link = sidebar.getByRole("link", { name: label });
@@ -77,8 +79,17 @@ test.describe("authorized hosted synthetic Auth", () => {
           await expect(link).toHaveAttribute("aria-current", "page");
           expect(await sidebar.evaluate((current, original) => current === original, originalSidebar)).toBe(true);
         }
+        if (entry.dashboard === "teacher") {
+          const paymentViews = page.getByRole("navigation", { name: "Payment views" });
+          await paymentViews.getByRole("link", { name: "History" }).click();
+          await expect(page).toHaveURL(/\/payments\?view=history$/);
+          await expect(sidebar.getByRole("link", { name: "Payments" })).toHaveAttribute("aria-current", "page");
+        }
         await sidebar.getByRole("link", { name: "Overview" }).click();
         await expect(page).toHaveURL(new RegExp(`/dashboard/${entry.dashboard}$`));
+        if (entry.dashboard === "teacher") {
+          await expect(page.getByRole("heading", { name: "Outstanding payments" })).toHaveCount(0);
+        }
       }
       await page.getByRole("button", { name: "Sign out" }).click();
       await expect(page).toHaveURL(/\/login$/);

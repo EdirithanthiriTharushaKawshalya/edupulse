@@ -20,3 +20,23 @@ Hosted Auth, database and storage have not been verified. End-to-end provisionin
 The artifact manifest tool produces SHA-256 checksums and sizes for a finalized backup directory. Run node scripts/backup-manifest.mjs create <artifact-directory> and store the JSON beside the protected copy, outside the directory being hashed. Run node scripts/backup-manifest.mjs verify <restored-artifact-directory> <manifest-file> before an isolated restore. Protect the manifest through the same trusted storage controls as the artifacts. Checksums prove byte equality against that trusted manifest. They do not establish data completeness, encryption or recoverability.
 
 A production backup process still needs an approved encrypted export for the database and private Storage objects, a protected off-site destination, key custody, scheduled failure alerts and recorded monthly restorations. Resolve batch deletion and backup retention with the owner before enabling a deletion workflow.
+
+## Vercel authentication checklist
+
+Use the Next.js framework preset and `apps/web` as the Vercel Root Directory. Allow the build to use shared workspace sources and the repository npm lockfile. The ignored local environment files are for local development. Configure the following under **Vercel → edupulse-web → Settings → Environment Variables** for Production and for any Preview that should allow sign-in. Use the intended Supabase target for each environment.
+
+| Name | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | HTTPS origin of the intended Supabase project, without a path |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key from that same project |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only Supabase secret or legacy service role key from the same project |
+| `EDUPULSE_PASSWORD_HOOK_VERIFIED` | Set to `true` only after the hosted Password Verification Attempt hook is configured and its lockout behavior is verified |
+| `EDUPULSE_AUTH_SECRET` | At least 32 random characters for signing recovery and initial password flows and digesting privileged verification codes |
+| `EDUPULSE_APP_URL` | Canonical HTTPS origin for this deployment, used for password recovery |
+| `RESEND_API_KEY`, `TRANSACTIONAL_EMAIL_FROM` | Staff email codes only. Use a server-only Resend key and verified sender address |
+
+Configure Supabase Auth Site URL and allowlist the exact `<EDUPULSE_APP_URL>/auth/recovery` callback for each approved origin. Configure SMTP in Supabase for recovery delivery. The student dashboard login uses neither SMTP, Resend, nor backup credentials. Hosted login requires a confirmed Auth user with an application role and initialized account state. Reserved `@edu-demo.example` identities are local-dev only, including when the Vercel deployment is a Preview.
+
+The hook SQL is in [migration 12](../supabase/migrations/20261225011000_password_verification_hook.sql). Select `public.edupulse_password_attempt` in the Supabase Password Verification Attempt hook setting and verify with an approved test account. If the hosted plan does not offer that hook, get a client decision before changing the lockout implementation or provider configuration. The environment flag records verification and cannot enable the hook.
+
+After updating Vercel environment variables or deploying these code changes, create a new deployment in the affected scope. Search **Vercel → Logs** for `[EduPulse auth]`. Entries use stage names, approved error codes, and status only. `synthetic-login-outside-development` is the demo policy, `password-hook-unverified` is the real-account configuration gate, and `web-account-state` or `admit-student-session` isolates a database/session problem. An HTTP 200 for a Server Action can carry a form error. An HTTP 304 for the forgot-password page is a cache response.

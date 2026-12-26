@@ -68,6 +68,18 @@ export const zoomMeetingUrl = z.string().refine((value) => {
 }, "Use an HTTPS Zoom meeting link.");
 
 export const youtubeVideoId = z.string().regex(/^[A-Za-z0-9_-]{11}$/);
+export const videoLibraryPageSize = 24;
+export const videoLibraryQuery = z.object({
+  q: z.string().trim().max(120).default(""),
+  page: z.coerce.number().int().min(1).max(10000).default(1),
+});
+export const videoBatch = z.object({ id: z.uuid(), name: z.string() });
+const videoItem = z.object({ id: z.uuid(), title: z.string(), video_id: youtubeVideoId });
+export const studentVideoLibrary = z.object({ items: z.array(videoItem).max(videoLibraryPageSize + 1) });
+export const teacherVideoLibrary = z.object({
+  batches: z.array(videoBatch),
+  items: z.array(videoItem.extend({ published_at: z.iso.datetime({ offset: true }).nullable(), batches: z.array(videoBatch) })).max(videoLibraryPageSize + 1),
+});
 
 export function parseYoutubeVideoId(value: string): string | undefined {
   if (youtubeVideoId.safeParse(value).success) return value;

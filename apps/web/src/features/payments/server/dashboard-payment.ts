@@ -19,6 +19,7 @@ export async function recordDashboardPayment(_state: { message: string; success?
   } catch {
     return { message: "The payment was not confirmed. Verify the date and obligation before trying again." };
   }
-  revalidatePath("/dashboard/teacher");
+  revalidatePath("/payments");
+  revalidatePath("/dashboard/student");
   return { success: true, message: "Payment confirmed." };
 }

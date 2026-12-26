@@ -5,10 +5,13 @@ import Image from "next/image";
 import { StudentAttendance } from "@edupulse/ui/components/student-attendance";
 import { PaymentStanding } from "@edupulse/ui/components/payment-standing";
 import { LearningMaterials } from "@edupulse/ui/components/learning-materials";
+import { VideoLessonCard } from "@edupulse/ui/components/video-lesson-card";
+import { videoLibraryPageSize } from "@edupulse/validation";
 import { Button } from "@edupulse/ui";
 import { getApiClient } from "@/lib/api/client";
 
 type Dashboard = Awaited<ReturnType<NonNullable<ReturnType<typeof getApiClient>>["studentDashboard"]>>;
+type Videos = Awaited<ReturnType<NonNullable<ReturnType<typeof getApiClient>>["studentVideos"]>>;
 const messages: Record<string, string> = {
   FIRST_LOGIN_REQUIRED: "Change your temporary password in the EduPulse website first.",
   DEVICE_LIMIT: "Two devices are already active. Sign out on another device first.",
@@ -16,6 +19,7 @@ const messages: Record<string, string> = {
   SIGN_IN_FAILED: "Sign-in failed. Check your details or contact your teacher.",
   AUTH_UNAVAILABLE: "Sign-in is unavailable. Contact your EduPulse administrator.",
   DASHBOARD_UNAVAILABLE: "The dashboard could not be loaded. Try again.",
+  VIDEOS_UNAVAILABLE: "The video library could not be loaded. Try again.",
 };
 
 export function StudentWorkspace() {
@@ -24,12 +28,18 @@ export function StudentWorkspace() {
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState("");
   const [quarantined, setQuarantined] = useState<Record<string, string>>({});
+  const [showVideos, setShowVideos] = useState(false);
+  const [videos, setVideos] = useState<Videos | null>(null);
+  const [videoQuery, setVideoQuery] = useState("");
+  const [videoPage, setVideoPage] = useState(1);
 
   function showError(error: unknown) {
     const code = error instanceof Error ? error.message : "";
     if (code === "SESSION_EXPIRED") {
       setToken("");
       setDashboard(null);
+      setShowVideos(false);
+      setVideos(null);
     }
     setNotice(messages[code] ?? "Could not reach EduPulse. Check your connection and try again.");
   }
@@ -67,6 +77,23 @@ export function StudentWorkspace() {
     }
   }
 
+  async function loadVideos(query: string, page: number) {
+    setShowVideos(true);
+    setPending(true);
+    setNotice("");
+    try {
+      const api = getApiClient();
+      if (!api) throw new Error("VIDEOS_UNAVAILABLE");
+      setVideos(await api.studentVideos(token, query, page));
+      setVideoQuery(query);
+      setVideoPage(page);
+    } catch (error) {
+      showError(error);
+    } finally {
+      setPending(false);
+    }
+  }
+
   async function upload(event: FormEvent<HTMLFormElement>, assignmentId: string) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -93,6 +120,8 @@ export function StudentWorkspace() {
     setToken("");
     setDashboard(null);
     setQuarantined({});
+    setShowVideos(false);
+    setVideos(null);
     setPending(true);
     setNotice("");
     try {
@@ -110,16 +139,40 @@ export function StudentWorkspace() {
         <Image src="/edupulse-mark.png" width={36} height={36} alt="" unoptimized className="rounded-lg" />
         EduPulse
       </div>
-      <h1 className="my-4 text-3xl font-semibold tracking-tight">{token ? "Your study workspace" : "Student sign-in"}</h1>
+      <h1 className="my-4 text-3xl font-semibold tracking-tight">{token ? showVideos ? "Video lessons" : "Your study workspace" : "Student sign-in"}</h1>
       {!token ? (
         <form onSubmit={signIn} className="grid gap-4 rounded-lg border border-border bg-card p-5">
           <label className="grid gap-1 text-sm">Account email<input className="min-h-11 rounded border border-border px-3" type="email" name="email" autoComplete="username" required /></label>
           <label className="grid gap-1 text-sm">Password<input className="min-h-11 rounded border border-border px-3" type="password" name="password" autoComplete="current-password" required /></label>
           <Button type="submit" disabled={pending}>{pending ? "Signing in..." : "Sign in"}</Button>
         </form>
+      ) : showVideos ? (
+        <section className="grid gap-4">
+          <Button onClick={() => { setShowVideos(false); setVideos(null); setNotice(""); }} disabled={pending} className="w-fit border border-border bg-card text-primary">Back to workspace</Button>
+          <form className="flex flex-wrap gap-2" onSubmit={(event) => {
+            event.preventDefault();
+            void loadVideos(String(new FormData(event.currentTarget).get("q") ?? "").trim(), 1);
+          }}>
+            <input aria-label="Search video lessons" name="q" maxLength={120} placeholder="Search by lesson title"
+              className="min-h-11 min-w-0 flex-1 rounded-lg border border-border bg-card px-3 text-sm" />
+            <Button type="submit" disabled={pending}>Search</Button>
+          </form>
+          {pending && <p role="status" className="text-sm">Loading videos…</p>}
+          {videos && (videos.items.length ? <div className="grid gap-3">{videos.items.slice(0, videoLibraryPageSize).map((lesson) =>
+            <article key={`${lesson.id}:${lesson.video_id}`} className="rounded-xl border border-border bg-card p-4">
+              <VideoLessonCard title={lesson.title} videoId={lesson.video_id} />
+            </article>)}</div> : <p className="text-muted-foreground">No video lessons found.</p>)}
+          {videos && (videoPage > 1 || videos.items.length > videoLibraryPageSize) &&
+            <nav aria-label="Video library pages" className="flex flex-wrap items-center gap-3">
+              {videoPage > 1 && <Button disabled={pending} onClick={() => loadVideos(videoQuery, videoPage - 1)}>Previous</Button>}
+              <span className="text-sm">Page {videoPage}</span>
+              {videos.items.length > videoLibraryPageSize && <Button disabled={pending} onClick={() => loadVideos(videoQuery, videoPage + 1)}>Next</Button>}
+            </nav>}
+        </section>
       ) : (
         <>
           <div className="mb-4 flex flex-wrap gap-2">
+            <Button disabled={pending} onClick={() => loadVideos("", 1)}>Video lessons</Button>
             <Button disabled={pending} onClick={refresh}>Refresh workspace</Button>
             <Button disabled={pending} onClick={signOut} className="border border-border bg-card text-primary">Sign out</Button>
           </div>

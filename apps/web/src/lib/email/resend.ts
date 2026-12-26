@@ -16,7 +16,7 @@ export async function sendTransactionalEmail(message: {
     key: process.env.RESEND_API_KEY,
     from: process.env.TRANSACTIONAL_EMAIL_FROM,
   });
-  if (!config.success) throw new Error("Transactional email is not configured.");
+  if (!config.success) throw Object.assign(new Error("Transactional email is not configured."), { code: "CONFIG_RESEND_EMAIL_INVALID" });
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     cache: "no-store",
@@ -29,5 +29,5 @@ export async function sendTransactionalEmail(message: {
     signal: AbortSignal.timeout(10_000),
     redirect: "error",
   });
-  if (!response.ok) throw new Error("Transactional email could not be sent.");
+  if (!response.ok) throw Object.assign(new Error("Transactional email could not be sent."), { status: response.status });
 }

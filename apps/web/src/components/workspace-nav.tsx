@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, BookOpen, FileText, LayoutGrid, MessageSquare, Monitor, PlaySquare, Video, Wallet } from "lucide-react";
+import { Bell, BookOpen, FileText, LayoutGrid, MessageSquare, Monitor, PlaySquare, Shield, Wrench, Video, Wallet } from "lucide-react";
 
 export function WorkspaceNav({ role }: { role: "student" | "teacher" | "marker" | "technical_admin" }) {
   const pathname = usePathname();
@@ -20,7 +20,11 @@ export function WorkspaceNav({ role }: { role: "student" | "teacher" | "marker" 
       { href: "/papers", label: "Papers", icon: FileText },
       { href: "/messages", label: "Messages", icon: MessageSquare },
     ] : []),
-    ...(role === "technical_admin" ? [{ href: "/batch-deletions", label: "Batch deletions", icon: FileText }] : []),
+    ...(role === "technical_admin" ? [
+      { href: "/administration/security", label: "Security and audit", icon: Shield },
+      { href: "/administration/operations", label: "Operations", icon: Wrench },
+      { href: "/batch-deletions", label: "Batch deletions", icon: FileText },
+    ] : []),
     { href: "/notifications", label: "Notifications", icon: Bell },
     { href: "/sessions", label: "Sessions", icon: Monitor },
   ];

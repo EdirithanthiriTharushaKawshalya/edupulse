@@ -8,6 +8,7 @@ import { LearningMaterials } from "@edupulse/ui/components/learning-materials";
 import { studentDashboardSchema } from "@edupulse/validation";
 import { PaperUpload } from "@/components/auth/paper-upload";
 import { requireWorkspaceActor } from "@/lib/auth/workspace-actor";
+import { TechnicalAdminDashboard } from "@/components/technical-admin-dashboard";
 import { WorkspaceHeading } from "@/components/workspace";
 import { createAdminSupabase } from "@/lib/supabase/server";
 
@@ -16,14 +17,12 @@ const dashboard = z.discriminatedUnion("role", [
   z.object({ role: z.literal("marker"), records: z.array(z.object({
     id: z.uuid(), code: z.string(), title: z.string(), assigned: z.string(), state: z.string(),
   })) }),
-  z.object({ role: z.literal("technical_admin"), records: z.array(z.object({ role: z.string(), accounts: z.number().int() })) }),
 ]);
 
 const title = {
   student: "Your study workspace",
   teacher: "Teaching workspace",
   marker: "Assigned scripts",
-  technical_admin: "Technical administration",
 };
 
 const panel = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6";
@@ -33,6 +32,8 @@ const paperProgress = z.array(z.object({ reviewed: z.boolean(), state: z.string(
 export default async function DashboardPage({ params }: { params: Promise<{ role: string }> }) {
   const actor = await requireWorkspaceActor();
   if ((await params).role !== actor.role) redirect(`/dashboard/${actor.role}`);
+
+  if (actor.role === "technical_admin") return <TechnicalAdminDashboard actor={actor} />;
 
   if (actor.role === "teacher") {
     const admin = createAdminSupabase();
@@ -45,11 +46,11 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
         <WorkspaceHeading>Teaching workspace</WorkspaceHeading>
         {papers.success && <section className="mb-5" aria-label="Paper marking summary">
           <div className="grid gap-3 sm:grid-cols-2">
-            <Link href="/papers?view=assigned" className={`${panel} hover:border-primary`}>
+            <Link href="/papers" className={`${panel} hover:border-primary`}>
               <p className="text-sm font-semibold text-primary">Awaiting marking</p>
               <p className="mt-1 text-2xl font-bold">{papers.data.filter((paper) => paper.reviewed && paper.state !== "SUBMITTED" && !paper.released).length}</p>
             </Link>
-            <Link href="/papers?view=marked" className={`${panel} hover:border-primary`}>
+            <Link href="/papers" className={`${panel} hover:border-primary`}>
               <p className="text-sm font-semibold text-primary">Marked · Ready for review</p>
               <p className="mt-1 text-2xl font-bold">{papers.data.filter((paper) => paper.state === "SUBMITTED" && !paper.released).length}</p>
             </Link>
@@ -64,8 +65,8 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
             { href: "/videos", label: "Video library", description: "Publish lessons and manage which batches can watch." },
             { href: "/recordings", label: "Class recordings", description: "Add, review, or update saved class recordings." },
             { href: "/papers", label: "Papers", description: "Assign uploaded scripts and track marking progress." },
-            { href: "/notifications", label: "Notifications", description: "Send announcements to a batch or an individual student." },
-            { href: "/messages", label: "Messages", description: "Send private messages or a batch announcement." },
+            { href: "/notifications", label: "Notifications", description: "Send and review whole-batch announcements." },
+            { href: "/messages", label: "Messages", description: "Send private messages to students and markers." },
           ].map(({ href, label, description }) => (
             <Link key={href} href={href} className={`${panel} block hover:border-primary focus-visible:outline-2 focus-visible:outline-ring`}>
               <span className="font-semibold text-primary">{label}</span>
@@ -128,14 +129,6 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
             <h2 className="font-semibold">{script.code}</h2><p className="mt-2">{script.title}</p>
             <p className="text-sm text-muted-foreground">{script.state} · Assigned {date.format(new Date(script.assigned))}</p>
           </li>)}</ul>
-        </section>
-      )}
-      {content?.role === "technical_admin" && (
-        <section><h2 className="mb-4 text-xl font-semibold">Account assignments by role</h2>
-          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{content.records.map((item) => <div key={item.role} className={panel}>
-            <dt className="capitalize text-muted-foreground">{item.role.replaceAll("_", " ")}</dt>
-            <dd className="mt-2 text-2xl font-semibold">{item.accounts}</dd>
-          </div>)}</dl>
         </section>
       )}
     </>

@@ -4,7 +4,9 @@ import { z } from "zod";
 import { PaperUpload } from "@/components/auth/paper-upload";
 import { AssignPaper, VerifyStudentPdf } from "@/components/paper-work-forms";
 import { WorkspaceHeading } from "@/components/workspace";
-import { LessonFilter, lessonFilters } from "@/components/paper-lesson-filter";
+import { PaperGroupIndex, paperGroups } from "@/components/paper-group-index";
+import { AssignGroupScripts } from "@/components/paper-group-forms";
+import { PaperGroupMarked } from "@/components/paper-group-marked";
 import { requireWorkspaceActor } from "@/lib/auth/workspace-actor";
 import { createAdminSupabase } from "@/lib/supabase/server";
 
@@ -34,60 +36,68 @@ const uploadMessage = {
 };
 const panel = "min-w-0 rounded-2xl border border-border bg-card p-5 shadow-sm";
 const link = "inline-flex min-h-11 items-center text-sm font-semibold text-primary underline";
-const teacherViews = {
-  all: "All submissions", verification: "Awaiting verification", unassigned: "Needs assignment",
-  assigned: "Awaiting marking", marked: "Marked",
-} as const;
-
-export default async function Papers({ searchParams }: { searchParams: Promise<{ view?: string; updated?: string; lesson?: string }> }) {
+export default async function Papers({ searchParams }: { searchParams: Promise<{ view?: string; updated?: string; lesson?: string; batch?: string; paper?: string }> }) {
   const actor = await requireWorkspaceActor();
   if (actor.role === "technical_admin") redirect("/dashboard/technical_admin");
   const params = await searchParams;
-  const requestedView = z.enum(["all", "verification", "unassigned", "assigned", "marked"]).safeParse(params.view);
-  const view = requestedView.success ? requestedView.data : "all";
   const lesson = z.uuid().safeParse(params.lesson).data ?? null;
+  const older = params.view === "older";
+  const markedView = actor.role === "teacher" && params.view === "marked";
   const admin = createAdminSupabase();
   const scope = { p_user_id: actor.id, p_session_id: actor.sessionId };
-  const [initial, pending, availability, groups] = await Promise.all([
+  const groups = await admin.rpc("paper_lesson_groups_for_actor", scope);
+  const lessons = paperGroups.safeParse(groups.data);
+  const selected = lessons.success ? lessons.data.find((group) => group.id === lesson) : undefined;
+  if (!selected && !older) {
+    return <PaperGroupIndex actor={actor} available={!groups.error && lessons.success ? lessons.data : null}
+      batchId={z.uuid().safeParse(params.batch).data} />;
+  }
+
+  const navigation = <>
+    <Link href="/papers" className={`${link} mb-2`}>All paper groups</Link>
+    <WorkspaceHeading>{selected?.title ?? "Papers without a group"}</WorkspaceHeading>
+    {selected && <p className="mb-3 text-sm text-muted-foreground">{selected.batch}</p>}
+    {selected && actor.role === "teacher" && <nav aria-label="Paper group" className="mb-5 flex flex-wrap gap-4 border-b border-border">
+      <Link href={`/papers?lesson=${selected.id}`} aria-current={markedView ? undefined : "page"} className={link}>Submissions</Link>
+      <Link href={`/papers?lesson=${selected.id}&view=marked`} aria-current={markedView ? "page" : undefined} className={link}>Marked papers</Link>
+      <Link href={`/papers/setup?lesson=${selected.id}`} className={link}>Group settings</Link>
+    </nav>}
+  </>;
+  if (selected && markedView) return <section>{navigation}
+    <PaperGroupMarked actor={actor} lesson={selected.id} paper={z.uuid().safeParse(params.paper).data} />
+  </section>;
+
+  const [initial, pending, availability] = await Promise.all([
     admin.rpc(actor.role === "teacher" ? "teacher_grouped_paper_progress" : "grouped_paper_work_queue", { ...scope, p_lesson: lesson }),
     actor.role === "teacher" ? admin.rpc("teacher_grouped_pending_uploads", { ...scope, p_lesson: lesson }) : null,
     actor.role === "student" ? admin.rpc("student_paper_upload_states", scope) : null,
-    admin.rpc("paper_lesson_groups_for_actor", scope),
   ]);
-  const result = initial.error?.code === "PGRST202" ? await admin.rpc("paper_work_queue", scope) : initial;
-  const uploads = pending?.error?.code === "PGRST202" ? await admin.rpc("pending_teacher_paper_uploads", scope) : pending;
+  const result = older && initial.error?.code === "PGRST202" ? await admin.rpc("paper_work_queue", scope) : initial;
+  const uploads = older && pending?.error?.code === "PGRST202" ? await admin.rpc("pending_teacher_paper_uploads", scope) : pending;
   const queued = pendingUploads.safeParse(uploads?.data);
-  const lessons = lessonFilters.safeParse(groups.data);
   const states = uploadState.safeParse(availability?.data);
-  const heading = actor.role === "teacher" ? "Paper submissions" : actor.role === "marker" ? "Assigned papers" : "Papers";
-  if (result.error || !result.data) return <section><WorkspaceHeading>{heading}</WorkspaceHeading>
+  const belongs = (item: { lesson_group_id?: string | null }) => selected ? item.lesson_group_id === selected.id : !item.lesson_group_id;
+  if (result.error || !result.data) return <section>{navigation}
     <p role="alert">Paper records are unavailable. Check that the paper workspace database updates have been applied.</p>
   </section>;
 
   return <section>
-    <WorkspaceHeading>{heading}</WorkspaceHeading>
-    {actor.role === "teacher" && <div className="mb-4 flex flex-wrap gap-3">
-      <Link href="/papers/setup" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Manage lesson papers</Link>
-      <Link href={lesson ? `/papers/results?lesson=${lesson}` : "/papers/results"} className={link}>Release marks</Link>
-    </div>}
-    {actor.role !== "teacher" && <LessonFilter lessons={lessons.success ? lessons.data : []} current={lesson} action="/papers" />}
+    {navigation}
+    {params.updated === "created" && <p role="status" className="mb-4 text-sm">Group created. Eligible students can now submit.</p>}
     {actor.role === "teacher" && (() => {
       const parsed = teacherQueue.safeParse(result.data);
       if (!parsed.success) return <p role="alert">Submissions could not be loaded.</p>;
-      const unassigned = parsed.data.filter((item) => !item.reviewed && item.state !== "SUBMITTED" && !item.released);
-      const assigned = parsed.data.filter((item) => item.reviewed && item.state !== "SUBMITTED" && !item.released);
-      const marked = parsed.data.filter((item) => item.state === "SUBMITTED" || item.released);
-      const verification = queued.success ? queued.data : [];
-      const counts = { all: parsed.data.length + verification.length, verification: verification.length,
-        unassigned: unassigned.length, assigned: assigned.length, marked: marked.length };
-      const cards = view === "all" ? parsed.data : view === "unassigned" ? unassigned
-        : view === "assigned" ? assigned : view === "marked" ? marked : [];
+      const cards = parsed.data.filter(belongs);
+      const verification = queued.success ? queued.data.filter(belongs) : [];
+      const assignable = cards.filter((item) => !item.reviewed && !item.marker_id && item.state !== "SUBMITTED" && !item.released);
+      const markers = assignable[0]?.markers ?? [];
       return <>
-        <LessonFilter lessons={lessons.success ? lessons.data : []} current={lesson} action="/papers" view={view}
-          views={teacherViews} />
-        {params.updated === "assigned" && <p role="status" className="mb-4 rounded-lg bg-muted p-3 text-sm font-medium">Marker assigned. You can track the script under Awaiting marking.</p>}
-        {view === "unassigned" && <p className="mb-4 text-sm text-muted-foreground">Review the PDF for identifying information before assigning a marker.</p>}
-        {(view === "all" || view === "verification") && verification.length > 0 && <section className="mb-5 rounded-xl border border-border bg-card p-4">
+        {params.updated === "assigned" && <p role="status" className="mb-4 text-sm">Marker assigned.</p>}
+        {selected && assignable.length > 0 && markers.length > 0 && <details className={`${panel} mb-4`}>
+          <summary className="cursor-pointer font-semibold text-primary">Assign scripts from this group</summary>
+          <AssignGroupScripts lesson={selected.id} candidates={assignable} markers={markers} />
+        </details>}
+        {verification.length > 0 && <section className="mb-5 rounded-xl border border-border bg-card p-4">
           <h2 className="font-semibold">Awaiting PDF verification</h2>
           <ul className="mt-2 divide-y divide-border">{verification.map((item) => <li key={item.id} className="py-2 text-sm">
             <p className="font-medium">{item.title}</p>
@@ -112,31 +122,33 @@ export default async function Papers({ searchParams }: { searchParams: Promise<{
             <summary className="cursor-pointer text-sm font-semibold text-primary">Submission actions</summary>
             <div className="flex flex-wrap gap-x-4">
               <a href={`/papers/pdf/${item.id}`} className={link}>Download original PDF</a>
-              <Link href={`/papers/review/${item.paper_id}`} className={link}>Review batch marks</Link>
+              {!selected && <Link href={`/papers/review/${item.paper_id}`} className={link}>Review marks</Link>}
             </div>
             {!item.reviewed && item.state !== "SUBMITTED" && !item.released &&
               <AssignPaper submission={item.id} currentMarker={item.marker_id ?? null} markers={item.markers} lesson={lesson} />}
           </details>
         </li>)}</ul>}
-        {counts[view] === 0 && <p className={panel}>No submissions in this view.</p>}
+        {!cards.length && !verification.length && <p className={panel}>No submissions yet.</p>}
       </>;
     })()}
     {actor.role === "marker" && (() => {
       const parsed = markerQueue.safeParse(result.data);
       if (!parsed.success) return <p role="alert">Assigned scripts could not be loaded.</p>;
-      return parsed.data.length ? <ul className="grid gap-4 xl:grid-cols-2">{parsed.data.map((item) => <li key={item.id} className={panel}>
+      const items = parsed.data.filter(belongs);
+      return items.length ? <ul className="grid gap-4 xl:grid-cols-2">{items.map((item) => <li key={item.id} className={panel}>
         <h2 className="font-semibold">{item.title}</h2>
         <p className="break-words text-sm text-muted-foreground">{item.lesson ? `${item.lesson} · ` : ""}{item.code} · {item.state === "SUBMITTED" ? "Submitted" : "To mark"}</p>
         <div className="flex flex-wrap gap-x-4">
           <a href={`/papers/pdf/${item.id}`} className={link}>Download anonymous PDF</a>
-          <Link href={`/papers/mark/${item.id}`} className={link}>Open marking form</Link>
+          <Link href={`/papers/mark/${item.id}${selected ? `?lesson=${selected.id}` : ""}`} className={link}>Open marking form</Link>
         </div>
       </li>)}</ul> : <p>No reviewed scripts are assigned to you.</p>;
     })()}
     {actor.role === "student" && (() => {
       const parsed = studentQueue.safeParse(result.data);
       if (!parsed.success) return <p role="alert">Your papers could not be loaded.</p>;
-      return parsed.data.length ? <ul className="grid gap-4 xl:grid-cols-2">{parsed.data.map((item) => {
+      const items = parsed.data.filter(belongs);
+      return items.length ? <ul className="grid gap-4 xl:grid-cols-2">{items.map((item) => {
         const status = states.success ? states.data[item.id] : undefined;
         return <li key={item.id} className={panel}>
         <h2 className="font-semibold">{item.title}</h2>

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { WorkspaceHeading } from "@/components/workspace";
@@ -11,7 +12,7 @@ const marking = z.object({
   available: z.number().int().positive().nullish(),
 });
 
-export default async function MarkPaper({ params }: { params: Promise<{ scriptId: string }> }) {
+export default async function MarkPaper({ params, searchParams }: { params: Promise<{ scriptId: string }>; searchParams: Promise<{ lesson?: string }> }) {
   const actor = await requireWorkspaceActor();
   if (actor.role !== "marker") redirect("/papers");
   const id = z.uuid().safeParse((await params).scriptId);
@@ -21,7 +22,9 @@ export default async function MarkPaper({ params }: { params: Promise<{ scriptId
   });
   if (!result.error && !result.data) notFound();
   const parsed = marking.safeParse(result.data);
+  const lesson = z.uuid().safeParse((await searchParams).lesson).data;
   return <section className="max-w-3xl">
+    <Link href={lesson ? `/papers?lesson=${lesson}` : "/papers"} className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline">Back to paper group</Link>
     <WorkspaceHeading>{parsed.success ? parsed.data.title : "Marking form"}</WorkspaceHeading>
     {result.error || !parsed.success ? <p role="alert">The marking form is unavailable.</p> : <>
       <p className="break-words text-sm text-muted-foreground">{parsed.data.code}</p>

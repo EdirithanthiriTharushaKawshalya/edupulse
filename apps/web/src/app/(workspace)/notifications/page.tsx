@@ -8,20 +8,20 @@ import { createAdminSupabase } from "@/lib/supabase/server";
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
 import { AnnouncementComposer } from "@/components/communication-forms";
+import { SentAnnouncementList } from "@/components/sent-announcement-list";
+import { teacherAnnouncementWorkspace } from "@/features/communications/schemas";
 
 const notifications = z.array(z.object({
   id: z.uuid(), code: z.string(), createdAt: z.iso.datetime({ offset: true }), readAt: z.iso.datetime({ offset: true }).nullable(),
   title: z.string().nullish(), body: z.string().nullish(),
+  startsAt: z.iso.datetime({ offset: true }).nullish(), endsAt: z.iso.datetime({ offset: true }).nullish(),
 }));
 
-const sent = z.object({
-  batches: z.array(z.object({ id: z.uuid(), name: z.string(), students: z.array(z.object({ id: z.uuid(), email: z.string().nullable() })) })),
-  sent: z.array(z.object({ id: z.uuid(), title: z.string(), body: z.string(), batch: z.string(), student: z.string().nullable(),
-    recipients: z.number().int(), createdAt: z.iso.datetime({ offset: true }) })),
-});
 const date = new Intl.DateTimeFormat("en-LK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Colombo" });
 
 const labels: Record<string, string> = {
+  BACKUP_FAILED: "A backup failure was recorded",
+  RESTORE_TEST_FAILED: "A restore test failure was recorded",
   PAPER_RELEASED: "A new lesson paper is available",
   SCRIPT_ASSIGNED: "An anonymous answer script was assigned to you",
   MARKED_PDF_REJECTED: "A marked PDF needs to be replaced",
@@ -56,13 +56,13 @@ export default async function Notifications() {
     actor.role === "teacher" ? admin.rpc("teacher_announcement_workspace", scope) : null,
   ]);
   const result = notifications.safeParse(response.data);
-  const announcements = sent.safeParse(outgoing?.data);
+  const announcements = teacherAnnouncementWorkspace.safeParse(outgoing?.data);
   return <section>
       <WorkspaceHeading>Notifications</WorkspaceHeading>
     {actor.role === "teacher" && <div className="mb-6 grid gap-3">
       {announcements.success ? <>
         <details className="rounded-2xl border border-border bg-card p-4">
-          <summary className="cursor-pointer font-semibold text-primary">Send an announcement</summary>
+          <summary className="cursor-pointer font-semibold text-primary">Notify a whole batch</summary>
           <div className="mt-4 max-w-lg">
             {announcements.data.batches.length ? <AnnouncementComposer id={randomUUID()} batches={announcements.data.batches} />
               : <p>No teaching batches are assigned to you.</p>}
@@ -70,11 +70,7 @@ export default async function Notifications() {
         </details>
         <details className="rounded-2xl border border-border bg-card p-4">
           <summary className="cursor-pointer font-semibold text-primary">Sent announcements</summary>
-          {announcements.data.sent.length ? <ul className="mt-2 divide-y divide-border">{announcements.data.sent.map((item) => <li key={item.id} className="py-3">
-            <p className="font-semibold">{item.title}</p>
-            <p className="break-all text-sm text-muted-foreground">{item.batch} · {item.student ?? `${item.recipients} students`} · {date.format(new Date(item.createdAt))}</p>
-            <p className="mt-1 whitespace-pre-wrap break-words text-sm">{item.body}</p>
-          </li>)}</ul> : <p className="mt-2 text-sm text-muted-foreground">No announcements sent yet.</p>}
+          <SentAnnouncementList items={announcements.data.sent} />
         </details>
       </> : <p role="alert">Teacher announcements are unavailable.</p>}
     </div>}
@@ -86,6 +82,7 @@ export default async function Notifications() {
         <time dateTime={notice.createdAt} className="text-sm text-muted-foreground">
           {date.format(new Date(notice.createdAt))}
         </time>
+        {notice.startsAt && notice.endsAt && <p className="mt-2 text-sm font-medium">{date.format(new Date(notice.startsAt))} to {date.format(new Date(notice.endsAt))}</p>}
         {notice.body && <p className="mt-2 whitespace-pre-wrap break-words text-sm">{notice.body}</p>}
         {notice.code === "DIRECT_MESSAGE" && <Link href="/messages" className="ml-3 text-sm font-medium text-primary underline">Open Messages</Link>}
         {["PAPER_RELEASED", "SCRIPT_ASSIGNED", "MARKING_COMPLETED", "MARKED_PDF_REJECTED", "RESULT_RELEASED"].includes(notice.code) &&

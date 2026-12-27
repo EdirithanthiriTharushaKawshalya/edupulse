@@ -7,6 +7,9 @@ export type Database = {
     CompositeTypes: Record<never, never>;
     Functions: {
       teacher_paper_setup: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
+      create_paper_group_with_submission: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_group_id: string; p_paper_id: string; p_title: string; p_deadline: string; p_instructions: string }; Returns: number };
+      assign_paper_group_scripts: { Args: { p_user_id: string; p_session_id: string; p_group_id: string; p_marker_id: string; p_submissions: string[] }; Returns: number };
+      release_paper_group: { Args: { p_user_id: string; p_session_id: string; p_group_id: string }; Returns: number };
       save_paper_lesson_group: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_id: string; p_title: string }; Returns: undefined };
       save_lesson_paper: { Args: { p_user_id: string; p_session_id: string; p_group: string; p_id: string;
         p_title: string; p_deadline: string; p_instructions: string }; Returns: undefined };
@@ -37,6 +40,15 @@ export type Database = {
         p_entries: { id: string; marks: number; reason: string; explanation: string }[]; p_feedback: string; p_skip_attachment: boolean }; Returns: undefined };
       teacher_paper_review: { Args: { p_user_id: string; p_session_id: string; p_paper_id: string }; Returns: unknown };
       release_reviewed_paper: { Args: { p_user_id: string; p_session_id: string; p_paper_id: string }; Returns: number };
+      technical_admin_overview: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
+      technical_admin_audit: { Args: { p_user_id: string; p_session_id: string; p_query: string; p_offset: number }; Returns: unknown };
+      technical_admin_sessions: { Args: { p_user_id: string; p_session_id: string; p_query: string }; Returns: unknown };
+      technical_admin_end_session: { Args: { p_user_id: string; p_session_id: string; p_target: string }; Returns: boolean };
+      technical_admin_operations: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
+      technical_admin_record_evidence: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_kind: string; p_outcome: string; p_completed_at: string; p_reference: string }; Returns: undefined };
+      technical_admin_announce_maintenance: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_title: string; p_message: string; p_start: string; p_end: string; p_emergency: boolean }; Returns: undefined };
+      technical_admin_record_incident: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_title: string; p_severity: string; p_body: string }; Returns: undefined };
+      technical_admin_update_incident: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_incident_id: string; p_body: string; p_resolve: boolean }; Returns: undefined };
       delete_unused_batch: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_name: string }; Returns: undefined };
       record_batch_export: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string }; Returns: undefined };
       request_batch_deletion: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_name: string }; Returns: undefined };

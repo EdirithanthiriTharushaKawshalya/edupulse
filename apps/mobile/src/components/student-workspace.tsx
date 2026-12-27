@@ -158,15 +158,16 @@ export function StudentWorkspace() {
             <Button type="submit" disabled={pending}>Search</Button>
           </form>
           {pending && <p role="status" className="text-sm">Loading videos…</p>}
+          {!!videos?.driveItems.length && <LearningMaterials lessons={[]} recordings={[]} driveLessons={videos.driveItems.slice(0, videoLibraryPageSize)} />}
           {videos && (videos.items.length ? <div className="grid gap-3">{videos.items.slice(0, videoLibraryPageSize).map((lesson) =>
             <article key={`${lesson.id}:${lesson.video_id}`} className="rounded-xl border border-border bg-card p-4">
               <VideoLessonCard title={lesson.title} videoId={lesson.video_id} />
-            </article>)}</div> : <p className="text-muted-foreground">No video lessons found.</p>)}
-          {videos && (videoPage > 1 || videos.items.length > videoLibraryPageSize) &&
+            </article>)}</div> : !videos.driveItems.length && <p className="text-muted-foreground">No video lessons found.</p>)}
+          {videos && (videoPage > 1 || Math.max(videos.items.length, videos.driveItems.length) > videoLibraryPageSize) &&
             <nav aria-label="Video library pages" className="flex flex-wrap items-center gap-3">
               {videoPage > 1 && <Button disabled={pending} onClick={() => loadVideos(videoQuery, videoPage - 1)}>Previous</Button>}
               <span className="text-sm">Page {videoPage}</span>
-              {videos.items.length > videoLibraryPageSize && <Button disabled={pending} onClick={() => loadVideos(videoQuery, videoPage + 1)}>Next</Button>}
+              {Math.max(videos.items.length, videos.driveItems.length) > videoLibraryPageSize && <Button disabled={pending} onClick={() => loadVideos(videoQuery, videoPage + 1)}>Next</Button>}
             </nav>}
         </section>
       ) : (
@@ -187,7 +188,7 @@ export function StudentWorkspace() {
               </p>}
               <PaymentStanding payments={batch.payments} />
               <StudentAttendance attendance={batch.attendance} />
-              <LearningMaterials lessons={batch.lessons} recordings={batch.recordings} classHistory={batch.classHistory} />
+              <LearningMaterials driveLessons={batch.driveLessons} lessons={batch.lessons} recordings={batch.recordings} classHistory={batch.classHistory} />
               <h3 className="mt-4 font-semibold">Current papers</h3>
               {batch.overview.papers.length ? <ul className="mt-2 grid gap-3 text-sm">{batch.overview.papers.map((item) => (
                 <li key={item.id} className="rounded-lg border border-border p-3">

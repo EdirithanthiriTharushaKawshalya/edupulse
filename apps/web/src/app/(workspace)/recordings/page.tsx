@@ -1,8 +1,9 @@
 ﻿import Link from "next/link";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { recordingUrl, videoLibraryPageSize, videoLibraryQuery } from "@edupulse/validation";
+import { zoomRecordingUrl, videoLibraryPageSize, videoLibraryQuery } from "@edupulse/validation";
 import { ClassResourceForm } from "@/components/auth/teaching-forms";
+import { getTeacherBatches } from "@/features/batches/server/teacher-batches";
 import { WorkspaceHeading } from "@/components/workspace";
 import { requireWorkspaceActor } from "@/lib/auth/workspace-actor";
 import { createAdminSupabase } from "@/lib/supabase/server";
@@ -11,21 +12,22 @@ const timestamp = z.iso.datetime({ offset: true });
 const rows = z.array(z.object({
   id: z.uuid(), class_title: z.string(), batch: z.string(), title: z.string(),
   description: z.string().nullable(), url: z.string().nullable(), starts_at: timestamp,
-  expires_at: timestamp.nullable(), expired: z.boolean(),
+  expires_at: timestamp.nullable(), expired: z.boolean(), installment: z.number().int().nullable(),
 }));
 const date = new Intl.DateTimeFormat("en-LK", { dateStyle: "medium", timeZone: "Asia/Colombo" });
 const dateInput = new Intl.DateTimeFormat("sv-SE", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Colombo" });
 
-function libraryUrl(missing: boolean, q = "", page = 1) {
+function libraryUrl(missing: boolean, q = "", page = 1, batch = "") {
   const params = new URLSearchParams();
   if (missing) params.set("view", "missing");
+  if (batch) params.set("batch", batch);
   if (q) params.set("q", q);
   if (page > 1) params.set("page", String(page));
   return params.size ? `/recordings?${params}` : "/recordings";
 }
 
 export default async function RecordingsPage({ searchParams }: {
-  searchParams: Promise<{ q?: string; page?: string; view?: string; updated?: string }>;
+  searchParams: Promise<{ q?: string; page?: string; view?: string; updated?: string; batch?: string; class?: string }>;
 }) {
   const actor = await requireWorkspaceActor();
   if (actor.role !== "teacher" && actor.role !== "student") redirect(`/dashboard/${actor.role}`);
@@ -35,20 +37,22 @@ export default async function RecordingsPage({ searchParams }: {
   const { q, page } = query.data;
   const teacher = actor.role === "teacher";
   const missing = teacher && params.view === "missing";
-  const response = await createAdminSupabase().rpc("class_recording_library", {
+  const batch = teacher ? z.uuid().safeParse(params.batch).data ?? "" : "";
+  const selectedClass = teacher ? z.uuid().safeParse(params.class).data ?? null : null;
+  const [response, batches] = await Promise.all([createAdminSupabase().rpc("zoom_recording_library", {
     p_user_id: actor.id, p_session_id: actor.sessionId, p_query: q,
-    p_offset: (page - 1) * videoLibraryPageSize, p_missing: missing,
-  });
+    p_offset: (page - 1) * videoLibraryPageSize, p_missing: missing, p_batch: batch || null, p_class: selectedClass,
+  }), teacher ? getTeacherBatches(actor) : null]);
   const recordings = rows.safeParse(response.data);
   const visible = recordings.success ? recordings.data.slice(0, videoLibraryPageSize)
-    .filter((item) => teacher || recordingUrl.safeParse(item.url).success) : [];
+    .filter((item) => teacher || zoomRecordingUrl.safeParse(item.url).success) : [];
 
   return (
     <section>
       <WorkspaceHeading>Class recordings</WorkspaceHeading>
       {teacher && <nav aria-label="Recording views" className="mb-5 flex flex-wrap gap-1 border-b border-border">
         {[{ label: "Saved recordings", missing: false }, { label: "Add a recording", missing: true }].map((item) => (
-          <Link key={item.label} href={libraryUrl(item.missing)} aria-current={item.missing === missing ? "page" : undefined}
+          <Link key={item.label} href={libraryUrl(item.missing, "", 1, batch)} aria-current={item.missing === missing ? "page" : undefined}
             className={`inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-semibold ${item.missing === missing ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-primary"}`}>
             {item.label}
           </Link>
@@ -59,9 +63,14 @@ export default async function RecordingsPage({ searchParams }: {
           {params.updated === "saved" ? "Recording saved. It’s listed in Saved recordings." : "Recording removed from EduPulse."}
         </p>
       )}
-      {missing && <p className="mb-4 text-sm text-muted-foreground">Choose a finished class and paste its Zoom recording share link or a YouTube URL.</p>}
+      {missing && <p className="mb-4 text-sm text-muted-foreground">Choose a finished Zoom session and paste its recording share link. For private playback, restrict the recording to the intended viewers in Zoom.</p>}
       <form action="/recordings" className="mb-5 flex flex-wrap gap-2">
         {missing && <input type="hidden" name="view" value="missing" />}
+        {teacher && <select aria-label="Batch" name="batch" defaultValue={batch}
+          className="min-h-11 rounded-lg border border-border bg-card px-3 text-sm">
+          <option value="">All batches</option>
+          {batches?.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select>}
         <label htmlFor="recording-query" className="sr-only">Search class recordings</label>
         <input id="recording-query" name="q" maxLength={120} defaultValue={q} placeholder="Search by class, recording or batch"
           className="min-h-11 w-full max-w-sm rounded-lg border border-border bg-card px-3 text-sm sm:w-auto sm:flex-1" />
@@ -74,7 +83,7 @@ export default async function RecordingsPage({ searchParams }: {
           : "Class recordings are unavailable. Try again later."}</p>
       ) : visible.length ? (
         <ul className="grid gap-4 xl:grid-cols-2">{visible.map((item) => {
-          const url = recordingUrl.safeParse(item.url);
+          const url = zoomRecordingUrl.safeParse(item.url);
           return <li key={item.id} className="min-w-0 rounded-2xl border border-border bg-card p-5 shadow-sm">
             <p className="text-sm text-muted-foreground">{item.batch} · {date.format(new Date(item.starts_at))}</p>
             <h2 className="mt-1 break-words text-lg font-semibold">{item.title}</h2>
@@ -88,7 +97,7 @@ export default async function RecordingsPage({ searchParams }: {
                 className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">
                 {teacher ? "Open recording" : "Watch recording"}
               </a>
-            ) : teacher && item.url ? <p className="mt-2 text-sm text-destructive">The saved link is invalid. Replace it to make it available.</p> : null}
+            ) : teacher && item.url ? <p className="mt-2 text-sm text-destructive">Add a Zoom recording share link to make this class recording available.</p> : null}
             {teacher && (
               <details className="mt-3 rounded-lg border border-border px-3 py-1">
                 <summary className="cursor-pointer py-2 text-sm font-semibold text-primary">{item.url ? "Edit or remove recording" : "Add recording link"}</summary>
@@ -106,9 +115,9 @@ export default async function RecordingsPage({ searchParams }: {
       </p>}
       {recordings.success && (page > 1 || recordings.data.length > videoLibraryPageSize) && (
         <nav aria-label="Recording pages" className="mt-6 flex items-center gap-5 text-sm">
-          {page > 1 && <Link className="py-3 font-medium text-primary underline" href={libraryUrl(missing, q, page - 1)}>Previous</Link>}
+          {page > 1 && <Link className="py-3 font-medium text-primary underline" href={libraryUrl(missing, q, page - 1, batch)}>Previous</Link>}
           <span>Page {page}</span>
-          {recordings.data.length > videoLibraryPageSize && <Link className="py-3 font-medium text-primary underline" href={libraryUrl(missing, q, page + 1)}>Next</Link>}
+          {recordings.data.length > videoLibraryPageSize && <Link className="py-3 font-medium text-primary underline" href={libraryUrl(missing, q, page + 1, batch)}>Next</Link>}
         </nav>
       )}
     </section>

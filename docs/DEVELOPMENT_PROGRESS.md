@@ -35,3 +35,9 @@ The approved hosted plan must cover the Password Verification Attempt hook or an
 ## Live application entry point
 
 The web home route now directs signed-out visitors to /login and admitted users to their role dashboard. The feature audit records the connected workflows and remaining implementation gaps. The mobile app has a static student sign-in and dashboard, with in-memory credentials and signed PDF quarantine uploads. The hosted project returned HTTP 200 for the public Auth settings check, which reported that public signup was enabled. No hosted rows, configuration, credentials, or migrations were changed during this check.
+
+Teacher workflows now separate Zoom scheduling and recordings from the paid monthly Drive video library. The payment register filters by grade, batch, due month and settlement status. Messages supports whole-batch announcements. Marker salary records use a private, role-scoped ledger. Papers consolidate status and lesson filters and group secondary submission actions. Hosted development migration, OAuth on a free Google account, scheduler setup, direct browser upload, authenticated playback and revocation remain pending.
+
+Zoom scheduling uses one submit action and confirms success against the saved session in the selected batch. The hosted regression for duplicate submissions and scoped Upcoming visibility needs the authorized development database.
+
+The teacher Zoom page defaults to all assigned batches, labels sessions by batch, and retains the explicit batch filter. The configured development API exposes the scheduling and Upcoming lookup functions. Seeded teacher credentials for that exact project were unavailable for the hosted scheduling check.

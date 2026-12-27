@@ -15,10 +15,12 @@ export function WorkspaceNav({ role }: { role: "student" | "teacher" | "marker" 
       { href: "/videos", label: "Video library", icon: PlaySquare },
       { href: "/payments", label: "Payments", icon: Wallet },
     ] : []),
+    ...(role === "teacher" || role === "marker" ? [{ href: "/marker-payments", label: role === "teacher" ? "Marker payments" : "Salary", icon: Wallet }] : []),
     ...(role !== "technical_admin" ? [
       { href: "/papers", label: "Papers", icon: FileText },
       { href: "/messages", label: "Messages", icon: MessageSquare },
     ] : []),
+    ...(role === "technical_admin" ? [{ href: "/batch-deletions", label: "Batch deletions", icon: FileText }] : []),
     { href: "/notifications", label: "Notifications", icon: Bell },
     { href: "/sessions", label: "Sessions", icon: Monitor },
   ];

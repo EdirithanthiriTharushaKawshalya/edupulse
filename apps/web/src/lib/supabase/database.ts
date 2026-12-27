@@ -37,6 +37,11 @@ export type Database = {
         p_entries: { id: string; marks: number; reason: string; explanation: string }[]; p_feedback: string; p_skip_attachment: boolean }; Returns: undefined };
       teacher_paper_review: { Args: { p_user_id: string; p_session_id: string; p_paper_id: string }; Returns: unknown };
       release_reviewed_paper: { Args: { p_user_id: string; p_session_id: string; p_paper_id: string }; Returns: number };
+      delete_unused_batch: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_name: string }; Returns: undefined };
+      record_batch_export: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string }; Returns: undefined };
+      request_batch_deletion: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_name: string }; Returns: undefined };
+      batch_deletion_workspace: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
+      approve_batch_deletion: { Args: { p_user_id: string; p_session_id: string; p_request_id: string }; Returns: undefined };
       export_completed_batch: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string }; Returns: unknown };
       student_zoom_schedule: { Args: { p_user_id: string; p_session_id: string; p_past: boolean }; Returns: unknown };
       message_contacts: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
@@ -51,6 +56,18 @@ export type Database = {
         p_title: string; p_starts_at: string; p_edit: boolean }; Returns: undefined };
       publish_teacher_zoom_link: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_batch_id: string;
         p_url: string | null }; Returns: undefined };
+      save_teacher_batch_details: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_name: string; p_starts_on: string; p_ends_on: string; p_medium: string; p_due_day: number; p_grade: number | null; p_edit: boolean }; Returns: undefined };
+      zoom_recording_library: { Args: { p_user_id: string; p_session_id: string; p_query: string; p_offset: number; p_missing: boolean; p_batch: string | null; p_class: string | null }; Returns: unknown };
+      teacher_upcoming_zoom_session: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_class_id: string }; Returns: unknown };
+      add_zoom_session: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_batch_id: string; p_title: string; p_starts_at: string; p_url: string }; Returns: undefined };
+      save_zoom_recording: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_url: string | null; p_title: string | null; p_description: string | null; p_expires_at: string | null }; Returns: undefined };
+      teacher_payment_register: { Args: { p_user_id: string; p_session_id: string; p_batch: string | null; p_month: string | null; p_paid: boolean | null; p_offset: number; p_grade: number | null }; Returns: unknown };
+      marker_payment_workspace: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
+      record_marker_payment: { Args: { p_user_id: string; p_session_id: string; p_marker: string; p_month: string; p_paid_on: string; p_amount: number | null }; Returns: undefined };
+      save_drive_lesson: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_batch: string | null; p_title: string | null; p_month: string | null; p_file: string | null; p_remove: boolean }; Returns: undefined };
+      drive_lesson_library: { Args: { p_user_id: string; p_session_id: string; p_query: string; p_offset: number }; Returns: unknown };
+      claim_drive_recording: { Args: { p_lease_id: string }; Returns: unknown };
+      finish_drive_recording: { Args: { p_lease_id: string; p_retry: boolean }; Returns: undefined };
       class_recording_library: { Args: { p_user_id: string; p_session_id: string; p_query: string; p_offset: number; p_missing: boolean }; Returns: unknown };
       video_library: { Args: { p_user_id: string; p_session_id: string; p_query: string; p_offset: number }; Returns: unknown };
       manage_video_lesson: { Args: { p_user_id: string; p_session_id: string; p_id: string; p_title: string;
@@ -59,9 +76,12 @@ export type Database = {
         Args: { p_user_id: string; p_session_id: string; p_id: string; p_batch_id: string; p_title: string; p_video_id: string; p_publish: boolean };
         Returns: undefined;
       };
-      update_teacher_class_resource: {
+      can_upload_class_recording: {
+        Args: { p_user_id: string; p_session_id: string; p_id: string }; Returns: boolean;
+      };
+      save_monthly_class_resource: {
         Args: { p_user_id: string; p_session_id: string; p_id: string; p_cancel: boolean;
-          p_recording_url: string | null; p_recording_title: string | null; p_recording_description: string | null; p_expires_at: string | null };
+          p_recording_url: string | null; p_recording_title: string | null; p_recording_description: string | null; p_expires_at: string | null; p_installment: number | null };
         Returns: undefined;
       };
       set_teacher_batch_zoom: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_url: string }; Returns: undefined };

@@ -45,8 +45,10 @@ test("publication accepts canonical YouTube links and recordings reject lookalik
   expect(parseYoutubeVideoId("https://youtu.be/AbCDeFG1234?si=hi")).toBe("AbCDeFG1234");
   expect(parseYoutubeVideoId("https://www.youtube.com/watch?v=AbCDeFG1234")).toBe("AbCDeFG1234");
   expect(parseYoutubeVideoId("https://youtube.com.example.com/watch?v=AbCDeFG1234")).toBeUndefined();
-  expect(recordingUrl.safeParse("https://us02web.zoom.us/rec/share/test").success).toBe(true);
-  expect(recordingUrl.safeParse("https://zoom.us.example.com/rec/share/test").success).toBe(false);
+  expect(recordingUrl.safeParse("https://drive.google.com/file/d/synthetic123/view?usp=sharing").success).toBe(true);
+  expect(recordingUrl.safeParse("https://drive.google.com.example.com/file/d/synthetic123/view").success).toBe(false);
+  expect(recordingUrl.safeParse("https://drive.google.com/drive/folders/synthetic123").success).toBe(false);
+  expect(recordingUrl.safeParse("https://us02web.zoom.us/rec/share/test").success).toBe(false);
 });
 
 test.each(["", "invalid URL", "https://example.com/j/123456", null])(

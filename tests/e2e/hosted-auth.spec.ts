@@ -70,7 +70,7 @@ test.describe("authorized hosted synthetic Auth", () => {
           ["Messages", "Messages"],
           ["Sessions", "Active sessions"],
           ["Recordings", "Class recordings"],
-          ...(entry.dashboard === "teacher" ? [["Batches", "Batches and classes"], ["Zoom", "Zoom"], ["Payments", "Payments"]] : []),
+          ...(entry.dashboard === "teacher" ? [["Batches", "Batches"], ["Zoom", "Zoom"], ["Payments", "Payments"]] : []),
         ];
         for (const [label, heading] of destinations) {
           const link = sidebar.getByRole("link", { name: label });

@@ -70,7 +70,7 @@ export default async function Papers({ searchParams }: { searchParams: Promise<{
       <Link href="/papers/setup" className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Manage lesson papers</Link>
       <Link href={lesson ? `/papers/results?lesson=${lesson}` : "/papers/results"} className={link}>Release marks</Link>
     </div>}
-    <LessonFilter lessons={lessons.success ? lessons.data : []} current={lesson} action="/papers" view={view} />
+    {actor.role !== "teacher" && <LessonFilter lessons={lessons.success ? lessons.data : []} current={lesson} action="/papers" />}
     {actor.role === "teacher" && (() => {
       const parsed = teacherQueue.safeParse(result.data);
       if (!parsed.success) return <p role="alert">Submissions could not be loaded.</p>;
@@ -83,13 +83,8 @@ export default async function Papers({ searchParams }: { searchParams: Promise<{
       const cards = view === "all" ? parsed.data : view === "unassigned" ? unassigned
         : view === "assigned" ? assigned : view === "marked" ? marked : [];
       return <>
-        <nav aria-label="Submission status" className="mb-5 flex flex-wrap gap-1 border-b border-border">
-          {Object.entries(teacherViews).map(([key, label]) => <Link key={key} href={`/papers?view=${key}${lesson ? `&lesson=${lesson}` : ""}`}
-            aria-current={key === view ? "page" : undefined}
-            className={`inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-semibold ${key === view ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-primary"}`}>
-            {label} <span className="ml-1.5 rounded-full bg-muted px-2 py-0.5 text-xs">{counts[key as keyof typeof counts]}</span>
-          </Link>)}
-        </nav>
+        <LessonFilter lessons={lessons.success ? lessons.data : []} current={lesson} action="/papers" view={view}
+          views={teacherViews} />
         {params.updated === "assigned" && <p role="status" className="mb-4 rounded-lg bg-muted p-3 text-sm font-medium">Marker assigned. You can track the script under Awaiting marking.</p>}
         {view === "unassigned" && <p className="mb-4 text-sm text-muted-foreground">Review the PDF for identifying information before assigning a marker.</p>}
         {(view === "all" || view === "verification") && verification.length > 0 && <section className="mb-5 rounded-xl border border-border bg-card p-4">
@@ -113,11 +108,15 @@ export default async function Papers({ searchParams }: { searchParams: Promise<{
           <p className="mt-1 text-sm">{date.format(new Date(item.accepted))} · {item.eligibility === "LATE" ? "Late" : "On time"}</p>
           {(item.marker_email || item.code) && <p className="mt-2 break-all text-sm"><strong>Marker:</strong> {item.marker_email ?? "Assigned marker"}
             {item.assigned_at && <span className="text-muted-foreground"> · Assigned {date.format(new Date(item.assigned_at))}</span>}</p>}
-          <div className="flex flex-wrap gap-x-4">
-            <a href={`/papers/pdf/${item.id}`} className={link}>Download original PDF</a>
-            <Link href={`/papers/review/${item.paper_id}`} className={link}>Review batch marks</Link>
-          </div>
-          {!item.reviewed && item.state !== "SUBMITTED" && !item.released && <AssignPaper submission={item.id} currentMarker={item.marker_id ?? null} markers={item.markers} lesson={lesson} />}
+          <details className="mt-3 border-t border-border pt-2">
+            <summary className="cursor-pointer text-sm font-semibold text-primary">Submission actions</summary>
+            <div className="flex flex-wrap gap-x-4">
+              <a href={`/papers/pdf/${item.id}`} className={link}>Download original PDF</a>
+              <Link href={`/papers/review/${item.paper_id}`} className={link}>Review batch marks</Link>
+            </div>
+            {!item.reviewed && item.state !== "SUBMITTED" && !item.released &&
+              <AssignPaper submission={item.id} currentMarker={item.marker_id ?? null} markers={item.markers} lesson={lesson} />}
+          </details>
         </li>)}</ul>}
         {counts[view] === 0 && <p className={panel}>No submissions in this view.</p>}
       </>;

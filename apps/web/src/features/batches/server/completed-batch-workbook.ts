@@ -15,6 +15,12 @@ export const completedBatch = z.object({
   results: z.array(z.object({ student: id, paper: z.string(), version: z.number().int(), score: cents,
     available: cents.positive(), released: time.nullable(), feedback: text })),
   attendance: z.array(z.object({ student: id, class: z.string(), starts: time, status: z.string() })),
+  papers: z.array(z.object({ title: z.string(), release: time, deadline: time, lateUntil: time, status: z.string() })).optional(),
+  submissions: z.array(z.object({ student: id, paper: z.string(), version: z.number().int(),
+    accepted: time, eligibility: z.string(), current: z.boolean() })).optional(),
+  classes: z.array(z.object({ title: z.string(), starts: time, cancelled: time.nullable(),
+    recordingTitle: text, recordingExpiry: time.nullable() })).optional(),
+  videos: z.array(z.object({ title: z.string(), month: date, archived: time.nullable() })).optional(),
   packages: z.array(z.object({ student: id, title: z.string(), assigned: time, due: time, completed: time.nullable() })),
 });
 
@@ -55,6 +61,23 @@ export function buildCompletedBatchWorkbook(report: z.infer<typeof completedBatc
       ["Enrollment ID", "Student", "Class", "Start time", "Status"],
       ...report.attendance.map((item) => [item.student, label(item.student), item.class, item.starts, item.status]),
     ], [39, 29, 32, 30, 24]),
+    table("Papers", [
+      ["Paper", "Released", "Deadline", "Late deadline", "Status"],
+      ...(report.papers ?? []).map((item) => [item.title, item.release, item.deadline, item.lateUntil, item.status]),
+    ], [40, 30, 30, 30, 18]),
+    table("Submissions", [
+      ["Enrollment ID", "Student", "Paper", "Version", "Accepted", "Eligibility", "Current"],
+      ...(report.submissions ?? []).map((item) => [item.student, label(item.student), item.paper, item.version,
+        item.accepted, item.eligibility, item.current ? "Yes" : "No"]),
+    ], [39, 29, 36, 12, 30, 18, 12]),
+    table("Classes", [
+      ["Class", "Start time", "Cancelled at", "Recording title", "Recording expiry"],
+      ...(report.classes ?? []).map((item) => [item.title, item.starts, item.cancelled, item.recordingTitle, item.recordingExpiry]),
+    ], [36, 30, 30, 36, 30]),
+    table("Drive lessons", [
+      ["Lesson", "Billing month", "Archived at"],
+      ...(report.videos ?? []).map((item) => [item.title, item.month.slice(0, 7), item.archived]),
+    ], [40, 18, 30]),
     table("Learning packages", [
       ["Enrollment ID", "Student", "Package", "Assigned", "Due", "Completed"],
       ...report.packages.map((item) => [item.student, label(item.student), item.title, item.assigned, item.due, item.completed]),

@@ -28,6 +28,7 @@ const labels: Record<string, string> = {
   MARKING_COMPLETED: "A marker submitted a paper for review",
   RESULT_RELEASED: "Your paper result has been released",
   DIRECT_MESSAGE: "New private message",
+  ZOOM_RECORDING_AVAILABLE: "A Zoom recording is available",
   ZOOM_CLASS_CHANGED: "A Zoom class was updated",
   ZOOM_CLASS_CANCELLED: "A Zoom class was cancelled",
   ZOOM_REMINDER_1H: "Your Zoom class starts in one hour",

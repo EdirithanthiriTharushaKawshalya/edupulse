@@ -75,7 +75,10 @@ export const videoLibraryQuery = z.object({
 });
 export const videoBatch = z.object({ id: z.uuid(), name: z.string() });
 const videoItem = z.object({ id: z.uuid(), title: z.string(), video_id: youtubeVideoId });
-export const studentVideoLibrary = z.object({ items: z.array(videoItem).max(videoLibraryPageSize + 1) });
+export const studentVideoLibrary = z.object({
+  items: z.array(videoItem).max(videoLibraryPageSize + 1),
+  driveItems: z.array(z.lazy(() => driveLesson)).max(videoLibraryPageSize + 1).default([]),
+});
 export const teacherVideoLibrary = z.object({
   batches: z.array(videoBatch),
   items: z.array(videoItem.extend({ published_at: z.iso.datetime({ offset: true }).nullable(), batches: z.array(videoBatch) })).max(videoLibraryPageSize + 1),
@@ -99,16 +102,34 @@ export function youtubeEmbedUrl(videoId: string) {
   return new URL(`/embed/${youtubeVideoId.parse(videoId)}`, "https://www.youtube-nocookie.com").toString();
 }
 
-export const recordingUrl = z.string().refine((value) => {
+export function parseDriveRecordingId(value: string) {
   try {
     const url = new URL(value);
-    if (url.protocol !== "https:" || url.username || url.password || url.port) return false;
-    return Boolean(parseYoutubeVideoId(value)) ||
-      ((url.hostname === "zoom.us" || url.hostname.endsWith(".zoom.us")) && /^\/rec\/(share|play)\/.+/.test(url.pathname));
+    if (url.origin !== "https://drive.google.com" || url.username || url.password) return null;
+    const fileId = /^\/file\/d\/([A-Za-z0-9_-]{10,150})\/view\/?$/.exec(url.pathname)?.[1];
+    return fileId ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export const recordingUrl = z.string().refine((value) => parseDriveRecordingId(value) !== null,
+  "Use a Google Drive video file link.");
+
+export const zoomRecordingUrl = z.string().refine((value) => {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.port && !url.username && !url.password
+      && (url.hostname === "zoom.us" || url.hostname.endsWith(".zoom.us"))
+      && /^\/rec\/(share|play)\/[^/]+/.test(url.pathname);
   } catch {
     return false;
   }
-}, "Use an HTTPS YouTube video or Zoom recording link.");
+}, "Use a Zoom recording share link.");
+
+export const driveLesson = z.object({
+  id: z.uuid(), title: z.string(), billing_month: z.iso.date(), url: recordingUrl,
+});
 
 export const attendanceStatus = z.enum(["PRESENT", "ABSENT", "EXCUSED", "NOT_APPLICABLE"]);
 
@@ -119,8 +140,9 @@ export const studentDashboardSchema = z.object({
     nextClass: z.object({ title: z.string(), startsAt: zonedDate, url: zoomMeetingUrl.catch(""),
       isLive: z.boolean().default(false) }).nullish(),
     lessons: z.array(z.object({ id: z.uuid(), title: z.string(), video_id: youtubeVideoId })).default([]),
+    driveLessons: z.array(driveLesson).default([]),
     recordings: z.array(z.object({ id: z.uuid(), title: z.string(), description: z.string().nullable(),
-      url: recordingUrl.catch(""), starts_at: zonedDate })).default([]),
+      url: zoomRecordingUrl.catch(""), installment: z.number().int().min(1).max(4).nullish(), starts_at: zonedDate })).default([]),
     payments: z.array(z.object({ id: z.uuid(), installment: z.number().int(), cents: z.number().int(),
       due_at: zonedDate, grace_ends_at: zonedDate, paid_on: z.iso.date().nullable() })).default([]),
     attendance: z.object({ percent: z.number().min(0).max(100).nullable(), history: z.array(z.object({

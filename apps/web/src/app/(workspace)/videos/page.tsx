@@ -1,88 +1,81 @@
-﻿import { randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { studentVideoLibrary, teacherVideoLibrary, videoLibraryPageSize, videoLibraryQuery } from "@edupulse/validation";
-import { VideoLessonCard } from "@edupulse/ui/components/video-lesson-card";
+import { z } from "zod";
+import { driveLesson, teacherVideoLibrary, videoLibraryPageSize, videoLibraryQuery } from "@edupulse/validation";
+import { DriveRecordingPlayer } from "@edupulse/ui/components/drive-recording-player";
 import { RemoveVideoLesson, VideoLessonEditor } from "@/components/video-lesson-editor";
+import { DriveLessonForm } from "@/components/drive-lesson-form";
 import { WorkspaceHeading } from "@/components/workspace";
+import { getTeacherBatches } from "@/features/batches/server/teacher-batches";
 import { requireWorkspaceActor } from "@/lib/auth/workspace-actor";
 import { createAdminSupabase } from "@/lib/supabase/server";
 
-function libraryUrl(query: string, page: number) {
-  const params = new URLSearchParams({ page: String(page) });
-  if (query) params.set("q", query);
-  return `/videos?${params}`;
-}
+const rows = z.array(driveLesson.extend({ batch: z.string(), batch_id: z.uuid() }));
+const month = new Intl.DateTimeFormat("en-LK", { month: "long", year: "numeric", timeZone: "UTC" });
+const panel = "rounded-xl border border-border bg-card p-4";
 
-export default async function VideosPage({ searchParams }: {
-  searchParams: Promise<{ q?: string; page?: string }>;
-}) {
+export default async function VideosPage({ searchParams }: { searchParams: Promise<{ q?: string; page?: string }> }) {
   const actor = await requireWorkspaceActor();
   if (actor.role !== "student" && actor.role !== "teacher") redirect(`/dashboard/${actor.role}`);
   const query = videoLibraryQuery.safeParse(await searchParams);
   if (!query.success) redirect("/videos");
   const { q, page } = query.data;
-  const result = await createAdminSupabase().rpc("video_library", {
-    p_user_id: actor.id, p_session_id: actor.sessionId, p_query: q, p_offset: (page - 1) * videoLibraryPageSize,
-  });
-
   const teacher = actor.role === "teacher";
-  const teachers = teacher ? teacherVideoLibrary.safeParse(result.data) : null;
-  const library = teacher ? teachers : studentVideoLibrary.safeParse(result.data);
-  const items = library?.success ? library.data.items : [];
-  const batches = teachers?.success ? teachers.data.batches : [];
-  const pageItems = items.slice(0, videoLibraryPageSize);
-
-  return (
-    <section>
-      <WorkspaceHeading>{teacher ? "Video library" : "Video lessons"}</WorkspaceHeading>
-      <div className="mb-6 flex flex-wrap items-start gap-4">
-        <form action="/videos" className="flex flex-wrap gap-2">
-          <label className="sr-only" htmlFor="video-search">Search video lessons</label>
-          <input id="video-search" name="q" defaultValue={q} maxLength={120} placeholder="Search by lesson title"
-            className="min-h-11 rounded-lg border border-border bg-card px-3 text-sm" />
-          <button className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Search</button>
-          {q && <Link href="/videos" className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-primary underline">Clear</Link>}
-        </form>
-        {!result.error && teacher && batches.length > 0 && (
-          <details className="w-full rounded-2xl border border-border bg-card px-5 py-2">
-            <summary className="min-h-11 cursor-pointer py-3 font-semibold text-primary">Add a YouTube lesson</summary>
-            <div className="max-w-lg pb-4"><VideoLessonEditor id={randomUUID()} batches={batches} /></div>
-          </details>
-        )}
-      </div>
-      {result.error || !library?.success ? <p role="alert">{teacher && result.error?.code === "PGRST202"
-        ? "Video uploads are not configured for this database. Ask your administrator to apply the video library migration."
-        : "The video library is unavailable."}</p>
-        : pageItems.length ? (
-          <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{pageItems.map((item) => {
-            const lesson = teachers?.success ? teachers.data.items.find((candidate) => candidate.id === item.id) : undefined;
-            return <li key={item.id} className="min-w-0 rounded-2xl border border-border bg-card p-4 shadow-sm">
-              <VideoLessonCard key={item.video_id} title={item.title} videoId={item.video_id} teacher={teacher} />
-              {lesson && <>
-                <p className="mb-3 text-sm text-muted-foreground">
-                  {lesson.published_at ? "Published" : "Draft"} · {lesson.batches.map((batch) => batch.name).join(", ")}
-                </p>
-                <details className="mb-2 rounded-lg border border-border px-3 py-1">
-                  <summary className="cursor-pointer py-2 text-sm font-semibold text-primary">Edit lesson and access</summary>
-                  <div className="pb-2"><VideoLessonEditor id={lesson.id} batches={batches} lesson={lesson} /></div>
-                </details>
-                <RemoveVideoLesson id={lesson.id} />
-              </>}
-            </li>;
-          })}</ul>
-        ) : <p className="rounded-2xl border border-border bg-card p-5 text-muted-foreground">
-          {q || page > 1 ? "No lessons found." : teacher
-            ? batches.length ? "Your library is empty. Add a YouTube lesson to get started." : "Create or join a teaching batch before adding lessons."
-            : "Your teacher hasn’t published any video lessons you can access yet."}
-        </p>}
-      {(page > 1 || items.length > videoLibraryPageSize) && (
-        <nav aria-label="Video library pages" className="mt-6 flex items-center gap-5 text-sm">
-          {page > 1 && <Link href={libraryUrl(q, page - 1)} className="py-3 font-medium text-primary underline">Previous</Link>}
-          <span>Page {page}</span>
-          {items.length > videoLibraryPageSize && <Link href={libraryUrl(q, page + 1)} className="py-3 font-medium text-primary underline">Next</Link>}
-        </nav>
-      )}
-    </section>
-  );
+  const db = createAdminSupabase();
+  const args = { p_user_id: actor.id, p_session_id: actor.sessionId, p_query: q, p_offset: (page-1)*videoLibraryPageSize };
+  const [result, batches, previous] = await Promise.all([
+    db.rpc("drive_lesson_library", args),
+    teacher ? getTeacherBatches(actor) : null,
+    teacher ? db.rpc("video_library", args) : null,
+  ]);
+  const parsed = rows.safeParse(result.data);
+  const legacy = teacherVideoLibrary.safeParse(previous?.data);
+  const items = parsed.success ? parsed.data : [];
+  const groups = new Map<string, typeof items>();
+  for (const item of items.slice(0,videoLibraryPageSize)) {
+    const group = groups.get(item.billing_month) ?? [];
+    group.push(item);
+    groups.set(item.billing_month, group);
+  }
+  const href = (value: number) => `/videos?${new URLSearchParams({ q, page: String(value) })}`;
+  return <section>
+    <WorkspaceHeading>Video library</WorkspaceHeading>
+    {teacher && !!batches?.length && <details className={`${panel} mb-4`}>
+      <summary className="cursor-pointer font-semibold text-primary">Add a video lesson</summary>
+      <div className="mt-4 max-w-lg"><DriveLessonForm id={randomUUID()} batches={batches} /></div>
+    </details>}
+    <form action="/videos" className="mb-5 flex flex-wrap gap-2">
+      <input aria-label="Lesson title" placeholder="Search by lesson title" name="q" maxLength={120}
+        defaultValue={q} className="min-h-11 rounded-lg border border-border bg-card px-3 text-sm" />
+      <button className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Search</button>
+    </form>
+    {result.error || !parsed.success ? <p role="alert">The video library is unavailable.</p>
+      : !items.length ? <p className={panel}>No video lessons are available for this view.</p>
+      : Array.from(groups, ([key, group]) => <section key={key} className="mb-6">
+        <h2 className="mb-2 text-lg font-semibold">{month.format(new Date(key))}</h2>
+        <ul className="grid gap-3 md:grid-cols-2">{group.map((item) => <li key={item.id} className={panel}>
+          <h3 className="font-semibold">{item.title}</h3>
+          <p className="text-sm text-muted-foreground">{item.batch}</p>
+          {teacher ? <details className="mt-3">
+            <summary className="cursor-pointer text-sm font-medium text-primary">Manage lesson</summary>
+            <div className="mt-3"><DriveLessonForm id={item.id} batches={batches ?? []} lesson={item} /></div>
+          </details> : <DriveRecordingPlayer url={item.url} title={item.title} />}
+        </li>)}</ul>
+      </section>)}
+    {teacher && legacy.success && legacy.data.items.length > 0 && <details className={`${panel} mt-5`}>
+      <summary className="cursor-pointer font-semibold">Previously added YouTube lessons</summary>
+      <ul className="mt-3 grid gap-3">{legacy.data.items.slice(0,videoLibraryPageSize).map((item) => <li key={item.id} className={panel}>
+        <h2 className="font-medium">{item.title}</h2>
+        <details><summary className="cursor-pointer text-sm text-primary">Edit lesson</summary>
+          <VideoLessonEditor id={item.id} batches={legacy.data.batches} lesson={item} />
+        </details>
+        <RemoveVideoLesson id={item.id} />
+      </li>)}</ul>
+    </details>}
+    {(page > 1 || items.length > videoLibraryPageSize || (legacy.success && legacy.data.items.length > videoLibraryPageSize)) && <nav aria-label="Video pages" className="flex gap-4">
+      {page > 1 && <Link href={href(page-1)}>Previous</Link>}
+      {(items.length > videoLibraryPageSize || (legacy.success && legacy.data.items.length > videoLibraryPageSize)) && <Link href={href(page+1)}>Next</Link>}
+    </nav>}
+  </section>;
 }

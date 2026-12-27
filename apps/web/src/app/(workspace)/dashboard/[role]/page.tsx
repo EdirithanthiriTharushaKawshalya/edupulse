@@ -57,14 +57,15 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
         </section>}
         <nav aria-label="Teaching tools" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {[
-            { href: "/teaching", label: "Batches and classes", description: "Create batches and plan class dates and topics." },
-            { href: "/zoom", label: "Zoom", description: "Share meeting links and manage Zoom sessions and recordings." },
-            { href: "/payments", label: "Payments", description: "Confirm payments and review payment history." },
+            { href: "/teaching", label: "Batches", description: "Manage batches and learning access dates." },
+            { href: "/zoom", label: "Zoom", description: "Schedule and share live sessions." },
+            { href: "/payments", label: "Payments", description: "Filter and record student payments." },
+            { href: "/marker-payments", label: "Marker payments", description: "Record monthly salary payments." },
             { href: "/videos", label: "Video library", description: "Publish lessons and manage which batches can watch." },
             { href: "/recordings", label: "Class recordings", description: "Add, review, or update saved class recordings." },
             { href: "/papers", label: "Papers", description: "Assign uploaded scripts and track marking progress." },
             { href: "/notifications", label: "Notifications", description: "Send announcements to a batch or an individual student." },
-            { href: "/messages", label: "Messages", description: "Reply privately to students and markers." },
+            { href: "/messages", label: "Messages", description: "Send private messages or a batch announcement." },
           ].map(({ href, label, description }) => (
             <Link key={href} href={href} className={`${panel} block hover:border-primary focus-visible:outline-2 focus-visible:outline-ring`}>
               <span className="font-semibold text-primary">{label}</span>
@@ -86,11 +87,12 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
     <>
       <WorkspaceHeading featured={actor.role === "student"}>{title[actor.role]}</WorkspaceHeading>
       {actor.role === "student" && <Link href="/videos" className="mb-5 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Browse video lessons</Link>}
+      {actor.role === "marker" && <Link href="/marker-payments" className="mb-5 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline">View salary payments</Link>}
       {!content && <p role="alert" className={panel}>The workspace could not be loaded. Try again or contact your administrator.</p>}
       {content?.role === "student" && (
         <div className="grid gap-4">
           {!content.records.length && <p className={panel}>You have no batch enrolments yet.</p>}
-          {content.records.map(({ id, title: name, overview, nextClass, lessons, recordings, payments, attendance, classHistory }) => (
+          {content.records.map(({ id, title: name, overview, nextClass, lessons, driveLessons, recordings, payments, attendance, classHistory }) => (
             <section key={id} className={panel}>
               <h2 className="text-xl font-bold tracking-tight text-[#102039]">{name}</h2>
               {overview.access === "RESTRICTED" && <p className="mt-2 text-sm">Protected work is restricted. Contact your teacher about access.</p>}
@@ -100,7 +102,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
               </p>}
               <PaymentStanding payments={payments} />
               <StudentAttendance attendance={attendance} />
-              <LearningMaterials lessons={lessons} recordings={recordings} classHistory={classHistory} />
+              <LearningMaterials inlineDrive driveLessons={driveLessons} lessons={lessons} recordings={recordings} classHistory={classHistory} />
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <div className="min-w-0 rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-[#102039]">Current papers</h3>
                   <ul className="mt-2 divide-y divide-slate-100 text-sm **:[li]:py-2">{overview.papers.map((paper) => (

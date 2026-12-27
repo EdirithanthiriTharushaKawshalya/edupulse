@@ -8,14 +8,13 @@ import { WorkspaceHeading } from "@/components/workspace";
 import { requireWorkspaceActor } from "@/lib/auth/workspace-actor";
 import { createAdminSupabase } from "@/lib/supabase/server";
 
-const person = {
+import { getTeacherBatches } from "@/features/batches/server/teacher-batches";
+
+const register = z.array(z.object({
   id: z.uuid(), batch: z.string(), student: z.string().nullable(), cents: z.number().int(),
-};
-const teacherPayments = z.object({
-  role: z.literal("teacher"),
-  records: z.array(z.object({ ...person, deadline: z.iso.datetime({ offset: true }) })),
-  paymentHistory: z.array(z.object({ ...person, paid_on: z.iso.date(), reference: z.string().nullable() })).optional(),
-});
+  due_at: z.iso.datetime({ offset: true }), grace_ends_at: z.iso.datetime({ offset: true }),
+  paid_on: z.iso.date().nullable(),
+}));
 
 const date = new Intl.DateTimeFormat("en-LK", { dateStyle: "medium", timeZone: "Asia/Colombo" });
 const amount = new Intl.NumberFormat("en-LK", { style: "currency", currency: "LKR" });
@@ -28,15 +27,14 @@ function studentPaymentStatus(payment: { paid_on: string | null; due_at: string;
   return "Upcoming";
 }
 
-export default async function PaymentsPage({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
+export default async function PaymentsPage({ searchParams }: { searchParams: Promise<{ batch?: string; month?: string; status?: string; page?: string; grade?: string }> }) {
   const actor = await requireWorkspaceActor();
   if (actor.role !== "teacher" && actor.role !== "student") redirect(`/dashboard/${actor.role}`);
 
-  const history = (await searchParams).view === "history";
-  const response = await createAdminSupabase().rpc("web_dashboard", {
-    p_user_id: actor.id, p_session_id: actor.sessionId,
-  });
   if (actor.role === "student") {
+    const response = await createAdminSupabase().rpc("web_dashboard", {
+      p_user_id: actor.id, p_session_id: actor.sessionId,
+    });
     const result = studentDashboardSchema.safeParse(response.data);
     return (
       <section>
@@ -61,59 +59,72 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
       </section>
     );
   }
-  const result = teacherPayments.safeParse(response.data);
-
-  return (
-    <section>
-      <WorkspaceHeading>Payments</WorkspaceHeading>
-      <nav className="mb-6 flex flex-wrap gap-1 border-b border-border" aria-label="Payment views">
-        {[{ label: "Outstanding", href: "/payments", current: !history },
-          { label: "History", href: "/payments?view=history", current: history }].map(({ label, href, current }) => (
-          <Link key={href} href={href} aria-current={current ? "page" : undefined}
-            className={`inline-flex min-h-11 items-center border-b-2 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-ring ${current ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-primary"}`}>
-            {label}
-          </Link>
-        ))}
-      </nav>
-
-      {response.error || !result.success ? <p className={panel} role="alert">Payments are unavailable. Try refreshing this page.</p>
-        : history ? (
-          <section aria-labelledby="payment-history-heading">
-            <h2 id="payment-history-heading" className="mb-4 text-xl font-semibold">Recent payment history</h2>
-            {result.data.paymentHistory === undefined ? (
-              <p className={panel} role="alert">Payment history is unavailable on this database.</p>
-            ) : result.data.paymentHistory.length ? (
-              <ul className="divide-y divide-border rounded-2xl border border-border bg-white px-5">
-                {result.data.paymentHistory.map((payment) => (
-                  <li key={payment.id} className="flex flex-wrap justify-between gap-x-4 gap-y-2 py-4 text-sm">
-                    <div className="min-w-0">
-                      <p className="break-all font-medium">{payment.student ?? "Student account"}</p>
-                      <p className="text-muted-foreground">{payment.batch}{payment.reference ? ` · ${payment.reference}` : ""}</p>
-                    </div>
-                    <div>
-                      <p className="font-semibold">{amount.format(payment.cents / 100)}</p>
-                      <time className="text-muted-foreground" dateTime={payment.paid_on}>{date.format(new Date(payment.paid_on))}</time>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ) : <p className={panel}>No payments have been recorded for your batches.</p>}
-          </section>
-        ) : (
-          <section aria-labelledby="outstanding-payments-heading">
-            <h2 id="outstanding-payments-heading" className="mb-4 text-xl font-semibold">Outstanding payments</h2>
-            {result.data.records.length ? (
-              <ul className="grid gap-4 xl:grid-cols-2">{result.data.records.map((item) => (
-                <li key={item.id} className={panel}>
-                  <h3 className="break-all font-semibold">{item.student ?? "Student account"}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{item.batch} · Due {date.format(new Date(item.deadline))}</p>
-                  <p className="mt-2 font-medium">{amount.format(item.cents / 100)}</p>
+  const params = await searchParams;
+  const grade = z.coerce.number().int().min(1).max(13).safeParse(params.grade).data;
+  const batch = z.uuid().safeParse(params.batch).data ?? "";
+  const month = /^\d{4}-(0[1-9]|1[0-2])$/.test(params.month ?? "") ? params.month! : "";
+  const status = params.status === "paid" || params.status === "unpaid" ? params.status : "";
+  const page = z.coerce.number().int().min(1).max(1000).safeParse(params.page).data ?? 1;
+  const [batches, response] = await Promise.all([
+    getTeacherBatches(actor),
+    createAdminSupabase().rpc("teacher_payment_register", {
+      p_user_id: actor.id, p_session_id: actor.sessionId, p_batch: batch || null,
+      p_month: month ? `${month}-01` : null, p_paid: status ? status === "paid" : null, p_offset: (page - 1) * 25, p_grade: grade ?? null,
+    }),
+  ]);
+  const result = register.safeParse(response.data);
+  const field = "min-h-11 rounded-lg border border-border bg-card px-3";
+  const now = new Date().getTime();
+  const pageLink = (value: number) => `/payments?${new URLSearchParams({ batch, month, status, grade: grade?.toString() ?? "", page: String(value) })}`;
+  return <section>
+    <WorkspaceHeading>Payments</WorkspaceHeading>
+    <form action="/payments" className="mb-5 flex flex-wrap items-end gap-3">
+      <label className="grid gap-1 text-sm font-medium">Grade<select name="grade" className={field} defaultValue={grade ?? ""}>
+        <option value="">All grades</option>
+        {Array.from(new Set([10, 11, ...(batches ?? []).flatMap((item) => item.grade ? [item.grade] : [])])).sort((a,b) => a-b)
+          .map((value) => <option key={value} value={value}>Grade {value}</option>)}
+      </select></label>
+      <label className="grid gap-1 text-sm font-medium">Batch<select name="batch" className={field} defaultValue={batch}>
+        <option value="">All batches</option>
+        {batches?.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+      </select></label>
+      <label className="grid gap-1 text-sm font-medium">Billing month<input name="month" type="month" defaultValue={month} className={field} /></label>
+      <label className="grid gap-1 text-sm font-medium">Status<select name="status" className={field} defaultValue={status}>
+        <option value="">All statuses</option><option value="paid">Paid</option><option value="unpaid">Unpaid</option>
+      </select></label>
+      <button className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Apply filters</button>
+      {(batch || month || status || grade) && <Link href="/payments" className="py-3 text-sm font-medium text-primary underline">Clear</Link>}
+    </form>
+    {response.error || !result.success ? <p role="alert">Payments are unavailable.</p> : result.data.length ? (
+      <div className="overflow-x-auto rounded-xl border border-border bg-card">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-muted">
+            <tr>{["Student", "Batch", "Due date", "Amount", "Status", "Payment"].map((label) => <th scope="col" key={label} className="px-4 py-3">{label}</th>)}</tr>
+          </thead>
+          <tbody className="divide-y divide-border">{result.data.slice(0,25).map((item) => {
+            const label = studentPaymentStatus(item, now);
+            const color = label === "Paid" ? "bg-emerald-100 text-emerald-900" :
+              label === "Overdue" ? "bg-red-100 text-red-900" :
+              label === "In grace period" ? "bg-amber-100 text-amber-950" : "bg-slate-100 text-slate-800";
+            return <tr key={item.id}>
+              <th scope="row" className="px-4 py-3 font-medium">{item.student ?? "Student account"}</th>
+              <td className="px-4 py-3">{item.batch}</td>
+              <td className="whitespace-nowrap px-4 py-3">{date.format(new Date(item.due_at))}</td>
+              <td className="whitespace-nowrap px-4 py-3">{amount.format(item.cents/100)}</td>
+              <td className="whitespace-nowrap px-4 py-3"><span className={`rounded-full px-2 py-1 font-medium ${color}`}>{label}</span></td>
+              <td className="min-w-40 px-4 py-3">{item.paid_on ? date.format(new Date(item.paid_on)) : (
+                <details><summary className="cursor-pointer font-medium text-primary">Record payment</summary>
                   <PaymentForm id={item.id} cents={item.cents} requestId={randomUUID()} />
-                </li>
-              ))}</ul>
-            ) : <p className={panel}>No outstanding payments in your assigned batches.</p>}
-          </section>
-        )}
-    </section>
-  );
+                </details>
+              )}</td>
+            </tr>;
+          })}</tbody>
+        </table>
+      </div>
+    ) : <p className={panel}>No payments match these filters.</p>}
+    {result.success && (page > 1 || result.data.length > 25) && <nav aria-label="Payment pages" className="mt-4 flex gap-4">
+      {page > 1 && <Link href={pageLink(page-1)}>Previous</Link>}
+      {result.data.length > 25 && <Link href={pageLink(page+1)}>Next</Link>}
+    </nav>}
+  </section>;
 }

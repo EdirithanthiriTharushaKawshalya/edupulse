@@ -1,20 +1,34 @@
+import { DriveRecordingPlayer } from "./drive-recording-player";
 import { VideoLessonCard } from "./video-lesson-card";
 
 type Lesson = { id: string; title: string; video_id: string };
+type DriveLesson = { id: string; title: string; billing_month: string; url: string };
 type Recording = { id: string; title: string; description: string | null; url: string };
 type ClassHistoryItem = { id: string; title: string; starts_at: string; status: "CANCELLED" | "FINISHED" };
 const classDate = new Intl.DateTimeFormat("en-LK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Colombo" });
 
-export function LearningMaterials({ lessons, recordings, classHistory = [] }: {
-  lessons: Lesson[]; recordings: Recording[]; classHistory?: ClassHistoryItem[];
+export function LearningMaterials({ lessons, recordings, classHistory = [], driveLessons = [], inlineDrive = false }: {
+  lessons: Lesson[]; recordings: Recording[]; classHistory?: ClassHistoryItem[]; driveLessons?: DriveLesson[]; inlineDrive?: boolean;
 }) {
   const availableRecordings = recordings.filter(({ url }) => url);
   const recordingsByClass = new Map(availableRecordings.map((recording) => [recording.id, recording]));
   const historyIds = new Set(classHistory.map(({ id }) => id));
   const olderRecordings = availableRecordings.filter(({ id }) => !historyIds.has(id));
-  if (!lessons.length && !availableRecordings.length && !classHistory.length) return null;
+  if (!lessons.length && !driveLessons.length && !availableRecordings.length && !classHistory.length) return null;
   return (
     <section className="mt-5 grid gap-4" aria-label="Learning materials">
+      {driveLessons.length > 0 && <div>
+        <h3 className="font-semibold">Monthly video lessons</h3>
+        <ul className="mt-2 grid gap-3 sm:grid-cols-2">{driveLessons.map((lesson) =>
+          <li key={lesson.id} className="rounded-xl border border-border p-3">
+            <p className="font-medium">{lesson.title}</p>
+            <p className="text-sm text-muted-foreground">{new Intl.DateTimeFormat("en-LK", {
+              month: "long", year: "numeric", timeZone: "UTC",
+            }).format(new Date(lesson.billing_month))}</p>
+            {inlineDrive ? <DriveRecordingPlayer url={lesson.url} title={lesson.title} /> :
+              <a href={lesson.url} target="_blank" rel="noreferrer" className="text-sm font-medium text-primary underline">Watch lesson</a>}
+          </li>)}</ul>
+      </div>}
       {lessons.length > 0 && <div>
         <h3 className="font-semibold">Video lessons</h3>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">{lessons.map((lesson) => (

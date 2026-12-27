@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { ConversationRefresh, MessageComposer } from "@/components/communication-forms";
+import { AnnouncementComposer, ConversationRefresh, MessageComposer } from "@/components/communication-forms";
 import { WorkspaceHeading } from "@/components/workspace";
 import { requireWorkspaceActor } from "@/lib/auth/workspace-actor";
 import { createAdminSupabase } from "@/lib/supabase/server";
@@ -22,7 +22,13 @@ export default async function Messages({ searchParams }: { searchParams: Promise
   if (actor.role === "technical_admin") redirect("/dashboard/technical_admin");
   const admin = createAdminSupabase();
   const scope = { p_user_id: actor.id, p_session_id: actor.sessionId };
-  const result = await admin.rpc("message_contacts", scope);
+  const [result, announcements] = await Promise.all([
+    admin.rpc("message_contacts", scope),
+    actor.role === "teacher" ? admin.rpc("teacher_announcement_workspace", scope) : null,
+  ]);
+  const broadcast = z.object({ batches: z.array(z.object({
+    id: z.uuid(), name: z.string(), students: z.array(z.object({ id: z.uuid(), email: z.string().nullable() })),
+  })) }).safeParse(announcements?.data);
   const parsed = contactsSchema.safeParse(result.data);
   const available = !result.error && parsed.success;
   const contacts = available ? parsed.data : [];
@@ -35,6 +41,11 @@ export default async function Messages({ searchParams }: { searchParams: Promise
 
   return <section>
     <WorkspaceHeading>Messages</WorkspaceHeading>
+    {actor.role === "teacher" && broadcast.success && broadcast.data.batches.length > 0 &&
+      <details className={`${panel} mb-4`}>
+        <summary className="cursor-pointer font-semibold">Message a whole batch</summary>
+        <div className="mt-4 max-w-xl"><AnnouncementComposer id={randomUUID()} batches={broadcast.data.batches} wholeBatch /></div>
+      </details>}
     {!available ? <p role="alert">{result.error?.code === "PGRST202"
       ? "Messages require the teacher communications database update."
       : "Messages are unavailable."}</p> : (

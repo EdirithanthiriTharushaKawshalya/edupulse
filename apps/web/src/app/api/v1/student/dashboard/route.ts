@@ -1,3 +1,4 @@
+import { studentDashboardSchema } from "@edupulse/validation";
 import { apiResponseHeaders } from "@/lib/api/cors";
 import { resolveBearerActor } from "@/lib/auth/bearer";
 import { createAdminSupabase } from "@/lib/supabase/server";
@@ -18,7 +19,9 @@ export async function GET(request: Request) {
     if (!actor || actor.role !== "student") return Response.json({ code: "UNAUTHENTICATED" }, { status: 401, headers });
     const dashboard = await createAdminSupabase().rpc("web_dashboard", { p_user_id: actor.id, p_session_id: actor.sessionId });
     if (dashboard.error || !dashboard.data) return Response.json({ code: "DASHBOARD_UNAVAILABLE" }, { status: 503, headers });
-    return Response.json(dashboard.data, { headers });
+    const parsed = studentDashboardSchema.safeParse(dashboard.data);
+    if (!parsed.success) return Response.json({ code: "DASHBOARD_UNAVAILABLE" }, { status: 503, headers });
+    return Response.json(parsed.data, { headers });
   } catch {
     return Response.json({ code: "DASHBOARD_UNAVAILABLE" }, { status: 503, headers });
   }

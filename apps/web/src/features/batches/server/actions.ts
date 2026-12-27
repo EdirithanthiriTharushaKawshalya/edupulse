@@ -5,11 +5,12 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getWebActor } from "@/lib/auth/web-session";
 import { createAdminSupabase } from "@/lib/supabase/server";
-import { recordingUrl, zoomMeetingUrl } from "@edupulse/validation";
+import { zoomRecordingUrl, zoomMeetingUrl } from "@edupulse/validation";
 
 const batch = z.object({
   id: z.uuid(), name: z.string().trim().min(1).max(120), startsOn: z.iso.date(), endsOn: z.iso.date(),
   medium: z.enum(["si", "en"]), dueDay: z.coerce.number().int().min(1).max(31),
+  grade: z.union([z.literal(""), z.coerce.number().int().min(1).max(13)]).optional(),
   edit: z.enum(["true", "false"]).default("false"),
 }).refine((value) => value.endsOn >= value.startsOn);
 
@@ -26,9 +27,9 @@ export async function createBatchAction(_state: { message: string; success?: boo
     const actor = await getWebActor();
     if (!actor || actor.role !== "teacher") return { message: "Teacher access is required." };
     const data = input.data;
-    const result = await createAdminSupabase().rpc(data.edit === "true" ? "update_teacher_batch" : "create_teacher_batch", {
+    const result = await createAdminSupabase().rpc("save_teacher_batch_details", {
       p_user_id: actor.id, p_session_id: actor.sessionId, p_id: data.id, p_name: data.name,
-      p_starts_on: data.startsOn, p_ends_on: data.endsOn, p_medium: data.medium, p_due_day: data.dueDay,
+      p_starts_on: data.startsOn, p_ends_on: data.endsOn, p_medium: data.medium, p_due_day: data.dueDay, p_grade: data.grade || null, p_edit: data.edit === "true",
     });
     if (result.error) throw result.error;
   } catch {
@@ -94,21 +95,27 @@ const recordingInput = z.object({
 
 export async function updateClassResourceAction(_state: { message: string }, form: FormData) {
   const input = recordingInput.safeParse(Object.fromEntries(form));
-  if (!input.success || (input.data.operation === "save" && !recordingUrl.safeParse(input.data.url).success)) {
-    return { message: "Enter a valid recording link and expiry date." };
+  if (!input.success || (input.data.operation === "save" && !zoomRecordingUrl.safeParse(input.data.url).success)) {
+    return { message: "Enter a Zoom recording share link and a valid expiry date." };
   }
   try {
     const actor = await getWebActor();
     if (!actor || actor.role !== "teacher") return { message: "Teacher access is required." };
     const data = input.data;
     const saving = data.operation === "save";
-    const result = await createAdminSupabase().rpc("update_teacher_class_resource", {
-      p_user_id: actor.id, p_session_id: actor.sessionId, p_id: data.id, p_cancel: data.operation === "cancel",
-      p_recording_url: saving ? data.url ?? null : null,
-      p_recording_title: saving ? data.title || null : null,
-      p_recording_description: saving ? data.description || null : null,
-      p_expires_at: saving && data.expiresOn ? `${data.expiresOn}T23:59:59+05:30` : null,
-    });
+    const db = createAdminSupabase();
+    const scope = { p_user_id: actor.id, p_session_id: actor.sessionId, p_id: data.id };
+    const result = data.operation === "cancel"
+      ? await db.rpc("save_monthly_class_resource", {
+          ...scope, p_cancel: true, p_recording_url: null, p_recording_title: null,
+          p_recording_description: null, p_expires_at: null, p_installment: null,
+        })
+      : await db.rpc("save_zoom_recording", {
+          ...scope, p_url: saving ? new URL(data.url!).toString() : null,
+          p_title: saving ? data.title || null : null,
+          p_description: saving ? data.description || null : null,
+          p_expires_at: saving && data.expiresOn ? `${data.expiresOn}T23:59:59+05:30` : null,
+        });
     if (result.error) return { message: "The class could not be updated. Check the class timing and your batch access." };
     revalidatePath("/teaching");
     revalidatePath("/zoom");
@@ -156,4 +163,31 @@ export async function setLearningExtensionAction(_state: { message: string }, fo
   } catch {
     return { message: "The learning access date could not be saved." };
   }
+}
+
+export async function addZoomSessionAction(_state: { message: string }, form: FormData) {
+  const input = z.object({
+    id: z.uuid(), batch: z.uuid(), title: z.string().trim().min(1).max(120), url: zoomMeetingUrl,
+    startsAt: z.string().transform((value) => `${value}:00+05:30`).pipe(z.iso.datetime({ offset: true })),
+  }).safeParse(Object.fromEntries(form));
+  if (!input.success) return { message: "Choose a batch and enter a valid start time and Zoom link." };
+  const actor = await getWebActor();
+  if (actor?.role !== "teacher") return { message: "Teacher access is required." };
+  const data = input.data;
+  if (Date.parse(data.startsAt) < Date.now() - 120_000) {
+    return { message: "Choose the current time or a future start time in Sri Lanka." };
+  }
+  const response = await createAdminSupabase().rpc("add_zoom_session", {
+    p_user_id: actor.id, p_session_id: actor.sessionId, p_id: data.id, p_batch_id: data.batch,
+    p_title: data.title, p_url: data.url, p_starts_at: data.startsAt,
+  });
+  if (response.error?.code === "PGRST202" || response.error?.code === "42883") {
+    return { message: "Zoom scheduling requires the database update. Contact your administrator." };
+  }
+  if (response.error?.code === "23505") return { message: "This submission was already used. Reload Zoom to schedule another session." };
+  if (response.error) return { message: "Could not schedule the meeting. Check the batch and start time." };
+  revalidatePath("/zoom");
+  revalidatePath("/dashboard/student");
+  revalidatePath("/notifications");
+  redirect(`/zoom?batch=${data.batch}&view=upcoming&created=${data.id}`);
 }

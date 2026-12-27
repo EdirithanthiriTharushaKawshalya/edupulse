@@ -13,13 +13,17 @@ export async function GET(_request: Request, { params }: { params: Promise<{ bat
   if (!batch.success) return new Response(null, { status: 404, headers });
 
   try {
-    const result = await createAdminSupabase().rpc("export_completed_batch", {
+    const db = createAdminSupabase();
+    const args = {
       p_user_id: actor.id, p_session_id: actor.sessionId, p_batch_id: batch.data,
-    });
+    };
+    const result = await db.rpc("export_completed_batch", args);
     if (result.error) return new Response("The batch report is unavailable.", { status: 503, headers });
     const parsed = completedBatch.safeParse(result.data);
     if (!parsed.success) return new Response(null, { status: result.data ? 503 : 404, headers });
     const workbook = await buildCompletedBatchWorkbook(parsed.data);
+    const receipt = await db.rpc("record_batch_export", args);
+    if (receipt.error) return new Response("The report could not be prepared for download.", { status: 503, headers });
     return new Response(Uint8Array.from(workbook), { headers: {
       ...headers, "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       "Content-Disposition": `attachment; filename="edupulse-batch-${batch.data}.xlsx"`,

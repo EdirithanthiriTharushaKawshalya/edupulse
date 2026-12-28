@@ -1,4 +1,5 @@
-﻿import { z } from "zod";
+﻿import { FilterBar, FilterSelect, FilterTabs, ClassStatus, EmptyState } from "@edupulse/ui";
+import { z } from "zod";
 import { randomUUID } from "node:crypto";
 import { ActionDialog } from "@/components/action-dialog";
 import { ArrowUpRight } from "lucide-react";
@@ -51,30 +52,23 @@ export default async function TeacherZoom({ searchParams }: { searchParams: Prom
       {!batches ? <p role="alert">Zoom classes are unavailable.</p> : !defaultBatch ? (
         <p className={panel}>Create a <Link className="font-semibold underline underline-offset-4" href="/teaching">batch</Link> before adding a Zoom session.</p>
       ) : <>
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-          <form action="/zoom" className="flex flex-wrap items-end gap-2">
-            <label className="grid gap-1 text-sm font-medium">Batch
-              <select name="batch" defaultValue={selected?.id ?? ""} className="min-h-11 rounded-lg border border-border bg-card px-3">
-                <option value="">All batches</option>
-                {batches.map((batch) => <option key={batch.id} value={batch.id}>{batch.name}</option>)}
-              </select>
-            </label>
-            <input type="hidden" name="view" value={view} />
-            <button className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Apply filter</button>
-          </form>
-
-        </div>
+        <FilterBar action="/zoom" aria-label="Filter Zoom sessions" className="mb-5">
+          <FilterSelect label="Batch" name="batch" defaultValue={selected?.id ?? ""}>
+            <option value="">All batches</option>
+            {batches.map((batch) => <option key={batch.id} value={batch.id}>{batch.name}</option>)}
+          </FilterSelect>
+          <input type="hidden" name="view" value={view} />
+        </FilterBar>
         {created && <p role="status" className="mb-4 text-sm text-emerald-700">Zoom session shared with {created.batchName}.</p>}
         {createdId && !created && <p role="status" className="mb-4 text-sm">The submitted session could not be verified in Upcoming.</p>}
         <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_21rem]">
           <div>
-            <nav aria-label="Zoom session views" className="web-switcher mb-4">
+            <FilterTabs aria-label="Zoom session views" className="mb-4">
               {Object.entries(states).map(([key, label]) => {
                 const current = view === key;
-                return <Link key={key} href={`/zoom?${new URLSearchParams(selected ? { batch: selected.id, view: key } : { view: key })}`} aria-current={current ? "page" : undefined}
-                  className="web-action">{label}</Link>;
+                return <Link key={key} href={`/zoom?${new URLSearchParams(selected ? { batch: selected.id, view: key } : { view: key })}`} aria-current={current ? "page" : undefined}>{label}</Link>;
               })}
-            </nav>
+            </FilterTabs>
             {visible.length ? (
               <ul className="grid gap-3">{visible.map((item) => {
                 const meeting = zoomMeetingUrl.safeParse(item.meeting_url);
@@ -85,9 +79,7 @@ export default async function TeacherZoom({ searchParams }: { searchParams: Prom
                       <h2 className="break-words font-semibold">{item.title}</h2>
                       <p className="text-sm text-muted-foreground">{item.batchName} / {dateTime.format(new Date(item.starts_at))}</p>
                     </div>
-                    <span className="web-status" data-tone={view === "cancelled" ? "danger" : item.state === "LIVE" || (view === "upcoming" && meeting.success) ? "positive" : view === "upcoming" ? "warning" : "neutral"}>
-                      {item.state === "LIVE" ? "In progress" : view === "upcoming" ? meeting.success ? "Link shared" : "Needs Zoom link" : states[view]}
-                    </span>
+                    <ClassStatus state={item.state} linkShared={meeting.success} />
                   </div>
                   {view === "upcoming" && <div className="mt-4 flex flex-wrap gap-2">
                     {meeting.success && <a href={meeting.data} target="_blank" rel="noreferrer" className="web-action" data-tone="positive">
@@ -112,7 +104,7 @@ export default async function TeacherZoom({ searchParams }: { searchParams: Prom
                   </>}
                 </li>;
               })}</ul>
-            ) : <p className={panel}>No {view} sessions{selected ? ` for ${selected.name}` : ""}.</p>}
+            ) : <EmptyState>No {view} sessions{selected ? ` for ${selected.name}` : ""}.</EmptyState>}
           </div>
           <section className={panel}>
             <h2 className="mb-3 text-lg font-semibold">Schedule a Zoom session</h2>

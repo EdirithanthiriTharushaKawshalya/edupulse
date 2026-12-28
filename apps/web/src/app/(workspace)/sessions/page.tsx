@@ -1,3 +1,4 @@
+import { EmptyState } from "@edupulse/ui";
 import { WorkspaceHeading } from "@/components/workspace";
 import { requireWorkspaceActor } from "@/lib/auth/workspace-actor";
 import { z } from "zod";
@@ -15,16 +16,16 @@ export default async function Sessions() {
     <section>
       <WorkspaceHeading>Active sessions</WorkspaceHeading>
       {response.error || !result.success ? <p role="alert">The session list is unavailable.</p> : (
-        <ul className="grid gap-3">{result.data.map((session) => (
+        result.data.length ? <ul className="grid gap-3">{result.data.map((session) => (
           <li key={session.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <p className="font-medium">{session.current ? "Current session" : "Other session"}</p>
             <p className="text-sm text-muted-foreground">Last activity {date.format(new Date(session.lastActivity))}</p>
             {!session.current && <form action={revokeDeviceAction} className="mt-2">
               <input type="hidden" name="device" value={session.id} />
-              <button className="min-h-11 text-sm font-medium text-primary">End this session</button>
+              <button className="web-action" data-tone="danger">End this session</button>
             </form>}
           </li>
-        ))}</ul>
+        ))}</ul> : <EmptyState>No active sessions.</EmptyState>
       )}
     </section>
   );

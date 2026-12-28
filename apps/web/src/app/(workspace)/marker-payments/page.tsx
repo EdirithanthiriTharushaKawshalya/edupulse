@@ -1,3 +1,4 @@
+import { EmptyState, StatusBadge } from "@edupulse/ui";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -46,7 +47,7 @@ export default async function MarkerPayments({ searchParams }: { searchParams: P
   const { status } = await searchParams;
   return <section>
     <WorkspaceHeading>{teacher ? "Marker payments" : "Salary"}</WorkspaceHeading>
-    {status === "saved" && <p role="status" className="mb-4 text-sm text-emerald-800">Payment recorded.</p>}
+    {status === "saved" && <p role="status" className="mb-4"><StatusBadge tone="positive">Payment recorded</StatusBadge></p>}
     {status === "invalid" && <p role="alert" className="mb-4 text-sm text-destructive">Check the marker, amount and payment date.</p>}
     {result.error || !parsed.success ? <p role="alert">Salary records are unavailable.</p> : <>
       {teacher && (parsed.data.team.length ? <form action={recordPayment} className="mb-6 flex flex-wrap items-end gap-3">
@@ -57,16 +58,16 @@ export default async function MarkerPayments({ searchParams }: { searchParams: P
         <label className="grid gap-1 text-sm">Salary month<input type="month" name="month" className={field} required /></label>
         <label className="grid gap-1 text-sm">Paid on<input type="date" name="paidOn" className={field} required /></label>
         <label className="grid gap-1 text-sm">Amount (LKR, optional)<input type="number" min="0.01" step="0.01" name="amount" className={field} /></label>
-        <button className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Mark paid</button>
-      </form> : <p className="mb-4">No markers are assigned to your batches.</p>)}
+        <button className="web-action" data-tone="positive">Mark paid</button>
+      </form> : <EmptyState className="mb-4">No markers are assigned to your batches.</EmptyState>)}
       {parsed.data.payments.length ? <ul className="divide-y divide-border rounded-xl border border-border bg-card px-4">
-        {parsed.data.payments.map((payment) => <li key={payment.id} className="flex flex-wrap justify-between gap-3 py-4">
-          <div><p className="font-semibold">{monthFormat.format(new Date(payment.salary_month))}</p>
+        {parsed.data.payments.map((payment) => <li key={payment.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 py-4">
+          <div className="min-w-0 break-words"><p className="font-semibold">{monthFormat.format(new Date(payment.salary_month))}</p>
             {teacher && <p className="text-sm text-muted-foreground">{payment.name}</p>}</div>
-          <div className="text-sm"><p className="font-medium text-emerald-800">Paid {dayFormat.format(new Date(payment.paid_on))}</p>
+          <div className="min-w-0 text-sm"><StatusBadge tone="positive">Paid</StatusBadge><p className="mt-1 text-muted-foreground">{dayFormat.format(new Date(payment.paid_on))}</p>
             {payment.amount_cents !== null && <p>{currency.format(payment.amount_cents / 100)}</p>}</div>
         </li>)}
-      </ul> : <p>No salary payments recorded yet.</p>}
+      </ul> : <EmptyState>No salary payments recorded yet.</EmptyState>}
     </>}
   </section>;
 }

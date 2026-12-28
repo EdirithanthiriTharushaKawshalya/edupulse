@@ -1,6 +1,6 @@
 import type { ApiStatus, StudentOverview } from "@edupulse/types";
 import { apiOriginSchema, apiStatusSchema, studentOverviewSchema, studentDashboardSchema, studentSessionSchema,
-  studentVideoLibrary, submissionIntentSchema, validatePdfEnvelope } from "@edupulse/validation";
+  studentVideoLibrary, studentWorkspaceResponses, type StudentWorkspaceCommand, submissionIntentSchema, validatePdfEnvelope } from "@edupulse/validation";
 
 export function createApiClient(
   origin: string,
@@ -40,6 +40,21 @@ export function createApiClient(
       });
       if (!response.ok) throw new Error(response.status === 401 ? "SESSION_EXPIRED" : "VIDEOS_UNAVAILABLE");
       return studentVideoLibrary.parse(await response.json());
+    },
+    async studentWorkspace<Action extends keyof typeof studentWorkspaceResponses>(
+      token: string,
+      command: Extract<StudentWorkspaceCommand, { action: Action }> & { action: Action },
+      signal?: AbortSignal,
+    ): Promise<ReturnType<(typeof studentWorkspaceResponses)[Action]["parse"]>> {
+      const response = await fetcher(new URL("/api/v1/student/workspace", base), {
+        method: "POST", cache: "no-store", credentials: "omit", redirect: "error",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify(command),
+        signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000),
+      });
+      if (!response.ok) throw new Error(response.status === 401 ? "SESSION_EXPIRED" : "WORKSPACE_UNAVAILABLE");
+      const schema = studentWorkspaceResponses[command.action];
+      return schema.parse(response.status === 204 ? undefined : await response.json()) as ReturnType<(typeof studentWorkspaceResponses)[Action]["parse"]>;
     },
     async endStudentSession(token: string) {
       const response = await fetcher(new URL("/api/v1/student/session", base), {
@@ -84,7 +99,16 @@ export function createApiClient(
         method: "POST", cache: "no-store", credentials: "omit", redirect: "error", signal,
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (!response.ok) throw new Error("The PDF upload could not be authorized.");
+      if (!response.ok) {
+        if (response.status === 401) throw new Error("SESSION_EXPIRED");
+        if (response.status === 409) {
+          const failure: unknown = await response.json().catch(() => null);
+          if (typeof failure === "object" && failure && "code" in failure && failure.code === "SUBMISSION_FINALIZED") {
+            throw new Error("SUBMISSION_FINALIZED");
+          }
+        }
+        throw new Error("The PDF upload could not be authorized.");
+      }
       return uploadQuarantinedPdf(await response.json(), file, signal, fetcher);
     },
   };

@@ -1,3 +1,4 @@
+import { EmptyState } from "@edupulse/ui";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { ApproveBatchDeletionForm } from "@/components/auth/batch-deletion-forms";
@@ -30,6 +31,6 @@ export default async function BatchDeletions() {
           {item.deleted_at ? <p className="mt-2 text-sm">Deleted on {date.format(new Date(item.deleted_at))}</p>
             : item.approved_at ? <p className="mt-2 text-sm">Approved. Permanent deletion pending.</p>
               : <ApproveBatchDeletionForm id={item.id} />}
-        </li>)}</ul> : <p>No deletion requests.</p>}
+        </li>)}</ul> : <EmptyState>No deletion requests.</EmptyState>}
   </section>;
 }

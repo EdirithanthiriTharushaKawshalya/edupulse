@@ -1,4 +1,5 @@
-﻿import { ActionDialog } from "@/components/action-dialog";
+﻿import { FilterBar, FilterSearch, FilterSelect, FilterTabs, EmptyState } from "@edupulse/ui";
+import { ActionDialog } from "@/components/action-dialog";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -52,33 +53,28 @@ export default async function RecordingsPage({ searchParams }: {
   return (
     <section>
       <WorkspaceHeading>Class recordings</WorkspaceHeading>
-      {teacher && <nav aria-label="Recording views" className="web-switcher mb-5">
+      {teacher && <FilterTabs aria-label="Recording views" className="mb-5">
         {[{ label: "Saved recordings", missing: false }, { label: "Add a recording", missing: true }].map((item) => (
-          <Link key={item.label} href={libraryUrl(item.missing, "", 1, batch)} aria-current={item.missing === missing ? "page" : undefined}
-            className="web-action">
+          <Link key={item.label} href={libraryUrl(item.missing, "", 1, batch)} aria-current={item.missing === missing ? "page" : undefined}>
             {item.label}
           </Link>
         ))}
-      </nav>}
+      </FilterTabs>}
       {teacher && (params.updated === "saved" || params.updated === "removed") && (
-        <p role="status" className="web-status mb-4" data-tone={params.updated === "saved" ? "positive" : "neutral"}>
+        <p role="status" className="status-badge mb-4" data-tone={params.updated === "saved" ? "positive" : "neutral"}>
           {params.updated === "saved" ? "Recording saved. It’s listed in Saved recordings." : "Recording removed from EduPulse."}
         </p>
       )}
       {missing && <p className="mb-4 text-sm text-muted-foreground">Choose a finished Zoom session and paste its recording share link. For private playback, restrict the recording to the intended viewers in Zoom.</p>}
-      <form action="/recordings" className="mb-5 flex flex-wrap gap-2">
+      <FilterBar action="/recordings" role="search" aria-label="Class recordings" submitLabel="Search" className="mb-5"
+        reset={q && <Link href={libraryUrl(missing)} className="filter-bar-clear">Clear</Link>}>
         {missing && <input type="hidden" name="view" value="missing" />}
-        {teacher && <select aria-label="Batch" name="batch" defaultValue={batch}
-          className="min-h-11 rounded-lg border border-border bg-card px-3 text-sm">
+        {teacher && <FilterSelect label="Batch" name="batch" defaultValue={batch}>
           <option value="">All batches</option>
           {batches?.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-        </select>}
-        <label htmlFor="recording-query" className="sr-only">Search class recordings</label>
-        <input id="recording-query" name="q" maxLength={120} defaultValue={q} placeholder="Search by class, recording or batch"
-          className="min-h-11 w-full max-w-sm rounded-lg border border-border bg-card px-3 text-sm sm:w-auto sm:flex-1" />
-        <button className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Search</button>
-        {q && <Link href={libraryUrl(missing)} className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-primary underline">Clear</Link>}
-      </form>
+        </FilterSelect>}
+        <FilterSearch label="Class recordings" maxLength={120} defaultValue={q} placeholder="Search by class, recording or batch" />
+      </FilterBar>
       {response.error || !recordings.success ? (
         <p role="alert">{teacher && response.error?.code === "PGRST202"
           ? "The class recording library database update has not been installed."
@@ -91,7 +87,7 @@ export default async function RecordingsPage({ searchParams }: {
             <h2 className="mt-1 break-words text-lg font-semibold">{item.title}</h2>
             {item.class_title !== item.title && <p className="text-sm text-muted-foreground">{item.class_title}</p>}
             {item.description && <p className="mt-2 whitespace-pre-wrap break-words text-sm">{item.description}</p>}
-            {teacher && item.url && <p className="web-status mt-2" data-tone={item.expired ? "warning" : "positive"}>
+            {teacher && item.url && <p className="status-badge mt-2" data-tone={item.expired ? "warning" : "positive"}>
               {item.expired ? "Expired for students" : item.expires_at ? `Available through ${date.format(new Date(item.expires_at))}` : "No recording-specific expiry"}
             </p>}
             <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -112,11 +108,11 @@ export default async function RecordingsPage({ searchParams }: {
             </div>
           </li>;
         })}</ul>
-      ) : <p className="rounded-2xl border border-border bg-card p-5 text-muted-foreground">
+      ) : <EmptyState>
         {q ? "No matches for this search." : missing ? "No finished classes are waiting for a recording."
           : teacher ? "No recordings saved yet. Open Add a recording to link one to a finished class."
             : "No class recordings are available for your batches yet."}
-      </p>}
+      </EmptyState>}
       {recordings.success && (page > 1 || recordings.data.length > videoLibraryPageSize) && (
         <nav aria-label="Recording pages" className="mt-6 flex items-center gap-5 text-sm">
           {page > 1 && <Link className="py-3 font-medium text-primary underline" href={libraryUrl(missing, q, page - 1, batch)}>Previous</Link>}

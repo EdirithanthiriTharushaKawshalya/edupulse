@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { Button } from "@edupulse/ui";
-import { publishLessonPaperAction, saveLessonPaperAction, savePaperLessonAction } from "@/features/papers/server/actions";
+import { publishLessonPaperAction, saveLessonPaperAction, savePaperGroupDeadlineAction, savePaperLessonAction } from "@/features/papers/server/actions";
 
 const field = "min-h-11 min-w-0 rounded-lg border border-border bg-card px-3";
 
@@ -19,8 +19,27 @@ export function LessonGroupEditor({ batch, id, title }: { batch: string; id: str
   </form>;
 }
 
+export function PaperGroupDeadlineEditor({ group, deadline, hasPublished }: {
+  group: string;
+  deadline?: string;
+  hasPublished: boolean;
+}) {
+  const [state, action, pending] = useActionState(savePaperGroupDeadlineAction, { message: "" });
+  return <form action={action} className="mt-3 grid max-w-md gap-3">
+    <input type="hidden" name="group" value={group} />
+    <label className="grid gap-1 text-sm font-medium">Submission deadline (Sri Lanka time)
+      <input name="deadline" className={field} type="datetime-local" defaultValue={deadline} required />
+    </label>
+    {hasPublished && <label className="flex items-start gap-2 text-sm">
+      <input className="mt-1" type="checkbox" required />Apply this deadline to all papers in the group, including published papers.
+    </label>}
+    <Button disabled={pending} className="w-fit">{pending ? "Saving..." : "Save group deadline"}</Button>
+    {state.message && <p role="status" className="text-sm">{state.message}</p>}
+  </form>;
+}
+
 export function LessonPaperEditor({ id, lesson, paper }: { id: string; lesson: string; paper?: {
-  title: string; deadlineLocal: string; instructions: string | null;
+  title: string; instructions: string | null;
 } }) {
   const [state, action, pending] = useActionState(saveLessonPaperAction, { message: "" });
   return <form action={action} className="grid gap-3">
@@ -28,9 +47,6 @@ export function LessonPaperEditor({ id, lesson, paper }: { id: string; lesson: s
     <input name="lesson" type="hidden" value={lesson} />
     <label className="grid gap-1 text-sm">Paper title
       <input name="title" className={field} defaultValue={paper?.title} placeholder="Lesson 1 paper" maxLength={120} required />
-    </label>
-    <label className="grid gap-1 text-sm">Submission deadline (Sri Lanka time)
-      <input name="deadline" className={field} type="datetime-local" defaultValue={paper?.deadlineLocal} required />
     </label>
     <label className="grid gap-1 text-sm">Student instructions (optional)
       <textarea name="instructions" rows={4} maxLength={8000} defaultValue={paper?.instructions ?? ""} className="rounded-lg border border-border p-2" />

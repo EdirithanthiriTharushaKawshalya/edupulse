@@ -1,12 +1,10 @@
 ﻿import Link from "next/link";
-import { ArrowUpRight, CalendarDays } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { StudentAttendance } from "@edupulse/ui/components/student-attendance";
-import { PaymentStanding } from "@edupulse/ui/components/payment-standing";
-import { LearningMaterials } from "@edupulse/ui/components/learning-materials";
+import { EmptyState, StatusBadge } from "@edupulse/ui";
+import { StudentDashboardContent } from "@/components/student-dashboard-content";
 import { studentDashboardSchema } from "@edupulse/validation";
-import { PaperUpload } from "@/components/auth/paper-upload";
 import { requireWorkspaceActor } from "@/lib/auth/workspace-actor";
 import { TechnicalAdminDashboard } from "@/components/technical-admin-dashboard";
 import { WorkspaceHeading } from "@/components/workspace";
@@ -43,7 +41,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
     const papers = paperProgress.safeParse(fallback.data);
     return (
       <>
-        <WorkspaceHeading>Teaching workspace</WorkspaceHeading>
+        <WorkspaceHeading banner="teacher">Teaching workspace</WorkspaceHeading>
         {papers.success && <section className="mb-5" aria-label="Paper marking summary">
           <div className="grid gap-3 sm:grid-cols-2">
             <Link href="/papers" className="web-metric border border-transparent shadow-sm hover:border-primary">
@@ -51,7 +49,7 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
               <p className="mt-2 text-5xl font-semibold tracking-tight tabular-nums">{papers.data.filter((paper) => paper.reviewed && paper.state !== "SUBMITTED" && !paper.released).length}</p>
             </Link>
             <Link href="/papers" className="web-metric web-glass hover:border-primary">
-              <p className="text-sm font-semibold text-primary">Marked · Ready for review</p>
+              <StatusBadge tone="positive">Marked · Ready for review</StatusBadge>
               <p className="mt-2 text-5xl font-semibold tracking-tight tabular-nums">{papers.data.filter((paper) => paper.state === "SUBMITTED" && !paper.released).length}</p>
             </Link>
           </div>
@@ -86,51 +84,25 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
 
   return (
     <>
-      <WorkspaceHeading featured={actor.role === "student"} action={actor.role === "student" && (
+      <WorkspaceHeading banner={actor.role} action={actor.role === "student" && (
         <Link href="/videos" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-primary hover:bg-muted">
           Browse video lessons <ArrowUpRight size={16} aria-hidden />
         </Link>
       )}>{title[actor.role]}</WorkspaceHeading>
       {actor.role === "marker" && <Link href="/marker-payments" className="mb-5 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline">View salary payments</Link>}
       {!content && <p role="alert" className={panel}>The workspace could not be loaded. Try again or contact your administrator.</p>}
-      {content?.role === "student" && (
-        <div className="grid gap-4">
-          {!content.records.length && <p className={panel}>You have no batch enrolments yet.</p>}
-          {content.records.map(({ id, title: name, overview, nextClass, lessons, driveLessons, recordings, payments, attendance, classHistory }) => (
-            <section key={id} className={panel}>
-              <h2 className="text-xl font-bold tracking-tight text-foreground">{name}</h2>
-              {overview.access === "RESTRICTED" && <p className="mt-2 text-sm">Protected work is restricted. Contact your teacher about access.</p>}
-              {nextClass && <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-muted px-3 py-2.5 text-sm text-foreground"><CalendarDays size={17} aria-hidden />
-                {nextClass.isLive ? "Class in progress" : "Next class"}: {nextClass.title} · {date.format(new Date(nextClass.startsAt))}{" "}
-                {nextClass.url && <a className="font-medium text-primary underline" href={nextClass.url} target="_blank" rel="noreferrer">Join Zoom</a>}
-              </p>}
-              <PaymentStanding payments={payments} />
-              <StudentAttendance attendance={attendance} />
-              <LearningMaterials inlineDrive driveLessons={driveLessons} lessons={lessons} recordings={recordings} classHistory={classHistory} />
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <div className="min-w-0 rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-foreground">Current papers</h3>
-                  <ul className="mt-2 divide-y divide-slate-100 text-sm **:[li]:py-2">{overview.papers.map((paper) => (
-                    <li key={paper.id}>{paper.title} <span className="text-muted-foreground">Due {date.format(new Date(paper.deadlineAt))}</span><PaperUpload assignmentId={paper.assignmentId} /></li>
-                  ))}</ul>
-                  {!overview.papers.length && <p className="text-sm text-muted-foreground">No current papers.</p>}
-                </div>
-                <div className="min-w-0 rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-foreground">Released results</h3>
-                  <ul className="mt-2 divide-y divide-slate-100 text-sm **:[li]:py-2">{overview.releasedResults.map((result) => (
-                    <li key={result.id}>{result.title} <strong>{Math.round(100 * result.earnedHundredths / result.availableHundredths)}%</strong></li>
-                  ))}</ul>
-                  {!overview.releasedResults.length && <p className="text-sm text-muted-foreground">No released results.</p>}
-                </div>
-              </div>
-            </section>
-          ))}
-        </div>
-      )}
+      {content?.role === "student" && <StudentDashboardContent batches={content.records} />}
       {content?.role === "marker" && (
         <section aria-label="Anonymous marking queue">
-          {!content.records.length && <p className={panel}>No active scripts are assigned to you.</p>}
+          {!content.records.length && <EmptyState>No active scripts are assigned to you.</EmptyState>}
           <ul className="grid gap-4 sm:grid-cols-2">{content.records.map((script) => <li key={script.id} className={panel}>
             <h2 className="font-semibold">{script.code}</h2><p className="mt-2">{script.title}</p>
-            <p className="text-sm text-muted-foreground">{script.state} · Assigned {date.format(new Date(script.assigned))}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+              <StatusBadge tone={script.state === "SUBMITTED" ? "positive" : script.state === "RETURNED" ? "warning" : "neutral"}>
+                {script.state === "SUBMITTED" ? "Submitted" : script.state === "RETURNED" ? "Returned for correction" : "To mark"}
+              </StatusBadge>
+              <span>Assigned {date.format(new Date(script.assigned))}</span>
+            </div>
           </li>)}</ul>
         </section>
       )}

@@ -21,14 +21,14 @@ export function CreatePaperGroup({ id, paper, batches, selected }: {
     <label className="grid gap-1 text-sm">Group name
       <input name="title" className={field} placeholder="Tutorial 1 or First Term Test" maxLength={120} required />
     </label>
-    <label className="grid gap-1 text-sm">Deadline (Sri Lanka time)
+    <label className="grid gap-1 text-sm">Group submission deadline (Sri Lanka time)
       <input name="deadline" className={field} type="datetime-local" required />
     </label>
     <label className="grid gap-1 text-sm">Instructions (optional)
       <textarea name="instructions" className="rounded-lg border border-border p-2" rows={3} maxLength={8000} />
     </label>
     <Button type="submit" className="w-fit" disabled={pending}>{pending ? "Creating..." : "Create group"}</Button>
-    <p className="text-sm text-muted-foreground">Eligible students can submit a PDF as soon as the group is created.</p>
+    <p className="text-sm text-muted-foreground">All papers use this deadline. Uploads close when it passes. Eligible students can submit a PDF as soon as the group is created.</p>
     {state.message && <p role="status" className="text-sm">{state.message}</p>}
   </form>;
 }
@@ -62,12 +62,16 @@ export function AssignGroupScripts({ lesson, candidates, markers }: {
   </form>;
 }
 
-export function ReleaseGroup({ lesson, count }: { lesson: string; count: number }) {
+export function ReleaseGroup({ lesson, count, mode = "complete" }: { lesson: string; count: number; mode?: "complete" | "ready" }) {
   const [state, action, pending] = useActionState(releasePaperGroupAction, { message: "" });
   return <form action={action} className="mt-3 grid gap-2">
     <input type="hidden" name="lesson" value={lesson} />
-    <label className="flex gap-2 text-sm"><input type="checkbox" name="approve" required />I approve releasing the group results to students.</label>
-    <Button type="submit" disabled={pending} className="w-fit">Release all {count} {count === 1 ? "result" : "results"}</Button>
+    <input type="hidden" name="mode" value={mode} />
+    <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" name="approve" required />
+      I approve releasing these results to the students who submitted the papers.</label>
+    <Button type="submit" disabled={pending} className="web-action w-fit" data-tone="positive">
+      {pending ? "Releasing..." : `Release all ${count} ${mode === "ready" ? "ready " : ""}${count === 1 ? "result" : "results"}`}
+    </Button>
     {state.message && <p role="status" className="text-sm">{state.message}</p>}
   </form>;
 }

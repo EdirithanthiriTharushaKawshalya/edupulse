@@ -1,4 +1,5 @@
-﻿import { randomUUID } from "node:crypto";
+﻿import { EmptyState } from "@edupulse/ui";
+import { randomUUID } from "node:crypto";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -50,7 +51,7 @@ export default async function Messages({ searchParams }: { searchParams: Promise
                 <span className="text-muted-foreground">{item.batch} · {item.role}</span>
               </Link>
             </li>)}
-          </ul> : <p className="text-sm text-muted-foreground">No contacts are available in your assigned batches.</p>}
+          </ul> : <EmptyState>No contacts are available in your assigned batches.</EmptyState>}
         </nav>
         <section className={panel}>
           {selected ? <>
@@ -60,11 +61,11 @@ export default async function Messages({ searchParams }: { searchParams: Promise
               <ConversationRefresh />
               {messages.data.length ? <ol aria-label="Recent messages" className="mb-5 grid max-h-[28rem] gap-3 overflow-auto pr-1">
                 {messages.data.map((message) => <li key={message.id}
-                  className={`w-fit max-w-[90%] rounded-xl px-4 py-3 ${message.mine ? "justify-self-end bg-primary text-primary-foreground" : "bg-muted"}`}>
-                  <p className="whitespace-pre-wrap break-words text-sm">{message.body}</p>
+                  className={`w-fit min-w-0 max-w-[90%] rounded-xl px-4 py-3 ${message.mine ? "justify-self-end bg-primary text-primary-foreground" : "bg-muted"}`}>
+                  <p className="whitespace-pre-wrap wrap-anywhere text-sm">{message.body}</p>
                   <time dateTime={message.createdAt} className={`mt-1 block text-xs ${message.mine ? "text-neutral-300" : "text-muted-foreground"}`}>{time.format(new Date(message.createdAt))}</time>
                 </li>)}
-              </ol> : <p className="mb-4 text-sm text-muted-foreground">No messages yet.</p>}
+              </ol> : <EmptyState>No messages yet.</EmptyState>}
               <MessageComposer key={`${selected.batchId}:${selected.contactId}`} id={randomUUID()} batch={selected.batchId} contact={selected.contactId} />
             </>}
           </> : <p className="text-sm text-muted-foreground">Choose a contact to open a private conversation.</p>}

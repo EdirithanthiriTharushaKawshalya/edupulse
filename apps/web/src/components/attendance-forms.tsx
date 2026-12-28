@@ -15,9 +15,9 @@ export function AttendanceForm({ classId, roster }: { classId: string; roster: {
     <form action={action} className="rounded-2xl border border-border bg-card p-5">
       <input name="classId" type="hidden" value={classId} />
       <div className="divide-y divide-border">
-        {roster.map((student) => <label key={student.id} className="grid gap-2 py-3 text-sm sm:grid-cols-2 sm:items-center">
+        {roster.map((student) => <label key={student.id} className="grid min-w-0 gap-2 py-3 text-sm sm:grid-cols-2 sm:items-center">
           <span className="break-all">{student.email ?? "Student account"}</span>
-          <select name={`attendance-${student.id}`} defaultValue={student.status ?? ""} className="min-h-11 rounded-lg border border-border bg-card px-3">
+          <select name={`attendance-${student.id}`} defaultValue={student.status ?? ""} className="min-h-11 min-w-0 w-full rounded-lg border border-border bg-card px-3">
             <option value="">Unmarked</option>
             {statuses.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>

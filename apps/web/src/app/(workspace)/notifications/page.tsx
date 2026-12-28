@@ -1,3 +1,4 @@
+import { EmptyState } from "@edupulse/ui";
 import { WorkspaceHeading } from "@/components/workspace";
 import { requireWorkspaceActor } from "@/lib/auth/workspace-actor";
 import { revalidatePath } from "next/cache";
@@ -65,7 +66,7 @@ export default async function Notifications() {
           <summary className="cursor-pointer font-semibold text-primary">Notify a whole batch</summary>
           <div className="mt-4 max-w-lg">
             {announcements.data.batches.length ? <AnnouncementComposer id={randomUUID()} batches={announcements.data.batches} />
-              : <p>No teaching batches are assigned to you.</p>}
+              : <EmptyState>No teaching batches are assigned to you.</EmptyState>}
           </div>
         </details>
         <details className="rounded-2xl border border-border bg-card p-4">
@@ -76,7 +77,7 @@ export default async function Notifications() {
     </div>}
     {actor.role === "teacher" && <h2 className="mb-3 text-xl font-semibold">Inbox</h2>}
     {response.error || !result.success ? <p role="alert">Notifications are unavailable.</p> : (
-      result.data.length === 0 ? <p>You have no notifications.</p> :
+      result.data.length === 0 ? <EmptyState>You have no notifications.</EmptyState> :
       <ul className="grid gap-3">{result.data.map((notice) => <li key={notice.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <p className="font-medium">{notice.title ?? labels[notice.code] ?? notice.code.replaceAll("_", " ")}</p>
         <time dateTime={notice.createdAt} className="text-sm text-muted-foreground">
@@ -84,13 +85,15 @@ export default async function Notifications() {
         </time>
         {notice.startsAt && notice.endsAt && <p className="mt-2 text-sm font-medium">{date.format(new Date(notice.startsAt))} to {date.format(new Date(notice.endsAt))}</p>}
         {notice.body && <p className="mt-2 whitespace-pre-wrap break-words text-sm">{notice.body}</p>}
-        {notice.code === "DIRECT_MESSAGE" && <Link href="/messages" className="ml-3 text-sm font-medium text-primary underline">Open Messages</Link>}
+        <div className="mt-3 flex flex-wrap items-center gap-2 empty:hidden">
+        {notice.code === "DIRECT_MESSAGE" && <Link href="/messages" className="web-action">Open Messages</Link>}
         {["PAPER_RELEASED", "SCRIPT_ASSIGNED", "MARKING_COMPLETED", "MARKED_PDF_REJECTED", "RESULT_RELEASED"].includes(notice.code) &&
-          <Link href="/papers" className="ml-3 text-sm font-medium text-primary underline">Open Papers</Link>}
+          <Link href="/papers" className="web-action">Open Papers</Link>}
         {!notice.readAt && <form action={markSeen}>
           <input type="hidden" name="notification" value={notice.id} />
-          <button className="min-h-11 text-sm font-medium text-primary">Mark as read</button>
+          <button className="web-action">Mark as read</button>
         </form>}
+        </div>
       </li>)}</ul>
     )}
   </section>;

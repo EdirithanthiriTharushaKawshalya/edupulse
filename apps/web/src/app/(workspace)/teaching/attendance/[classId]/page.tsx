@@ -1,4 +1,5 @@
-﻿import { notFound, redirect } from "next/navigation";
+﻿import { EmptyState } from "@edupulse/ui";
+import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { attendanceStatus } from "@edupulse/validation";
 import { WorkspaceHeading } from "@/components/workspace";
@@ -28,7 +29,7 @@ export default async function ClassAttendance({ params }: { params: Promise<{ cl
       <h2 className="mb-4 text-xl font-semibold">{parsed.data.title}</h2>
       {parsed.data.roster.length
         ? <AttendanceForm classId={classId.data} roster={parsed.data.roster} />
-        : <p>No students are enrolled in this batch.</p>}
+        : <EmptyState>No students are enrolled in this batch.</EmptyState>}
     </>}
   </section>;
 }

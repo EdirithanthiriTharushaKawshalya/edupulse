@@ -38,19 +38,19 @@ export function authDigest(scope: string, value: string) {
 
 const flowCookie = "edupulse-auth-flow";
 
-export async function setPasswordFlow(sessionId: string, purpose: "initial" | "recovery") {
+export async function setPasswordFlow(sessionId: string) {
   const expires = Date.now() + 10 * 60 * 1000;
-  const value = `${purpose}.${sessionId}.${expires}`;
+  const value = `initial.${sessionId}.${expires}`;
   (await cookies()).set(flowCookie, `${value}.${authDigest("password-flow", value)}`, {
     secure: true, httpOnly: true, sameSite: "lax", path: "/", maxAge: 600,
   });
 }
 
-export async function hasPasswordFlow(sessionId: string, purpose: "initial" | "recovery") {
+export async function hasPasswordFlow(sessionId: string) {
   const token = (await cookies()).get(flowCookie)?.value;
   if (!token) return false;
   const [mode, session, expires, digest, extra] = token.split(".");
-  if (extra !== undefined || mode !== purpose || session !== sessionId
+  if (extra !== undefined || mode !== "initial" || session !== sessionId
     || !/^\d{13}$/.test(expires ?? "") || Number(expires) <= Date.now()
     || !/^[a-f0-9]{64}$/.test(digest ?? "")) return false;
   return timingSafeEqual(Buffer.from(digest, "hex"),

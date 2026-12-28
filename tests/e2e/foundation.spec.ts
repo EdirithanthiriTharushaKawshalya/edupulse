@@ -100,18 +100,21 @@ test("unauthenticated users cannot load the MCQ attempt endpoint", async ({ requ
 });
 
 test("signed-out users are sent to login from every role dashboard and session page", async ({ request }) => {
-  for (const path of ["/dashboard/student", "/dashboard/teacher", "/dashboard/marker", "/dashboard/technical_admin", "/sessions", "/teaching", "/notifications", "/first-login", "/reset-password"]) {
+  for (const path of ["/dashboard/student", "/dashboard/teacher", "/dashboard/marker", "/dashboard/technical_admin", "/sessions", "/teaching", "/notifications", "/first-login", "/administration/recovery"]) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status()).toBe(307);
     expect(response.headers().location).toBe("/login");
   }
 });
 
-test("web sign-in links to a password recovery form", async ({ page }) => {
+test("web sign-in links to an administrator recovery request", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Forgot password?" }).click();
-  await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Get help signing in" })).toBeVisible();
   await expect(page.getByRole("textbox", { name: "Account email" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Message to the administrator" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send to administrator" })).toBeVisible();
+  await expect(page.locator('input[type="password"]')).toHaveCount(0);
 });
 
 test("mobile opens the student sign-in without requiring configured services", async ({ page }) => {
@@ -119,4 +122,16 @@ test("mobile opens the student sign-in without requiring configured services", a
   await page.getByRole("link", { name: "Student sign-in" }).click();
   await expect(page.getByRole("heading", { name: "Student sign-in" })).toBeVisible();
   await expect(page.getByLabel("Account email")).toBeVisible();
+});
+
+test("old recovery URLs route to support without exchanging a code", async ({ request }) => {
+  const old = await request.get("/reset-password", { maxRedirects: 0 });
+  expect(old.status()).toBe(307);
+  expect(old.headers().location).toBe("/forgot-password");
+
+  const callback = await request.get("/auth/recovery?code=synthetic-recovery-code", { maxRedirects: 0 });
+  expect(callback.status()).toBe(303);
+  expect(new URL(callback.headers().location).pathname).toBe("/forgot-password");
+  expect(new URL(callback.headers().location).search).toBe("");
+  expect(callback.headers()["set-cookie"]).toBeUndefined();
 });

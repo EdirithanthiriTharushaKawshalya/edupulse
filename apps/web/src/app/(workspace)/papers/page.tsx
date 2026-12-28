@@ -1,9 +1,12 @@
-﻿import Link from "next/link";
+﻿import { EmptyState, GroupSubmissionStatus, StatusBadge } from "@edupulse/ui";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { finalizedGroupSubmissionState, workspaceUploadStates } from "@edupulse/validation";
 import { PaperUpload } from "@/components/auth/paper-upload";
 import { AssignPaper, VerifyStudentPdf } from "@/components/paper-work-forms";
-import { WorkspaceHeading } from "@/components/workspace";
+import { ActionDialog } from "@/components/action-dialog";
+import { PaperGroupHeader, PaperSubmissionActions } from "@/components/paper-group-layout";
 import { PaperGroupIndex, paperGroups } from "@/components/paper-group-index";
 import { AssignGroupScripts } from "@/components/paper-group-forms";
 import { PaperGroupMarked } from "@/components/paper-group-marked";
@@ -28,8 +31,7 @@ const studentQueue = z.array(base.extend({
   released_at: time.nullable(), feedback: z.string().nullable(),
 }));
 const date = new Intl.DateTimeFormat("en-LK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Colombo" });
-const uploadState = z.record(z.uuid(), z.enum(["OPEN", "ACCESS_RESTRICTED", "WINDOW_CLOSED", "REPLACEMENT_LOCKED"]));
-const uploadMessage = {
+const uploadMessage: Partial<Record<string, string>> = {
   ACCESS_RESTRICTED: "Learning access is restricted for this batch. Contact your teacher about your access.",
   WINDOW_CLOSED: "The submission window has closed.",
   REPLACEMENT_LOCKED: "This accepted submission can no longer be replaced.",
@@ -53,16 +55,8 @@ export default async function Papers({ searchParams }: { searchParams: Promise<{
       batchId={z.uuid().safeParse(params.batch).data} />;
   }
 
-  const navigation = <>
-    <Link href="/papers" className={`${link} mb-2`}>All paper groups</Link>
-    <WorkspaceHeading>{selected?.title ?? "Papers without a group"}</WorkspaceHeading>
-    {selected && <p className="mb-3 text-sm text-muted-foreground">{selected.batch}</p>}
-    {selected && actor.role === "teacher" && <nav aria-label="Paper group" className="mb-5 flex flex-wrap gap-4 border-b border-border">
-      <Link href={`/papers?lesson=${selected.id}`} aria-current={markedView ? undefined : "page"} className={link}>Submissions</Link>
-      <Link href={`/papers?lesson=${selected.id}&view=marked`} aria-current={markedView ? "page" : undefined} className={link}>Marked papers</Link>
-      <Link href={`/papers/setup?lesson=${selected.id}`} className={link}>Group settings</Link>
-    </nav>}
-  </>;
+  const navigation = <PaperGroupHeader title={selected?.title ?? "Papers without a group"} batch={selected?.batch}
+    group={actor.role === "teacher" ? selected?.id : undefined} view={markedView ? "marked" : "submissions"} />;
   if (selected && markedView) return <section>{navigation}
     <PaperGroupMarked actor={actor} lesson={selected.id} paper={z.uuid().safeParse(params.paper).data} />
   </section>;
@@ -75,7 +69,8 @@ export default async function Papers({ searchParams }: { searchParams: Promise<{
   const result = older && initial.error?.code === "PGRST202" ? await admin.rpc("paper_work_queue", scope) : initial;
   const uploads = older && pending?.error?.code === "PGRST202" ? await admin.rpc("pending_teacher_paper_uploads", scope) : pending;
   const queued = pendingUploads.safeParse(uploads?.data);
-  const states = uploadState.safeParse(availability?.data);
+  const states = workspaceUploadStates.safeParse(availability?.data);
+  const now = new Date().getTime();
   const belongs = (item: { lesson_group_id?: string | null }) => selected ? item.lesson_group_id === selected.id : !item.lesson_group_id;
   if (result.error || !result.data) return <section>{navigation}
     <p role="alert">Paper records are unavailable. Check that the paper workspace database updates have been applied.</p>
@@ -105,30 +100,27 @@ export default async function Papers({ searchParams }: { searchParams: Promise<{
             <VerifyStudentPdf asset={item.id} />
           </li>)}</ul>
         </section>}
-        {cards.length > 0 && <ul className="grid gap-4 xl:grid-cols-2">{cards.map((item) => <li key={item.id} className={panel}>
-          <div className="flex flex-wrap items-start justify-between gap-2">
-            <h2 className="font-semibold">{item.title}</h2>
-            <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">{item.released ? "Released"
+        {cards.length > 0 && <ul className="grid items-start gap-4 xl:grid-cols-2">{cards.map((item) => <li key={item.id} className={`${panel} only:col-span-full only:max-w-3xl`}>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h2 className="min-w-0 break-words text-lg font-semibold">{item.title}</h2>
+            <span className="status-badge" data-tone={item.released || item.state === "SUBMITTED" ? "positive" : "neutral"}>{item.released ? "Released"
               : item.state === "SUBMITTED" ? "Marked · Ready for review"
                 : !item.reviewed ? item.code ? "Needs anonymity review" : "Needs assignment"
                   : item.state === "RETURNED" ? "Returned for correction"
                     : item.marking_version > 0 ? "Marking in progress" : "Awaiting marking"}</span>
           </div>
-          <p className="break-words text-sm text-muted-foreground">{item.batch}{item.lesson ? ` · ${item.lesson}` : ""} · {item.student ?? "Student account"}</p>
+          <p className="mt-2 break-words text-sm text-muted-foreground">{item.batch}{item.lesson ? ` · ${item.lesson}` : ""} · {item.student ?? "Student account"}</p>
           <p className="mt-1 text-sm">{date.format(new Date(item.accepted))} · {item.eligibility === "LATE" ? "Late" : "On time"}</p>
-          {(item.marker_email || item.code) && <p className="mt-2 break-all text-sm"><strong>Marker:</strong> {item.marker_email ?? "Assigned marker"}
+          {(item.marker_email || item.code) && <p className="mt-2 break-words text-sm"><strong>Marker:</strong> {item.marker_email ?? "Assigned marker"}
             {item.assigned_at && <span className="text-muted-foreground"> · Assigned {date.format(new Date(item.assigned_at))}</span>}</p>}
-          <details className="mt-3 border-t border-border pt-2">
-            <summary className="cursor-pointer text-sm font-semibold text-primary">Submission actions</summary>
-            <div className="flex flex-wrap gap-x-4">
-              <a href={`/papers/pdf/${item.id}`} className={link}>Download original PDF</a>
-              {!selected && <Link href={`/papers/review/${item.paper_id}`} className={link}>Review marks</Link>}
-            </div>
+          <PaperSubmissionActions submission={item.id} reviewPaper={!selected ? item.paper_id : undefined}>
             {!item.reviewed && item.state !== "SUBMITTED" && !item.released &&
-              <AssignPaper submission={item.id} currentMarker={item.marker_id ?? null} markers={item.markers} lesson={lesson} />}
-          </details>
+              <ActionDialog label={item.marker_id ? "Change marker" : "Assign marker"} icon="edit">
+                <AssignPaper submission={item.id} currentMarker={item.marker_id ?? null} markers={item.markers} lesson={lesson} />
+              </ActionDialog>}
+          </PaperSubmissionActions>
         </li>)}</ul>}
-        {!cards.length && !verification.length && <p className={panel}>No submissions yet.</p>}
+        {!cards.length && !verification.length && <EmptyState>No submissions yet.</EmptyState>}
       </>;
     })()}
     {actor.role === "marker" && (() => {
@@ -137,12 +129,15 @@ export default async function Papers({ searchParams }: { searchParams: Promise<{
       const items = parsed.data.filter(belongs);
       return items.length ? <ul className="grid gap-4 xl:grid-cols-2">{items.map((item) => <li key={item.id} className={panel}>
         <h2 className="font-semibold">{item.title}</h2>
-        <p className="break-words text-sm text-muted-foreground">{item.lesson ? `${item.lesson} · ` : ""}{item.code} · {item.state === "SUBMITTED" ? "Submitted" : "To mark"}</p>
-        <div className="flex flex-wrap gap-x-4">
+        <p className="break-words text-sm text-muted-foreground">{item.lesson ? `${item.lesson} · ` : ""}{item.code}</p>
+        <StatusBadge className="mt-2" tone={item.state === "SUBMITTED" ? "positive" : item.state === "RETURNED" ? "warning" : "neutral"}>
+          {item.state === "SUBMITTED" ? "Submitted" : item.state === "RETURNED" ? "Returned for correction" : "To mark"}
+        </StatusBadge>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
           <a href={`/papers/pdf/${item.id}`} className={link}>Download anonymous PDF</a>
           <Link href={`/papers/mark/${item.id}${selected ? `?lesson=${selected.id}` : ""}`} className={link}>Open marking form</Link>
         </div>
-      </li>)}</ul> : <p>No reviewed scripts are assigned to you.</p>;
+      </li>)}</ul> : <EmptyState>No reviewed scripts are assigned to you.</EmptyState>;
     })()}
     {actor.role === "student" && (() => {
       const parsed = studentQueue.safeParse(result.data);
@@ -150,21 +145,29 @@ export default async function Papers({ searchParams }: { searchParams: Promise<{
       const items = parsed.data.filter(belongs);
       return items.length ? <ul className="grid gap-4 xl:grid-cols-2">{items.map((item) => {
         const status = states.success ? states.data[item.id] : undefined;
+        const finalState = finalizedGroupSubmissionState(item, status);
+        const closesAt = item.lesson_group_id ? item.deadline : item.late_until;
+        const windowClosed = Date.parse(closesAt) <= now;
         return <li key={item.id} className={panel}>
         <h2 className="font-semibold">{item.title}</h2>
         <p className="text-sm text-muted-foreground">{item.batch}{item.lesson ? ` · ${item.lesson}` : ""} · Due {date.format(new Date(item.deadline))}</p>
         {item.instructions && <details className="mt-2 rounded-lg border border-border p-3"><summary className="cursor-pointer text-sm font-semibold text-primary">Paper instructions</summary><p className="mt-2 whitespace-pre-wrap break-words text-sm">{item.instructions}</p></details>}
-        {item.accepted && <p className="mt-2 text-sm">Submission accepted {date.format(new Date(item.accepted))} · {item.eligibility === "LATE" ? "Late" : "On time"}</p>}
-        {item.pending_scan && <p className="mt-2 text-sm text-muted-foreground">An uploaded PDF is awaiting verification.</p>}
-        {item.can_submit && (!status || status === "OPEN") && <PaperUpload assignmentId={item.id} />}
-        {status && status !== "OPEN" && <p className="mt-2 text-sm text-muted-foreground">{uploadMessage[status]}</p>}
-        {!status && !item.can_submit && !item.accepted && !item.pending_scan && <p className="mt-2 text-sm text-muted-foreground">Uploads are unavailable if the submission window is closed or learning access is restricted.</p>}
+        {item.accepted && <StatusBadge className="mt-3" tone={item.eligibility === "LATE" ? "warning" : "positive"}>
+          Submission accepted {date.format(new Date(item.accepted))} · {item.eligibility === "LATE" ? "Late" : "On time"}
+        </StatusBadge>}
+        {!finalState && item.pending_scan && <StatusBadge className="mt-3" tone="warning">PDF awaiting verification</StatusBadge>}
+        {finalState ? <GroupSubmissionStatus state={finalState} /> : windowClosed
+          ? <p className="mt-3 text-sm text-muted-foreground">The submission deadline has passed.</p>
+          : item.can_submit && (!status || status === "OPEN") &&
+            <PaperUpload assignmentId={item.id} finalOnUpload={Boolean(item.lesson_group_id)} closesAt={closesAt} />}
+        {!finalState && !windowClosed && status && uploadMessage[status] && <p className="mt-2 text-sm text-muted-foreground">{uploadMessage[status]}</p>}
+        {!finalState && !windowClosed && !status && !item.can_submit && !item.accepted && !item.pending_scan && <p className="mt-2 text-sm text-muted-foreground">Uploads are unavailable if the submission window is closed or learning access is restricted.</p>}
         {item.released_at && item.score_hundredths !== null && item.available_hundredths !== null && <div className="mt-3 rounded-xl bg-muted p-3">
           <p className="font-semibold">Released mark: {item.score_hundredths / 100} / {item.available_hundredths / 100}</p>
           {item.feedback && <p className="mt-1 whitespace-pre-wrap break-words text-sm">{item.feedback}</p>}
         </div>}
       </li>;
-      })}</ul> : <p>No papers are assigned to you yet.</p>;
+      })}</ul> : <EmptyState>No papers are assigned to you yet.</EmptyState>;
     })()}
   </section>;
 }

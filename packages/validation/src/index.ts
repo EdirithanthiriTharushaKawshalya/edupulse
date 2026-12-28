@@ -18,6 +18,7 @@ export function apiOriginSchema(allowHttpLoopback = false) {
 }
 
 const zonedDate = z.iso.datetime({ offset: true });
+export const groupSubmissionStateSchema = z.enum(["OPEN", "PENDING_VERIFICATION", "FINALIZED", "REJECTED_FINAL"]);
 export const studentOverviewSchema = z.strictObject({
   access: z.enum(["ACTIVE", "RESTRICTED"]),
   papers: z.array(z.strictObject({
@@ -26,6 +27,7 @@ export const studentOverviewSchema = z.strictObject({
     title: z.string(),
     deadlineAt: zonedDate,
     lateUntil: zonedDate,
+    groupSubmissionState: groupSubmissionStateSchema.optional(),
   })).max(10),
   releasedResults: z.array(z.strictObject({
     id: z.uuid(),
@@ -156,4 +158,79 @@ export const studentDashboardSchema = z.object({
 export const studentSessionSchema = {
   success: z.object({ accessToken: z.string().min(1) }),
   error: z.object({ code: z.string() }),
+};
+
+export const workspaceContactSchema = z.object({
+  batchId: z.uuid(), batch: z.string(), contactId: z.uuid(), contact: z.string(),
+  role: z.enum(["teacher", "student", "marker"]),
+});
+export const workspaceMessageSchema = z.object({
+  id: z.uuid(), body: z.string(), createdAt: zonedDate, mine: z.boolean(),
+});
+export const workspaceNotificationSchema = z.object({
+  id: z.uuid(), code: z.string(), createdAt: zonedDate, readAt: zonedDate.nullable(),
+  title: z.string().nullish(), body: z.string().nullish(),
+  startsAt: zonedDate.nullish(), endsAt: zonedDate.nullish(),
+});
+export const workspaceClassSchema = z.object({
+  id: z.uuid(), title: z.string(), batch: z.string(), starts_at: zonedDate,
+  state: z.enum(["UPCOMING", "LIVE", "FINISHED", "CANCELLED"]), meeting_url: zoomMeetingUrl.nullable().catch(null),
+});
+export const workspaceRecordingSchema = z.object({
+  id: z.uuid(), title: z.string(), batch: z.string(), description: z.string().nullable(),
+  url: zoomRecordingUrl, starts_at: zonedDate,
+});
+
+export const workspacePaperGroupSchema = z.object({ id: z.uuid(), title: z.string(), batch: z.string() });
+export const workspacePaperSchema = z.object({
+  id: z.uuid(), title: z.string(), batch: z.string(), lesson_group_id: z.uuid().nullish(),
+  instructions: z.string().nullish(), deadline: zonedDate, late_until: zonedDate,
+  can_submit: z.boolean(), accepted: zonedDate.nullable(), eligibility: z.string().nullable(),
+  pending_scan: z.boolean().default(false), score_hundredths: z.number().nullable(),
+  available_hundredths: z.number().nullable(), released_at: zonedDate.nullable(), feedback: z.string().nullable(),
+});
+export function finalizedGroupSubmissionState(
+  paper: { lesson_group_id?: string | null; accepted: string | null; pending_scan: boolean },
+  uploadState?: string,
+) {
+  if (uploadState === "FINALIZED" || uploadState === "PENDING_VERIFICATION" || uploadState === "REJECTED_FINAL") return uploadState;
+  if (paper.lesson_group_id && paper.accepted) return "FINALIZED";
+  if (paper.lesson_group_id && paper.pending_scan) return "PENDING_VERIFICATION";
+}
+export const workspaceUploadStates = z.record(z.uuid(), z.enum([...groupSubmissionStateSchema.options, "ACCESS_RESTRICTED", "WINDOW_CLOSED", "REPLACEMENT_LOCKED"]));
+export const workspaceSessionSchema = z.object({ id: z.uuid(), lastActivity: zonedDate, current: z.boolean() });
+export const workspacePapersSchema = z.object({
+  items: z.array(workspacePaperSchema), uploadStates: workspaceUploadStates,
+});
+
+export const studentWorkspaceCommand = z.discriminatedUnion("action", [
+  z.strictObject({ action: z.literal("inbox") }),
+  z.strictObject({ action: z.literal("paperGroups") }),
+  z.strictObject({ action: z.literal("papers"), group: z.uuid().nullable() }),
+  z.strictObject({ action: z.literal("sessions") }),
+  z.strictObject({ action: z.literal("endSession"), id: z.uuid() }),
+  z.strictObject({ action: z.literal("seen"), id: z.uuid() }),
+  z.strictObject({ action: z.literal("contacts") }),
+  z.strictObject({ action: z.literal("conversation"), batch: z.uuid(), contact: z.uuid() }),
+  z.strictObject({
+    action: z.literal("send"), batch: z.uuid(), contact: z.uuid(), id: z.uuid(),
+    body: z.string().trim().min(1).max(2000),
+  }),
+  z.strictObject({ action: z.literal("classes"), past: z.boolean() }),
+  z.strictObject({ action: z.literal("recordings"), ...videoLibraryQuery.shape }),
+]);
+export type StudentWorkspaceCommand = z.input<typeof studentWorkspaceCommand>;
+
+export const studentWorkspaceResponses = {
+  inbox: z.array(workspaceNotificationSchema),
+  paperGroups: z.array(workspacePaperGroupSchema),
+  papers: workspacePapersSchema,
+  sessions: z.array(workspaceSessionSchema),
+  endSession: z.undefined(),
+  contacts: z.array(workspaceContactSchema),
+  conversation: z.array(workspaceMessageSchema),
+  classes: z.array(workspaceClassSchema),
+  recordings: z.object({ items: z.array(workspaceRecordingSchema), hasNext: z.boolean() }),
+  seen: z.undefined(),
+  send: z.undefined(),
 };

@@ -1,3 +1,4 @@
+import { ClassStatus } from "./status";
 import { DriveRecordingPlayer } from "./drive-recording-player";
 import { VideoLessonCard } from "./video-lesson-card";
 
@@ -7,8 +8,8 @@ type Recording = { id: string; title: string; description: string | null; url: s
 type ClassHistoryItem = { id: string; title: string; starts_at: string; status: "CANCELLED" | "FINISHED" };
 const classDate = new Intl.DateTimeFormat("en-LK", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Colombo" });
 
-export function LearningMaterials({ lessons, recordings, classHistory = [], driveLessons = [], inlineDrive = false }: {
-  lessons: Lesson[]; recordings: Recording[]; classHistory?: ClassHistoryItem[]; driveLessons?: DriveLesson[]; inlineDrive?: boolean;
+export function LearningMaterials({ lessons, recordings, classHistory = [], driveLessons = [], inlineDrive = false, className = "mt-5" }: {
+  lessons: Lesson[]; recordings: Recording[]; classHistory?: ClassHistoryItem[]; driveLessons?: DriveLesson[]; inlineDrive?: boolean; className?: string;
 }) {
   const availableRecordings = recordings.filter(({ url }) => url);
   const recordingsByClass = new Map(availableRecordings.map((recording) => [recording.id, recording]));
@@ -16,7 +17,7 @@ export function LearningMaterials({ lessons, recordings, classHistory = [], driv
   const olderRecordings = availableRecordings.filter(({ id }) => !historyIds.has(id));
   if (!lessons.length && !driveLessons.length && !availableRecordings.length && !classHistory.length) return null;
   return (
-    <section className="mt-5 grid gap-4" aria-label="Learning materials">
+    <section className={`grid gap-4 ${className}`} aria-label="Learning materials">
       {driveLessons.length > 0 && <div>
         <h3 className="font-semibold">Monthly video lessons</h3>
         <ul className="mt-2 grid gap-3 sm:grid-cols-2">{driveLessons.map((lesson) =>
@@ -32,9 +33,7 @@ export function LearningMaterials({ lessons, recordings, classHistory = [], driv
       {lessons.length > 0 && <div>
         <h3 className="font-semibold">Video lessons</h3>
         <div className="mt-2 grid gap-3 sm:grid-cols-2">{lessons.map((lesson) => (
-          <article key={lesson.id} className="min-w-0 rounded-xl border border-border p-3">
-            <VideoLessonCard key={lesson.video_id} title={lesson.title} videoId={lesson.video_id} />
-          </article>
+          <VideoLessonCard key={`${lesson.id}:${lesson.video_id}`} title={lesson.title} videoId={lesson.video_id} />
         ))}</div>
       </div>}
       {classHistory.length > 0 && <details className="rounded-xl border border-border px-4 py-2">
@@ -43,7 +42,7 @@ export function LearningMaterials({ lessons, recordings, classHistory = [], driv
           const recording = recordingsByClass.get(item.id);
           return <li key={item.id} className="py-3">
             <p className="font-medium">{item.title}</p>
-            <p className="text-muted-foreground">{classDate.format(new Date(item.starts_at))} · {item.status === "CANCELLED" ? "Cancelled" : "Finished"}</p>
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-muted-foreground"><time dateTime={item.starts_at}>{classDate.format(new Date(item.starts_at))}</time><ClassStatus state={item.status} /></div>
             {recording && <>
               <a href={recording.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center font-medium text-primary underline">Watch {recording.title}</a>
               {recording.description && <p className="text-muted-foreground">{recording.description}</p>}

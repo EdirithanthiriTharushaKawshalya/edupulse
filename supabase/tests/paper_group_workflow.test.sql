@@ -9,6 +9,8 @@ declare
   teacher_session uuid:=gen_random_uuid(); student_session uuid:=gen_random_uuid();
   batch uuid:=gen_random_uuid(); group_id uuid:=gen_random_uuid(); paper uuid:=gen_random_uuid();
   second_group uuid:=gen_random_uuid(); second_paper uuid:=gen_random_uuid();
+  extra_paper uuid:=gen_random_uuid(); shared_deadline timestamptz:=now()+interval '3 days';
+  closed_group uuid:=gen_random_uuid(); closed_paper uuid:=gen_random_uuid();
 begin
   insert into auth.users(id) values(teacher),(student);
   insert into private.user_roles values(teacher,'teacher'),(student,'student');
@@ -28,6 +30,37 @@ begin
     or jsonb_array_length(public.grouped_paper_work_queue(student,student_session,group_id))<>1
     or not exists(select 1 from private.weekly_papers where id=paper and lesson_group_id=group_id and title='Tutorial 1')
     then raise exception 'Students did not receive separate submission groups'; end if;
+  perform public.save_lesson_paper(teacher,teacher_session,group_id,extra_paper,'Extra paper',null,'');
+  if (select deadline_at from private.weekly_papers where id=extra_paper) is distinct from
+    (select deadline_at from private.weekly_papers where id=paper)
+  then raise exception 'New draft did not inherit its group deadline'; end if;
+
+  perform public.set_paper_group_deadline(teacher,teacher_session,group_id,shared_deadline);
+  if (select count(*) from private.weekly_papers where lesson_group_id=group_id
+      and deadline_at=shared_deadline and late_until=shared_deadline+interval '24 hours')<>2
+    or (select deadline_at from private.weekly_papers where id=second_paper) is not distinct from shared_deadline
+  then raise exception 'Deadline update failed to affect exactly the selected group'; end if;
+
+  begin
+    perform public.save_lesson_paper(teacher,teacher_session,group_id,extra_paper,'Extra paper',shared_deadline+interval '1 day','');
+    raise exception 'Individual paper deadline override was accepted';
+  exception when invalid_parameter_value then null;
+  end;
+  begin
+    perform public.set_paper_group_deadline(student,student_session,group_id,shared_deadline);
+    raise exception 'A student changed the deadline';
+  exception when insufficient_privilege then null;
+  end;
+
+  insert into private.paper_lesson_groups(id,batch_id,title,deadline_at)
+    values(closed_group,batch,'Historical group',now()-interval '1 day');
+  insert into private.weekly_papers(id,batch_id,lesson_group_id,title,release_at,deadline_at,late_until,status)
+    values(closed_paper,batch,closed_group,'Historical paper',now()-interval '2 days',now()-interval '1 day',now(),'RELEASED');
+  begin
+    perform public.set_paper_group_deadline(teacher,teacher_session,closed_group,shared_deadline);
+    raise exception 'A past published deadline was changed';
+  exception when object_not_in_prerequisite_state then null;
+  end;
   begin
     perform public.assign_paper_group_scripts(teacher,teacher_session,group_id,gen_random_uuid(),array[gen_random_uuid()]);
     raise exception 'Script outside the group was accepted';
@@ -40,6 +73,6 @@ begin
   end;
 end;
 $assert$;
-$fixture$, 'Creating multiple groups produces distinct submissions and open groups cannot release marks');
+$fixture$, 'Paper groups share one deadline while preserving isolation and past cutoffs');
 select * from finish();
 rollback;

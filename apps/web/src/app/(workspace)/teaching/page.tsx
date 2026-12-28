@@ -1,4 +1,5 @@
-﻿import { randomUUID } from "node:crypto";
+﻿import { EmptyState } from "@edupulse/ui";
+import { randomUUID } from "node:crypto";
 import { ActionDialog } from "@/components/action-dialog";
 import { z } from "zod";
 import { BatchDeletionForm } from "@/components/auth/batch-deletion-forms";
@@ -29,7 +30,7 @@ export default async function Teaching() {
     {!batches ? <p role="alert">The batch list is unavailable.</p> : (
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_21rem]">
         <section className="grid gap-4" aria-label="Assigned batches">
-          {!batches.length && <p>You have no assigned batches yet. Create a batch to get started.</p>}
+          {!batches.length && <EmptyState>You have no assigned batches yet. Create a batch to get started.</EmptyState>}
           {batches.map((batch) => {
             const learningExpiry = batch.learningAccessUntil ?? batch.defaultLearningExpiry;
             const expired = learningExpiry && learningExpiry < today;
@@ -38,7 +39,7 @@ export default async function Teaching() {
                 <h2 className="break-words text-xl font-semibold">{batch.name}</h2>
                 <p className="text-sm text-muted-foreground">{batch.students} active students · {batch.medium === "si" ? "Sinhala" : "English"}</p>
                 <p className="mt-1 text-sm">{batch.startsOn} to {batch.endsOn}</p>
-                {learningExpiry && <p className="web-status mt-3" data-tone={expired ? "warning" : "positive"}>
+                {learningExpiry && <p className="status-badge mt-3" data-tone={expired ? "warning" : "positive"}>
                   {expired ? "Learning access expired" : "Learning access through"} <time dateTime={learningExpiry}>{learningExpiry}</time>
                 </p>}
                 <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4">

@@ -6,13 +6,17 @@ export type Database = {
     Enums: Record<never, never>;
     CompositeTypes: Record<never, never>;
     Functions: {
+      submit_account_recovery_request: { Args: { p_email: string; p_message: string; p_source_digest: string | null }; Returns: boolean };
+      list_account_recovery_requests: { Args: { p_user_id: string; p_session_id: string; p_handled: boolean; p_offset: number }; Returns: unknown };
+      handle_account_recovery_request: { Args: { p_user_id: string; p_session_id: string; p_request_id: string }; Returns: boolean };
       teacher_paper_setup: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
       create_paper_group_with_submission: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_group_id: string; p_paper_id: string; p_title: string; p_deadline: string; p_instructions: string }; Returns: number };
       assign_paper_group_scripts: { Args: { p_user_id: string; p_session_id: string; p_group_id: string; p_marker_id: string; p_submissions: string[] }; Returns: number };
-      release_paper_group: { Args: { p_user_id: string; p_session_id: string; p_group_id: string }; Returns: number };
+      release_paper_group: { Args: { p_user_id: string; p_session_id: string; p_group_id: string; p_mode?: "complete" | "ready" }; Returns: number };
       save_paper_lesson_group: { Args: { p_user_id: string; p_session_id: string; p_batch_id: string; p_id: string; p_title: string }; Returns: undefined };
+      set_paper_group_deadline: { Args: { p_user_id: string; p_session_id: string; p_group: string; p_deadline: string }; Returns: undefined };
       save_lesson_paper: { Args: { p_user_id: string; p_session_id: string; p_group: string; p_id: string;
-        p_title: string; p_deadline: string; p_instructions: string }; Returns: undefined };
+        p_title: string; p_deadline: string | null; p_instructions: string }; Returns: undefined };
       publish_lesson_paper: { Args: { p_user_id: string; p_session_id: string; p_id: string }; Returns: number };
       paper_lesson_groups_for_actor: { Args: { p_user_id: string; p_session_id: string }; Returns: unknown };
       grouped_paper_work_queue: { Args: { p_user_id: string; p_session_id: string; p_lesson: string | null }; Returns: unknown };

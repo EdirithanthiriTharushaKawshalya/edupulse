@@ -31,12 +31,20 @@ Use the Next.js framework preset and `apps/web` as the Vercel Root Directory. Al
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key from that same project |
 | `SUPABASE_SERVICE_ROLE_KEY` | Server-only Supabase secret or legacy service role key from the same project |
 | `EDUPULSE_PASSWORD_HOOK_VERIFIED` | Set to `true` only after the hosted Password Verification Attempt hook is configured and its lockout behavior is verified |
-| `EDUPULSE_AUTH_SECRET` | At least 32 random characters for signing recovery and initial password flows and digesting privileged verification codes |
-| `EDUPULSE_APP_URL` | Canonical HTTPS origin for this deployment, used for password recovery |
+| `EDUPULSE_AUTH_SECRET` | At least 32 random characters for signing initial password flows and digesting privileged verification codes and recovery request rate-limit identifiers |
+| `EDUPULSE_APP_URL` | Canonical HTTPS origin for this deployment |
 | `RESEND_API_KEY`, `TRANSACTIONAL_EMAIL_FROM` | Staff email codes only. Use a server-only Resend key and verified sender address |
 
-Configure Supabase Auth Site URL and allowlist the exact `<EDUPULSE_APP_URL>/auth/recovery` callback for each approved origin. Configure SMTP in Supabase for recovery delivery. The student dashboard login uses neither SMTP, Resend, nor backup credentials. Hosted login requires a confirmed Auth user with an application role and initialized account state. Reserved `@edu-demo.example` identities are local-dev only, including when the Vercel deployment is a Preview.
+Configure the Supabase Auth Site URL to point to this deployment. The student dashboard login uses neither SMTP, Resend, nor backup credentials. Hosted login requires a confirmed Auth user with an application role and initialized account state. Reserved `@edu-demo.example` identities are local-dev only, including when the Vercel deployment is a Preview.
 
 The hook SQL is in [migration 12](../supabase/migrations/20261225011000_password_verification_hook.sql). Select `public.edupulse_password_attempt` in the Supabase Password Verification Attempt hook setting and verify with an approved test account. If the hosted plan does not offer that hook, get a client decision before changing the lockout implementation or provider configuration. The environment flag records verification and cannot enable the hook.
 
 After updating Vercel environment variables or deploying these code changes, create a new deployment in the affected scope. Search **Vercel → Logs** for `[EduPulse auth]`. Entries use stage names, approved error codes, and status only. `synthetic-login-outside-development` is the demo policy, `password-hook-unverified` is the real-account configuration gate, and `web-account-state` or `admit-student-session` isolates a database/session problem. An HTTP 200 for a Server Action can carry a form error. An HTTP 304 for the forgot-password page is a cache response.
+
+## Administrator-managed account recovery
+
+Apply the account recovery migration to the authorized development project before testing the public form and the Technical Administrator inbox. Test with synthetic accounts. The app does not exchange codes from old recovery links.
+
+In each hosted project, configure the Supabase Auth **Reset password** email template with the contents of [recovery.html](../supabase/templates/recovery.html). Use the subject **Contact EduPulse for account recovery** and verify that the configured Site URL points to the EduPulse web app. Keep confirmation URLs, tokens, and token hashes out of this template. If a Send Email Hook handles recovery mail, apply the same token-free message there. Verify the hosted provider sends only the support page link before enabling this recovery workflow for real accounts. Apply production Auth settings only after release authorization. [Supabase Auth email templates](https://supabase.com/docs/guides/auth/auth-email-templates)
+
+Technical Administrators verify the requester through the established support channel, handle the account through the authorized account management process, and mark the inbox request handled. The inbox does not ask for a password or verification code.

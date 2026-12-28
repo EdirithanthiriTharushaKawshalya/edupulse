@@ -1,3 +1,4 @@
+import { FilterBar, FilterSelect, EmptyState } from "@edupulse/ui";
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
 import { z } from "zod";
@@ -36,15 +37,12 @@ export async function PaperGroupIndex({ actor, available, batchId }: {
         <summary className="cursor-pointer font-semibold text-emerald-800">New paper group</summary>
         <div className="mt-4"><CreatePaperGroup id={randomUUID()} paper={randomUUID()} batches={parsed.data} selected={selected?.id} /></div>
       </details>
-      {parsed.data.length > 1 && <form action="/papers" className="mb-4 flex flex-wrap items-end gap-2">
-        <label className="grid gap-1 text-sm">Batch
-          <select name="batch" className="min-h-11 rounded-lg border border-border bg-card px-3" defaultValue={selected?.id ?? ""}>
-            <option value="">All batches</option>
-            {parsed.data.map((batch) => <option key={batch.id} value={batch.id}>{batch.name}</option>)}
-          </select>
-        </label>
-        <button className="min-h-11 px-3 text-sm font-semibold text-primary">Apply filter</button>
-      </form>}
+      {parsed.data.length > 1 && <FilterBar action="/papers" aria-label="Filter paper groups" className="mb-4">
+        <FilterSelect label="Batch" name="batch" defaultValue={selected?.id ?? ""}>
+          <option value="">All batches</option>
+          {parsed.data.map((batch) => <option key={batch.id} value={batch.id}>{batch.name}</option>)}
+        </FilterSelect>
+      </FilterBar>}
     </>}
     {(teacher && (setup?.error || !parsed.success)) || (!teacher && available === null)
       ? <p role="alert">Paper groups are unavailable. Check that the paper groups database update is installed.</p>
@@ -54,7 +52,7 @@ export async function PaperGroupIndex({ actor, available, batchId }: {
           <p className="mt-1 text-sm text-muted-foreground">{group.batch}{teacher && !group.open ? " / No active submission" : ""}</p>
         </Link>
       </li>)}</ul>
-      : <p className={panel}>{teacher && parsed.success && !parsed.data.length ? "Create a batch before creating a paper group." : "No paper groups yet."}</p>}
+      : <EmptyState>{teacher && parsed.success && !parsed.data.length ? "Create a batch before creating a paper group." : "No paper groups yet."}</EmptyState>}
     <Link href="/papers?view=older" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary underline">Papers without a group</Link>
   </section>;
 }

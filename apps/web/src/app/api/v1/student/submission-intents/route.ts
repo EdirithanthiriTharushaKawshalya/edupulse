@@ -23,6 +23,7 @@ export async function POST(request: Request) {
 
     const intent = await issueQuarantineIntent(actor, assignment.data);
     if (!intent) return Response.json({ code: "UPLOAD_NOT_AUTHORIZED" }, { status: 409, headers });
+    if (intent.state === "FINALIZED") return Response.json({ code: "SUBMISSION_FINALIZED" }, { status: 409, headers });
     return Response.json(intent, { status: 201, headers });
   } catch {
     return Response.json({ code: "SERVICE_UNAVAILABLE" }, { status: 503, headers });

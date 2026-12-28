@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.tsx",
     "./styles.css": "./src/styles.css",
+    "./workspace-theme.css": "./src/workspace-theme.css",
     "./components/*": "./src/components/*.tsx",
     "./lib/*": "./src/lib/*.ts",
     "./demo": "./src/demo/workspace.tsx"

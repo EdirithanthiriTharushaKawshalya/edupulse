@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState, useState, type FormEvent } from "react";
+import { useActionState } from "react";
 import { useRouter } from "next/navigation";
-import { Button } from "@edupulse/ui";
+import { Button, PdfUploadForm, StatusBadge } from "@edupulse/ui";
 import { uploadQuarantinedPdf } from "@edupulse/api-client";
 import { validatePdfEnvelope } from "@edupulse/validation";
 import { assignPaperAction, submitMarkerTotalAction, prepareMarkedPdf, releasePaperAction, verifyStudentPdfAction } from "@/features/papers/server/actions";
@@ -44,37 +44,21 @@ export function AssignPaper({ submission, markers, currentMarker, lesson }: {
 
 export function MarkedPdfUpload({ script, scan }: { script: string; scan: string | null }) {
   const router = useRouter();
-  const [pending, setPending] = useState(false);
-  const [notice, setNotice] = useState("");
-  async function upload(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const target = event.currentTarget;
-    const file = new FormData(target).get("markedPdf");
-    if (!(file instanceof File)) return;
-    setPending(true);
-    setNotice("");
-    try {
-      validatePdfEnvelope(new Uint8Array(await file.slice(0, 8).arrayBuffer()), file.size);
-      const intent = await prepareMarkedPdf(script);
-      if (!intent) throw new Error("The upload could not be authorized.");
-      await uploadQuarantinedPdf(intent, file, AbortSignal.timeout(120000));
-      target.reset();
-      setNotice("Marked PDF uploaded for verification.");
-    } catch (error) {
-      setNotice(error instanceof Error ? error.message : "The upload failed.");
-    } finally {
-      router.refresh();
-      setPending(false);
-    }
-  }
-  return <form onSubmit={upload} className="mb-5 grid gap-2 rounded-xl border border-border p-4">
-    <label className="grid gap-1 text-sm font-semibold">Marked answer script (PDF)
-      <input className="max-w-full" type="file" name="markedPdf" accept="application/pdf,.pdf" required />
-    </label>
-    {scan && <p className="text-sm text-muted-foreground">{scan === "CLEAN" ? "Marked PDF verified." : scan === "REJECTED" ? "Marked PDF rejected. Upload a replacement." : "Marked PDF awaiting verification."}</p>}
-    <Button type="submit" className="w-fit" disabled={pending}>{pending ? "Uploading…" : "Upload marked PDF"}</Button>
-    {notice && <p role="status" className="text-sm">{notice}</p>}
-  </form>;
+  return <section className="mb-5">
+    {scan && <StatusBadge tone={scan === "CLEAN" ? "positive" : scan === "REJECTED" ? "danger" : "warning"}>
+      {scan === "CLEAN" ? "Marked PDF verified" : scan === "REJECTED" ? "Marked PDF rejected. Upload a replacement." : "Marked PDF awaiting verification"}
+    </StatusBadge>}
+    <PdfUploadForm label="Marked answer script PDF" submitLabel="Upload marked PDF" onUpload={async (file) => {
+      try {
+        validatePdfEnvelope(new Uint8Array(await file.slice(0, 8).arrayBuffer()), file.size);
+        const intent = await prepareMarkedPdf(script);
+        if (!intent) throw new Error("The upload could not be authorized.");
+        await uploadQuarantinedPdf(intent, file, AbortSignal.timeout(120000));
+      } finally {
+        router.refresh();
+      }
+    }} />
+  </section>;
 }
 
 export function MarkerTotalForm({ script, maximum, earned, scan }: {

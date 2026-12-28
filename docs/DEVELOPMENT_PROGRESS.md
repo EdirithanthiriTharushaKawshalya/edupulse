@@ -53,3 +53,31 @@ Technical administration now has a system overview, searchable application audit
 Implemented the requested black-and-white web theme across authentication, role workspaces, and the synthetic demo. The update uses rounded glass surfaces, pill controls, and monochrome study imagery. Semantic feedback colors are retained for statuses and errors. Website design review is pending before the native app receives a corresponding redesign.
 
 The web review follow-up centers the account screens and uses button-triggered dialogs for batch editing, learning access, deletion, class cancellation, and recording management. Green, red, and amber accents identify positive actions, destructive actions, and access warnings.
+
+## Mobile workspace design and student coverage
+
+The static mobile app shares the web theme and adds touch navigation for classes, recordings, paper groups and released feedback, video lessons, payments, messages, notifications, and active sessions. New student operations use the versioned web API and existing application-session and database authorization. Hosted verification and Android device testing are pending. Staff workflows and first-time password setup or recovery continue through the web. Native staff role and privileged authentication flows, secure credential persistence, and native device release remain open.
+
+Paper-group layout follow-up aligned navigation, headings, submission cards, and action rows. Browser checks with synthetic data covered 1920, 390, and 320 pixel widths, including workspace overflow and keyboard dismissal of marker assignment.
+
+Group settings now author one shared submission deadline in Sri Lanka time, with a 24-hour late window. Drafts and published papers with future deadlines update together. The migration preserves current dates and flags mixed legacy groups for review. Past published deadlines and archived records are locked. Hosted migration and database verification require the explicitly authorized development project.
+
+Paper-group settings report an unapplied deadline migration explicitly. A successful save links teachers to group results. After the late window closes, teachers can release all ready results across the group in a single transaction. Pending marking and verification stay private, and missing submissions receive no result. Hosted migration and SQL assertions are pending an authorized development project.
+
+Web and mobile search, filter forms, and view selectors use shared UI components. The controls use a common 44px height and preserve their existing query fields, resets, and view state.
+
+The student web dashboard now groups papers and results alongside classes and payments. Web and mobile paper submissions use a shared two-step PDF chooser and upload control. Empty results and payment, class, and attendance statuses share presentation components across roles; authorization and quarantine behavior remain in the existing services.
+
+Grouped paper assignments now finalize on the first PDF stored in quarantine. Aborted requests may reuse the same upload target before bytes arrive. Pending, accepted, and rejected uploads all block replacements. The existing ungrouped paper policy is retained. Hosted deployment and SQL tests require the authorized development database.
+
+Grouped papers now close uploads at the displayed deadline, with no late window. This cutoff gates upload intents, Storage object writes, student controls and result release. Ungrouped papers retain the 24-hour late period. Historical group files already received under the prior policy remain eligible for verification. Hosted migration and storage-boundary tests are pending.
+
+All four web role dashboards now use the same responsive hero layout with a full-color background and readable dark overlay. The student dashboard retains its mathematics photograph, while Teacher, Marker, and Technical Administrator use role-specific artwork.
+
+The responsive web workspace now uses a compact sticky header and an accessible navigation drawer below the desktop breakpoint. Payments and audit records display as labeled cards in narrow content areas, while desktop tables retain their original columns. Touch layouts include wrapping controls, form sizing, and narrower content gutters.
+
+The Teacher dashboard uses a full-color empty classroom photograph. The application replaces self-service forgotten-password links with an administrator recovery request form and a protected open/handled inbox. Existing recovery URLs redirect without exchanging codes. Hosted database migration and provider email-template verification are pending.
+
+The web Video library has separate Drive lesson and Public videos views. Teachers can publish YouTube links to selected batches from the Public videos view. Students see published YouTube links allowed by their existing batch, payment and learning access. Hosted verification with synthetic accounts is pending.
+
+YouTube previews and titles now share a single card across the web and mobile views. The web library displays two cards per row at medium widths and above. During playback the title links to YouTube.

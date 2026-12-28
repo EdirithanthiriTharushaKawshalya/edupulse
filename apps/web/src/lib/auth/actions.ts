@@ -3,7 +3,6 @@
 import { randomInt } from "node:crypto";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { apiOriginSchema } from "@edupulse/validation";
 import { approvedSyntheticTarget, captureSyntheticCode, isOwnedSyntheticIdentity, isSyntheticEmail } from "./dev-auth";
 import { sendTransactionalEmail } from "../email/resend";
 import { logAuthFailure } from "./diagnostics";
@@ -85,7 +84,7 @@ export async function loginAction(_state: State, form: FormData): Promise<State>
 
     if (state.data.setupRequired) {
       stage = "initial-password-flow";
-      await setPasswordFlow(user.sessionId, "initial");
+      await setPasswordFlow(user.sessionId);
       destination = "/first-login";
     } else if (state.data.role === "student") {
       stage = "admit-student-session";
@@ -173,42 +172,22 @@ export async function verifyEmailAction(_state: State, form: FormData): Promise<
   redirect("/");
 }
 
-export async function requestResetAction(_state: State, form: FormData): Promise<State> {
-  const address = email.safeParse(form.get("email"));
-  if (!address.success) return { message: "Enter the email address for your account." };
-  if (isSyntheticEmail(address.data)) return { message: "Use the local development credential file for synthetic accounts." };
-  try {
-    const origin = apiOriginSchema(process.env.NODE_ENV === "development").parse(process.env.EDUPULSE_APP_URL);
-    const auth = await createRequestSupabase();
-    const recovery = await auth.auth.resetPasswordForEmail(address.data, {
-      redirectTo: new URL("/auth/recovery", origin).href,
-    });
-    if (recovery.error) logAuthFailure("request-password-recovery", recovery.error);
-  } catch (error) {
-    logAuthFailure("initialize-password-recovery", error);
-    return { message: "Password recovery is unavailable. Contact your administrator." };
-  }
-  return { success: true, message: "If recovery is available for that account, follow the link sent to your email." };
-}
-
-async function changePassword(form: FormData, purpose: "initial" | "recovery"): Promise<State> {
+export async function initialPasswordAction(_state: State, form: FormData): Promise<State> {
   const password = newPassword.safeParse(form.get("password"));
   if (!password.success || password.data !== form.get("confirmPassword")) {
     return { message: "Use matching passwords with at least eight characters, including uppercase, lowercase, a number and a symbol." };
   }
   try {
     const user = await getWebIdentity(true);
-    if (!user || !await hasPasswordFlow(user.sessionId, purpose)) {
+    if (!user || !await hasPasswordFlow(user.sessionId)) {
       return { message: "This password-change session expired. Start again." };
     }
     const admin = createAdminSupabase();
     const auth = await createRequestSupabase();
     const changed = await auth.auth.updateUser({ password: password.data });
     if (changed.error) return { message: "The password could not be changed. Check the password requirements." };
-    if (purpose === "initial") {
-      const completion = await admin.rpc("record_initial_password_change", { p_user_id: user.id });
-      if (completion.error || !completion.data) return { message: "Contact your administrator to complete account activation." };
-    }
+    const completion = await admin.rpc("record_initial_password_change", { p_user_id: user.id });
+    if (completion.error || !completion.data) return { message: "Contact your administrator to complete account activation." };
     const revoked = await admin.rpc("revoke_web_session", { p_user_id: user.id, p_session_id: user.sessionId, p_all: true });
     await auth.auth.signOut({ scope: "global" });
     await clearPasswordFlow();
@@ -217,14 +196,6 @@ async function changePassword(form: FormData, purpose: "initial" | "recovery"): 
     return { message: unavailable };
   }
   redirect("/login?updated=1");
-}
-
-export async function initialPasswordAction(_state: State, form: FormData) {
-  return changePassword(form, "initial");
-}
-
-export async function resetPasswordAction(_state: State, form: FormData) {
-  return changePassword(form, "recovery");
 }
 
 export async function logoutAction() {

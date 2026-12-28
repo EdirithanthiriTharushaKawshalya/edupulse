@@ -1,3 +1,4 @@
+import { FilterTabs, EmptyState } from "@edupulse/ui";
 import { randomUUID } from "node:crypto";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -22,10 +23,10 @@ export default async function AdministrationOperations({ searchParams }: { searc
   const data = result.error ? null : parsed.data;
   return <section>
     <WorkspaceHeading>Operations</WorkspaceHeading>
-    <nav aria-label="Operations views" className="mb-4 flex flex-wrap gap-4">
+    <FilterTabs aria-label="Operations views" className="mb-4">
       {Object.entries(tabs).map(([key, label]) => <Link key={key} aria-current={key === active ? "page" : undefined}
-        href={`/administration/operations?view=${key}`} className="py-2 text-sm font-semibold text-primary underline">{label}</Link>)}
-    </nav>
+        href={`/administration/operations?view=${key}`}>{label}</Link>)}
+    </FilterTabs>
     {!data ? <p role="alert">Operations records are unavailable.</p> : <>
       {active === "backups" && <>
         <details className={`${panel} mb-4`}>
@@ -37,7 +38,7 @@ export default async function AdministrationOperations({ searchParams }: { searc
           <h2 className="font-semibold">{item.kind === "BACKUP" ? "Backup" : "Restore test"} / {item.outcome === "SUCCEEDED" ? "Succeeded" : "Failed"}</h2>
           <p className="mt-1 break-words text-sm">{item.reference}</p>
           <p className="text-sm text-muted-foreground">{adminDate.format(new Date(item.completed_at))}</p>
-        </li>)}</ul> : <p>No backup or restore outcomes recorded.</p>}
+        </li>)}</ul> : <EmptyState>No backup or restore outcomes recorded.</EmptyState>}
       </>}
       {active === "maintenance" && <>
         <details className={`${panel} mb-4`}>
@@ -49,7 +50,7 @@ export default async function AdministrationOperations({ searchParams }: { searc
           <h2 className="break-words font-semibold">{item.title}{item.emergency ? " / Emergency" : ""}</h2>
           <p className="text-sm text-muted-foreground">{adminDate.format(new Date(item.starts_at))} to {adminDate.format(new Date(item.ends_at))}</p>
           <p className="mt-2 whitespace-pre-wrap break-words text-sm">{item.message}</p>
-        </li>)}</ul> : <p>No maintenance notices recorded.</p>}
+        </li>)}</ul> : <EmptyState>No maintenance notices recorded.</EmptyState>}
       </>}
       {active === "incidents" && <>
         <details className={`${panel} mb-4`}>
@@ -70,7 +71,7 @@ export default async function AdministrationOperations({ searchParams }: { searc
             </li>)}</ol>
             {!item.resolved_at && <IncidentUpdateForm id={randomUUID()} incident={item.id} />}
           </details>
-        </li>)}</ul> : <p>No incidents recorded.</p>}
+        </li>)}</ul> : <EmptyState>No incidents recorded.</EmptyState>}
       </>}
     </>}
   </section>;

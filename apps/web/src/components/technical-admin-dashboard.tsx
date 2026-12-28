@@ -1,3 +1,4 @@
+import { EmptyState } from "@edupulse/ui";
 import Link from "next/link";
 import { WorkspaceHeading } from "@/components/workspace";
 import { adminDate, adminOverview } from "@/features/administration/schemas";
@@ -23,9 +24,10 @@ export async function TechnicalAdminDashboard({ actor }: { actor: { id: string; 
     (!data.backupLastSuccess || Date.parse(data.backupLastFailure) > Date.parse(data.backupLastSuccess));
 
   return <section>
-    <WorkspaceHeading>Technical administration</WorkspaceHeading>
+    <WorkspaceHeading banner="technical_admin">Technical administration</WorkspaceHeading>
     <nav aria-label="Administration tools" className="mb-5 flex flex-wrap gap-4">
       <Link href="/administration/security" className="min-h-11 py-3 text-sm font-semibold text-primary underline">Security and audit</Link>
+      <Link href="/administration/recovery" className="web-action">Recovery requests</Link>
       <Link href="/administration/operations" className="min-h-11 py-3 text-sm font-semibold text-primary underline">Operations</Link>
       <Link href="/batch-deletions" className="min-h-11 py-3 text-sm font-semibold text-primary underline">Batch deletions</Link>
     </nav>
@@ -41,7 +43,7 @@ export async function TechnicalAdminDashboard({ actor }: { actor: { id: string; 
           <h2 className="font-semibold">Private document storage</h2>
           {data.storage.length ? <ul className="mt-2 space-y-1 text-sm">{data.storage.map((bucket) =>
             <li key={bucket.bucket}>{bucket.bucket} / {number.format(bucket.files)} files / {size(bucket.bytes)} recorded</li>,
-          )}</ul> : <p className={`mt-2 ${label}`}>No document records.</p>}
+          )}</ul> : <EmptyState className="mt-2">No document records.</EmptyState>}
         </article>
         <article className={card}>
           <h2 className="font-semibold">Drive permissions</h2>
@@ -58,7 +60,7 @@ export async function TechnicalAdminDashboard({ actor }: { actor: { id: string; 
           <h2 className="font-semibold">Maintenance and incidents</h2>
           <p className={`mt-2 ${label}`}>{data.openIncidents} open incidents</p>
           {data.maintenance ? <p className="mt-1 text-sm">{data.maintenance.title} / {adminDate.format(new Date(data.maintenance.startsAt))}</p>
-            : <p className={label}>No upcoming maintenance.</p>}
+            : <EmptyState>No upcoming maintenance.</EmptyState>}
         </article>
         <article className={card}>
           <h2 className="font-semibold">Security and deletion</h2>

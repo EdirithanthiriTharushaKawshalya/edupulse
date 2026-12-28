@@ -1,3 +1,4 @@
+import { EmptyState } from "@edupulse/ui";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -50,7 +51,7 @@ export async function MarkedPaperReview({ actor, paperId, lesson, inGroup = fals
             <VerifyStudentPdf asset={item.markedAsset} paper={paperId} />
           </>}
         </li>
-      ))}</ul> : <p>No marked scripts to review yet.</p>}
+      ))}</ul> : <EmptyState>No marked scripts to review yet.</EmptyState>}
       {!inGroup && (progress ? <section className="grid gap-3 rounded-xl border border-border bg-card p-5" aria-labelledby="publish-heading">
         <h3 id="publish-heading" className="font-semibold">Publish results</h3>
         <p className="text-sm">{progress.ready} ready · {progress.released} released · {progress.missing} without a submission</p>
@@ -63,7 +64,7 @@ export async function MarkedPaperReview({ actor, paperId, lesson, inGroup = fals
           : progress.ready > 0 ? <>
             {blocked > 0 && <p className="text-sm">Wait for the remaining scripts to publish the whole paper together, or release the ready results now.</p>}
             <ReleasePaper paper={paperId} count={progress.ready} mode={blocked ? "ready" : "complete"} />
-          </> : <p className="text-sm">No additional results are ready to release.</p>}
+          </> : <EmptyState>No additional results are ready to release.</EmptyState>}
       </section> : <p role="alert">Release status is unavailable. Apply the result release database update.</p>)}
     </>}
   </section>;

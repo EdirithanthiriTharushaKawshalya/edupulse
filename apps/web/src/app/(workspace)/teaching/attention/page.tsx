@@ -1,4 +1,5 @@
-﻿import { redirect } from "next/navigation";
+﻿import { EmptyState } from "@edupulse/ui";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { WorkspaceHeading } from "@/components/workspace";
 import { ReviewAttendanceAlertForm } from "@/components/attendance-forms";
@@ -28,7 +29,7 @@ export default async function AttendanceAlerts() {
         <p className="mt-2 text-sm">Two consecutive absences</p>
         {alert.reviewed_at ? <p className="mt-2 text-sm">Reviewed{alert.follow_up ? ` · ${alert.follow_up}` : ""}</p>
           : <ReviewAttendanceAlertForm id={alert.id} />}
-      </li>)}</ul> : <p>No repeated-absence alerts.</p>
+      </li>)}</ul> : <EmptyState>No repeated-absence alerts.</EmptyState>
     )}
   </section>;
 }

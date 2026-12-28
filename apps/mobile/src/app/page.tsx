@@ -4,19 +4,19 @@ import { ConnectionCheck } from "@/components/connection-check";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-dvh max-w-lg items-center p-5">
-      <section className="w-full rounded-lg border border-border bg-card p-6">
-        <Image src="/edupulse-logo.webp" width={144} height={101} alt="EduPulse. Measure. Improve. Achieve." unoptimized className="rounded-2xl" />
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">Student app preview</h1>
+    <main className="mobile-auth grid min-h-dvh place-items-center p-4">
+      <section className="mobile-glass w-full max-w-md rounded-[2rem] p-6">
+        <Image src="/edupulse-mark.png" width={48} height={48} alt="EduPulse" unoptimized className="rounded-full grayscale" />
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight">EduPulse student app</h1>
         <p className="mt-3 text-muted-foreground">
-          Check that this app can reach the EduPulse server.
+          Open your classes, papers, results, and learning materials.
         </p>
         <Link href="/dashboard/" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">
           Student sign-in
         </Link>
         <ConnectionCheck />
         {process.env.NODE_ENV === "development" && process.env.EDUPULSE_DEMO_MODE === "true" && (
-          <Link href="/demo" className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">
+          <Link href="/demo" className="mt-4 inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-primary">
             Open demo workspace
           </Link>
         )}

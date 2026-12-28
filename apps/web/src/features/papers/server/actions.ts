@@ -158,6 +158,8 @@ export async function verifyStudentPdfAction(_state: { message: string }, form: 
       ? "Marked PDF verified. It is now available for review."
       : "PDF verified. Review the accepted script before assigning a marker." };
     if (!result.error && result.data === "REJECTED") return { message: marked ? "The marked PDF failed verification and was returned to the marker." : "The PDF did not pass verification or was uploaded outside the submission window." };
+    if (!result.error && result.data === "DEADLINE_CLOSED") return { message: "This PDF arrived after the group submission deadline and was rejected." };
+    if (!result.error && result.data === "GROUP_UPLOAD_FINALIZED") return { message: "This duplicate was rejected. Only the first upload in a paper group can be verified." };
     if (!result.error && result.data === "REPLACEMENT_BLOCKED") return { message: "This replacement was rejected. A newer script was accepted, marking started, or the replacement deadline passed." };
   } catch {}
   return { message: "PDF verification could not complete. The upload remains unavailable to markers." };
@@ -166,11 +168,39 @@ export async function verifyStudentPdfAction(_state: { message: string }, form: 
 
 const title = z.string().trim().min(1).max(120);
 const groupInput = z.object({ batch: z.uuid(), id: z.uuid(), title });
+const localDeadline = z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)
+  .transform((value) => `${value}:00+05:30`).pipe(z.iso.datetime({ offset: true }));
 const lessonPaper = z.object({
   lesson: z.uuid(), id: z.uuid(), title, instructions: z.string().trim().max(8000),
-  deadline: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/)
-    .transform((value) => `${value}:00+05:30`).pipe(z.iso.datetime({ offset: true })),
 });
+
+export async function savePaperGroupDeadlineAction(_state: { message: string }, form: FormData) {
+  const input = z.object({ group: z.uuid(), deadline: localDeadline }).safeParse(Object.fromEntries(form));
+  if (!input.success || Date.parse(input.data.deadline) <= Date.now()) return { message: "Choose a future deadline in Sri Lanka time." };
+  const actor = await getWebActor().catch(() => null);
+  if (actor?.role !== "teacher") return { message: "Sign in as a teacher to save the group deadline." };
+
+  try {
+    const result = await createAdminSupabase().rpc("set_paper_group_deadline", {
+      p_user_id: actor.id, p_session_id: actor.sessionId, p_group: input.data.group, p_deadline: input.data.deadline,
+    });
+    if (result.error?.code === "55000") return { message: "This group has an archived paper or a published deadline that has already passed." };
+    if (result.error?.code === "42501") return { message: "This group is unavailable to your teacher account." };
+    if (result.error?.code === "22023") return { message: "Choose a future deadline in Sri Lanka time." };
+    if (result.error?.code === "PGRST202" || result.error?.code === "42883") {
+      return { message: "The database update for group deadlines is missing. The deadline was not saved." };
+    }
+    if (result.error) return { message: "The shared deadline could not be saved. Refresh and try again." };
+  } catch {
+    return { message: "The shared deadline could not be saved. Refresh and try again." };
+  }
+
+  revalidatePath("/papers");
+  revalidatePath("/papers/setup");
+  revalidatePath("/papers/results");
+  revalidatePath("/dashboard/student");
+  redirect(`/papers/setup?lesson=${input.data.group}&updated=deadline`);
+}
 
 export async function savePaperLessonAction(_state: { message: string }, form: FormData) {
   const input = groupInput.safeParse(Object.fromEntries(form));
@@ -194,14 +224,15 @@ export async function savePaperLessonAction(_state: { message: string }, form: F
 
 export async function saveLessonPaperAction(_state: { message: string }, form: FormData) {
   const input = lessonPaper.safeParse(Object.fromEntries(form));
-  if (!input.success || Date.parse(input.data.deadline) <= Date.now()) return { message: "Enter a paper title and a future deadline." };
+  if (!input.success) return { message: "Enter a paper title." };
   try {
     const actor = await getWebActor();
     if (actor?.role !== "teacher") return { message: "Teacher access is required." };
     const result = await createAdminSupabase().rpc("save_lesson_paper", {
       p_user_id: actor.id, p_session_id: actor.sessionId, p_group: input.data.lesson, p_id: input.data.id,
-      p_title: input.data.title, p_deadline: input.data.deadline, p_instructions: input.data.instructions,
+      p_title: input.data.title, p_deadline: null, p_instructions: input.data.instructions,
     });
+    if (result.error?.code === "22023") return { message: "Set a future deadline in Group settings before saving this draft." };
     if (!result.error) {
       revalidatePath("/papers/setup");
       return { message: "Paper draft saved. Publish it when students should see it." };
@@ -232,7 +263,7 @@ export async function publishLessonPaperAction(_state: { message: string }, form
 
 
 export async function createPaperGroupAction(_state: { message: string }, form: FormData) {
-  const input = groupInput.extend({ paper: z.uuid(), deadline: lessonPaper.shape.deadline, instructions: lessonPaper.shape.instructions })
+  const input = groupInput.extend({ paper: z.uuid(), deadline: localDeadline, instructions: lessonPaper.shape.instructions })
     .safeParse(Object.fromEntries(form));
   if (!input.success || Date.parse(input.data.deadline) <= Date.now()) return { message: "Enter a group name and a future deadline." };
   const actor = await getWebActor();
@@ -267,15 +298,17 @@ export async function assignPaperGroupAction(_state: { message: string }, form: 
 }
 
 export async function releasePaperGroupAction(_state: { message: string }, form: FormData) {
-  const input = z.object({ lesson: z.uuid(), approve: z.literal("on") }).safeParse(Object.fromEntries(form));
+  const input = z.object({ lesson: z.uuid(), approve: z.literal("on"), mode: z.enum(["complete", "ready"]).default("complete") }).safeParse(Object.fromEntries(form));
   if (!input.success) return { message: "Confirm that the group is ready to release." };
   const actor = await getWebActor();
   if (actor?.role !== "teacher") return { message: "Teacher access is required." };
   const result = await createAdminSupabase().rpc("release_paper_group", {
     p_user_id: actor.id, p_session_id: actor.sessionId, p_group_id: input.data.lesson,
+    ...(input.data.mode === "ready" ? { p_mode: "ready" as const } : {}),
   });
   if (result.error?.message === "Group submissions are still open") return { message: "Wait until the submission window closes." };
   if (result.error?.message === "Group has unfinished marking or verification") return { message: "Finish marking and PDF verification before releasing the group." };
+  if (result.error?.code === "PGRST202" || result.error?.code === "42883") return { message: "Bulk release requires the latest database update." };
   if (result.error) return { message: "Could not release the group." };
   revalidatePath("/papers");
   revalidatePath("/dashboard/student");

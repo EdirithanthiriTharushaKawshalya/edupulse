@@ -1,5 +1,7 @@
 ﻿import { z } from "zod";
 import { randomUUID } from "node:crypto";
+import { ActionDialog } from "@/components/action-dialog";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { zoomRecordingUrl, zoomMeetingUrl } from "@edupulse/validation";
@@ -47,7 +49,7 @@ export default async function TeacherZoom({ searchParams }: { searchParams: Prom
     <section>
       <WorkspaceHeading>Zoom</WorkspaceHeading>
       {!batches ? <p role="alert">Zoom classes are unavailable.</p> : !defaultBatch ? (
-        <p className={panel}>Create a <Link className="text-primary underline" href="/teaching">batch</Link> before adding a Zoom session.</p>
+        <p className={panel}>Create a <Link className="font-semibold underline underline-offset-4" href="/teaching">batch</Link> before adding a Zoom session.</p>
       ) : <>
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <form action="/zoom" className="flex flex-wrap items-end gap-2">
@@ -66,11 +68,11 @@ export default async function TeacherZoom({ searchParams }: { searchParams: Prom
         {createdId && !created && <p role="status" className="mb-4 text-sm">The submitted session could not be verified in Upcoming.</p>}
         <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_21rem]">
           <div>
-            <nav aria-label="Zoom session views" className="mb-4 flex flex-wrap gap-1 border-b border-border">
+            <nav aria-label="Zoom session views" className="web-switcher mb-4">
               {Object.entries(states).map(([key, label]) => {
                 const current = view === key;
                 return <Link key={key} href={`/zoom?${new URLSearchParams(selected ? { batch: selected.id, view: key } : { view: key })}`} aria-current={current ? "page" : undefined}
-                  className={`inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-semibold ${current ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-primary"}`}>{label}</Link>;
+                  className="web-action">{label}</Link>;
               })}
             </nav>
             {visible.length ? (
@@ -83,25 +85,28 @@ export default async function TeacherZoom({ searchParams }: { searchParams: Prom
                       <h2 className="break-words font-semibold">{item.title}</h2>
                       <p className="text-sm text-muted-foreground">{item.batchName} / {dateTime.format(new Date(item.starts_at))}</p>
                     </div>
-                    <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">
+                    <span className="web-status" data-tone={view === "cancelled" ? "danger" : item.state === "LIVE" || (view === "upcoming" && meeting.success) ? "positive" : view === "upcoming" ? "warning" : "neutral"}>
                       {item.state === "LIVE" ? "In progress" : view === "upcoming" ? meeting.success ? "Link shared" : "Needs Zoom link" : states[view]}
                     </span>
                   </div>
-                  {view === "upcoming" && meeting.success && <a href={meeting.data} target="_blank" rel="noreferrer" className="mt-2 inline-flex min-h-11 items-center font-medium text-primary underline">Open Zoom meeting</a>}
-                  {view === "upcoming" && <details className="mt-2">
-                    <summary className="cursor-pointer text-sm font-medium text-primary">Cancel class</summary>
-                    <ClassResourceForm id={item.id} upcoming />
-                  </details>}
+                  {view === "upcoming" && <div className="mt-4 flex flex-wrap gap-2">
+                    {meeting.success && <a href={meeting.data} target="_blank" rel="noreferrer" className="web-action" data-tone="positive">
+                      Open Zoom meeting <ArrowUpRight size={16} aria-hidden />
+                    </a>}
+                    <ActionDialog label="Cancel class" title={`Cancel ${item.title}`} icon="remove" tone="danger">
+                      <ClassResourceForm id={item.id} upcoming />
+                    </ActionDialog>
+                  </div>}
                   {view === "finished" && <>
                     <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
-                      {recording.success ? <a href={recording.data} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline">Open saved recording</a>
+                      {recording.success ? <a href={recording.data} target="_blank" rel="noreferrer" className="web-action">Open saved recording</a>
                         : <p className="text-sm text-muted-foreground">{item.recording_url ? "Recording link needs updating" : "No recording shared"}</p>}
-                      <Link href={`/teaching/attendance/${item.id}`} className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline">Attendance</Link>
+                      <Link href={`/teaching/attendance/${item.id}`} className="web-action">Attendance</Link>
                     </div>
                     {recording.success && <p className="text-sm text-muted-foreground">
                       {item.recording_title || item.title}{item.recording_expires_at ? ` · Expiry: ${dateInput.format(new Date(item.recording_expires_at))}` : " · No recording-specific expiry"}
                     </p>}
-                    <Link href={`/recordings?batch=${item.batchId}&class=${item.id}${item.recording_url ? "" : "&view=missing"}`} className="inline-flex min-h-11 items-center text-sm font-medium text-primary underline">
+                    <Link href={`/recordings?batch=${item.batchId}&class=${item.id}${item.recording_url ? "" : "&view=missing"}`} className="web-action mt-2">
                       Manage recordings
                     </Link>
                   </>}

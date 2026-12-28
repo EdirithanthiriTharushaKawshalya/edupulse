@@ -8,7 +8,7 @@ export function PaymentForm({ id, cents, requestId }: { id: string; cents: numbe
   const [state, action, pending] = useActionState(recordDashboardPayment, { message: "" });
   return (
     <details className="mt-3">
-      <summary className="cursor-pointer font-medium text-primary">Record verified payment</summary>
+      <summary className="cursor-pointer font-medium text-emerald-800">Record verified payment</summary>
       <form action={action} className="mt-3 grid gap-3">
         <input type="hidden" name="obligationId" value={id} />
         <input type="hidden" name="amountInCents" value={cents} />

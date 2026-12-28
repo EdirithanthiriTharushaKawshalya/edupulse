@@ -47,3 +47,9 @@ Teachers send and read whole-batch announcements in Notifications using the exis
 Papers now starts from paper groups. Group creation opens a single PDF submission immediately for eligible students. The group workspace supports bulk assignment of reviewed files and release of all ready group results together after closing and verification. Legacy drafts remain editable in Group settings. The new SQL migration and hosted group workflow test are pending development database access.
 
 Technical administration now has a system overview, searchable application audit, scoped session revocation, a backup and restore evidence register, in-app maintenance notices and an incident register. The dashboard records database and application data. External uptime monitoring, automated backup evidence ingestion and the permanent-batch purge remain operational dependencies. Hosted database verification is pending.
+
+## Web interface redesign
+
+Implemented the requested black-and-white web theme across authentication, role workspaces, and the synthetic demo. The update uses rounded glass surfaces, pill controls, and monochrome study imagery. Semantic feedback colors are retained for statuses and errors. Website design review is pending before the native app receives a corresponding redesign.
+
+The web review follow-up centers the account screens and uses button-triggered dialogs for batch editing, learning access, deletion, class cancellation, and recording management. Green, red, and amber accents identify positive actions, destructive actions, and access warnings.

@@ -33,7 +33,7 @@ export async function PaperGroupIndex({ actor, available, batchId }: {
     <WorkspaceHeading>{actor.role === "marker" ? "Assigned paper groups" : "Paper groups"}</WorkspaceHeading>
     {teacher && parsed.success && parsed.data.length > 0 && <>
       <details className={`${panel} mb-4`}>
-        <summary className="cursor-pointer font-semibold text-primary">New paper group</summary>
+        <summary className="cursor-pointer font-semibold text-emerald-800">New paper group</summary>
         <div className="mt-4"><CreatePaperGroup id={randomUUID()} paper={randomUUID()} batches={parsed.data} selected={selected?.id} /></div>
       </details>
       {parsed.data.length > 1 && <form action="/papers" className="mb-4 flex flex-wrap items-end gap-2">

@@ -1,4 +1,6 @@
-﻿import Link from "next/link";
+﻿import { ActionDialog } from "@/components/action-dialog";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { zoomRecordingUrl, videoLibraryPageSize, videoLibraryQuery } from "@edupulse/validation";
@@ -50,16 +52,16 @@ export default async function RecordingsPage({ searchParams }: {
   return (
     <section>
       <WorkspaceHeading>Class recordings</WorkspaceHeading>
-      {teacher && <nav aria-label="Recording views" className="mb-5 flex flex-wrap gap-1 border-b border-border">
+      {teacher && <nav aria-label="Recording views" className="web-switcher mb-5">
         {[{ label: "Saved recordings", missing: false }, { label: "Add a recording", missing: true }].map((item) => (
           <Link key={item.label} href={libraryUrl(item.missing, "", 1, batch)} aria-current={item.missing === missing ? "page" : undefined}
-            className={`inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-semibold ${item.missing === missing ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-primary"}`}>
+            className="web-action">
             {item.label}
           </Link>
         ))}
       </nav>}
       {teacher && (params.updated === "saved" || params.updated === "removed") && (
-        <p role="status" className="mb-4 rounded-lg bg-muted p-3 text-sm font-medium">
+        <p role="status" className="web-status mb-4" data-tone={params.updated === "saved" ? "positive" : "neutral"}>
           {params.updated === "saved" ? "Recording saved. It’s listed in Saved recordings." : "Recording removed from EduPulse."}
         </p>
       )}
@@ -89,23 +91,25 @@ export default async function RecordingsPage({ searchParams }: {
             <h2 className="mt-1 break-words text-lg font-semibold">{item.title}</h2>
             {item.class_title !== item.title && <p className="text-sm text-muted-foreground">{item.class_title}</p>}
             {item.description && <p className="mt-2 whitespace-pre-wrap break-words text-sm">{item.description}</p>}
-            {teacher && item.url && <p className="mt-2 text-sm text-muted-foreground">
+            {teacher && item.url && <p className="web-status mt-2" data-tone={item.expired ? "warning" : "positive"}>
               {item.expired ? "Expired for students" : item.expires_at ? `Available through ${date.format(new Date(item.expires_at))}` : "No recording-specific expiry"}
             </p>}
-            {url.success ? (
-              <a href={url.data} target="_blank" rel="noreferrer"
-                className="mt-3 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">
-                {teacher ? "Open recording" : "Watch recording"}
-              </a>
-            ) : teacher && item.url ? <p className="mt-2 text-sm text-destructive">Add a Zoom recording share link to make this class recording available.</p> : null}
-            {teacher && (
-              <details className="mt-3 rounded-lg border border-border px-3 py-1">
-                <summary className="cursor-pointer py-2 text-sm font-semibold text-primary">{item.url ? "Edit or remove recording" : "Add recording link"}</summary>
-                <ClassResourceForm id={item.id} upcoming={false} url={item.url} returnToLibrary
-                  title={item.title} description={item.description}
-                  expiresOn={item.expires_at ? dateInput.format(new Date(item.expires_at)) : undefined} />
-              </details>
-            )}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {url.success ? (
+                <a href={url.data} target="_blank" rel="noreferrer"
+                  className="web-action" data-tone="positive">
+                  {teacher ? "Open recording" : "Watch recording"} <ArrowUpRight size={16} aria-hidden />
+                </a>
+              ) : teacher && item.url ? <p className="mt-2 text-sm text-destructive">Add a Zoom recording share link to make this class recording available.</p> : null}
+              {teacher && (
+                <ActionDialog label={item.url ? "Edit recording" : "Add recording link"} title={item.url ? "Edit or remove recording" : "Add recording link"}
+                  icon={item.url ? "edit" : "add"} tone={item.url ? "neutral" : "positive"}>
+                  <ClassResourceForm id={item.id} upcoming={false} url={item.url} returnToLibrary
+                    title={item.title} description={item.description}
+                    expiresOn={item.expires_at ? dateInput.format(new Date(item.expires_at)) : undefined} />
+                </ActionDialog>
+              )}
+            </div>
           </li>;
         })}</ul>
       ) : <p className="rounded-2xl border border-border bg-card p-5 text-muted-foreground">

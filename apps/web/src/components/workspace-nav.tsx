@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -30,12 +30,12 @@ export function WorkspaceNav({ role }: { role: "student" | "teacher" | "marker" 
   ];
 
   return (
-    <nav aria-label="Workspace" className="flex flex-wrap gap-1 px-3 pb-3 lg:grid lg:px-4">
+    <nav aria-label="Workspace" className="flex gap-1 overflow-x-auto p-1 lg:grid lg:overflow-visible">
       {links.map(({ href, label, icon: Icon }) => {
         const current = pathname === href || pathname.startsWith(`${href}/`);
         return (
           <Link key={href} href={href} aria-current={current ? "page" : undefined}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-teal-200 lg:gap-3 ${current ? "bg-white/12 text-white" : "hover:bg-white/8 hover:text-white"}`}>
+            className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-medium whitespace-nowrap focus-visible:outline-offset-0 lg:gap-3 ${current ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
             <Icon size={17} aria-hidden />{label}
           </Link>
         );

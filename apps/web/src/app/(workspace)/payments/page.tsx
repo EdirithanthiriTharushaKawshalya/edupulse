@@ -113,7 +113,7 @@ export default async function PaymentsPage({ searchParams }: { searchParams: Pro
               <td className="whitespace-nowrap px-4 py-3">{amount.format(item.cents/100)}</td>
               <td className="whitespace-nowrap px-4 py-3"><span className={`rounded-full px-2 py-1 font-medium ${color}`}>{label}</span></td>
               <td className="min-w-40 px-4 py-3">{item.paid_on ? date.format(new Date(item.paid_on)) : (
-                <details><summary className="cursor-pointer font-medium text-primary">Record payment</summary>
+                <details><summary className="cursor-pointer font-medium text-emerald-800">Record payment</summary>
                   <PaymentForm id={item.id} cents={item.cents} requestId={randomUUID()} />
                 </details>
               )}</td>

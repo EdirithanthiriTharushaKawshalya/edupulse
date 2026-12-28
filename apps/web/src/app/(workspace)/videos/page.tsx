@@ -42,7 +42,7 @@ export default async function VideosPage({ searchParams }: { searchParams: Promi
   return <section>
     <WorkspaceHeading>Video library</WorkspaceHeading>
     {teacher && !!batches?.length && <details className={`${panel} mb-4`}>
-      <summary className="cursor-pointer font-semibold text-primary">Add a video lesson</summary>
+      <summary className="cursor-pointer font-semibold text-emerald-800">Add a video lesson</summary>
       <div className="mt-4 max-w-lg"><DriveLessonForm id={randomUUID()} batches={batches} /></div>
     </details>}
     <form action="/videos" className="mb-5 flex flex-wrap gap-2">

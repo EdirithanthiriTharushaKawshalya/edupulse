@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { CalendarDays } from "lucide-react";
+﻿import Link from "next/link";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { StudentAttendance } from "@edupulse/ui/components/student-attendance";
@@ -46,13 +46,13 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
         <WorkspaceHeading>Teaching workspace</WorkspaceHeading>
         {papers.success && <section className="mb-5" aria-label="Paper marking summary">
           <div className="grid gap-3 sm:grid-cols-2">
-            <Link href="/papers" className={`${panel} hover:border-primary`}>
-              <p className="text-sm font-semibold text-primary">Awaiting marking</p>
-              <p className="mt-1 text-2xl font-bold">{papers.data.filter((paper) => paper.reviewed && paper.state !== "SUBMITTED" && !paper.released).length}</p>
+            <Link href="/papers" className="web-metric border border-transparent shadow-sm hover:border-primary">
+              <p className="text-sm font-medium">Awaiting marking</p>
+              <p className="mt-2 text-5xl font-semibold tracking-tight tabular-nums">{papers.data.filter((paper) => paper.reviewed && paper.state !== "SUBMITTED" && !paper.released).length}</p>
             </Link>
-            <Link href="/papers" className={`${panel} hover:border-primary`}>
+            <Link href="/papers" className="web-metric web-glass hover:border-primary">
               <p className="text-sm font-semibold text-primary">Marked · Ready for review</p>
-              <p className="mt-1 text-2xl font-bold">{papers.data.filter((paper) => paper.state === "SUBMITTED" && !paper.released).length}</p>
+              <p className="mt-2 text-5xl font-semibold tracking-tight tabular-nums">{papers.data.filter((paper) => paper.state === "SUBMITTED" && !paper.released).length}</p>
             </Link>
           </div>
         </section>}
@@ -68,8 +68,8 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
             { href: "/notifications", label: "Notifications", description: "Send and review whole-batch announcements." },
             { href: "/messages", label: "Messages", description: "Send private messages to students and markers." },
           ].map(({ href, label, description }) => (
-            <Link key={href} href={href} className={`${panel} block hover:border-primary focus-visible:outline-2 focus-visible:outline-ring`}>
-              <span className="font-semibold text-primary">{label}</span>
+            <Link key={href} href={href} className={`group ${panel} block hover:border-primary focus-visible:outline-2 focus-visible:outline-ring`}>
+              <span className="flex items-center justify-between gap-2 font-semibold text-primary">{label}<ArrowUpRight size={18} className="shrink-0 text-muted-foreground group-hover:text-primary" aria-hidden /></span>
               <span className="mt-2 block text-sm text-muted-foreground">{description}</span>
             </Link>
           ))}
@@ -86,8 +86,11 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
 
   return (
     <>
-      <WorkspaceHeading featured={actor.role === "student"}>{title[actor.role]}</WorkspaceHeading>
-      {actor.role === "student" && <Link href="/videos" className="mb-5 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground">Browse video lessons</Link>}
+      <WorkspaceHeading featured={actor.role === "student"} action={actor.role === "student" && (
+        <Link href="/videos" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-primary hover:bg-muted">
+          Browse video lessons <ArrowUpRight size={16} aria-hidden />
+        </Link>
+      )}>{title[actor.role]}</WorkspaceHeading>
       {actor.role === "marker" && <Link href="/marker-payments" className="mb-5 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline">View salary payments</Link>}
       {!content && <p role="alert" className={panel}>The workspace could not be loaded. Try again or contact your administrator.</p>}
       {content?.role === "student" && (
@@ -95,9 +98,9 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
           {!content.records.length && <p className={panel}>You have no batch enrolments yet.</p>}
           {content.records.map(({ id, title: name, overview, nextClass, lessons, driveLessons, recordings, payments, attendance, classHistory }) => (
             <section key={id} className={panel}>
-              <h2 className="text-xl font-bold tracking-tight text-[#102039]">{name}</h2>
+              <h2 className="text-xl font-bold tracking-tight text-foreground">{name}</h2>
               {overview.access === "RESTRICTED" && <p className="mt-2 text-sm">Protected work is restricted. Contact your teacher about access.</p>}
-              {nextClass && <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-[#edf4fb] px-3 py-2.5 text-sm text-[#1a456c]"><CalendarDays size={17} aria-hidden />
+              {nextClass && <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-muted px-3 py-2.5 text-sm text-foreground"><CalendarDays size={17} aria-hidden />
                 {nextClass.isLive ? "Class in progress" : "Next class"}: {nextClass.title} · {date.format(new Date(nextClass.startsAt))}{" "}
                 {nextClass.url && <a className="font-medium text-primary underline" href={nextClass.url} target="_blank" rel="noreferrer">Join Zoom</a>}
               </p>}
@@ -105,13 +108,13 @@ export default async function DashboardPage({ params }: { params: Promise<{ role
               <StudentAttendance attendance={attendance} />
               <LearningMaterials inlineDrive driveLessons={driveLessons} lessons={lessons} recordings={recordings} classHistory={classHistory} />
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <div className="min-w-0 rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-[#102039]">Current papers</h3>
+                <div className="min-w-0 rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-foreground">Current papers</h3>
                   <ul className="mt-2 divide-y divide-slate-100 text-sm **:[li]:py-2">{overview.papers.map((paper) => (
                     <li key={paper.id}>{paper.title} <span className="text-muted-foreground">Due {date.format(new Date(paper.deadlineAt))}</span><PaperUpload assignmentId={paper.assignmentId} /></li>
                   ))}</ul>
                   {!overview.papers.length && <p className="text-sm text-muted-foreground">No current papers.</p>}
                 </div>
-                <div className="min-w-0 rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-[#102039]">Released results</h3>
+                <div className="min-w-0 rounded-xl border border-slate-200 p-4"><h3 className="font-semibold text-foreground">Released results</h3>
                   <ul className="mt-2 divide-y divide-slate-100 text-sm **:[li]:py-2">{overview.releasedResults.map((result) => (
                     <li key={result.id}>{result.title} <strong>{Math.round(100 * result.earnedHundredths / result.availableHundredths)}%</strong></li>
                   ))}</ul>

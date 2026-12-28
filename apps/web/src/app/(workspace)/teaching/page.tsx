@@ -1,4 +1,5 @@
 ﻿import { randomUUID } from "node:crypto";
+import { ActionDialog } from "@/components/action-dialog";
 import { z } from "zod";
 import { BatchDeletionForm } from "@/components/auth/batch-deletion-forms";
 import { createAdminSupabase } from "@/lib/supabase/server";
@@ -29,37 +30,43 @@ export default async function Teaching() {
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_21rem]">
         <section className="grid gap-4" aria-label="Assigned batches">
           {!batches.length && <p>You have no assigned batches yet. Create a batch to get started.</p>}
-          {batches.map((batch) => (
-            <article key={batch.id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <h2 className="break-words text-xl font-semibold">{batch.name}</h2>
-              <p className="text-sm text-muted-foreground">{batch.students} active students · {batch.medium === "si" ? "Sinhala" : "English"}</p>
-              <p className="mt-1 text-sm">{batch.startsOn} to {batch.endsOn}</p>
-              <details className="mt-4 rounded-lg border border-border p-3">
-                <summary className="cursor-pointer text-sm font-semibold text-destructive">Delete batch</summary>
-                {batch.endsOn < today && <a href={`/teaching/export/${batch.id}`} download
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline">Download Excel report</a>}
-                {byBatch.get(batch.id)?.approvedAt ? <p className="mt-3 text-sm font-medium">Approved. Permanent deletion pending.</p>
-                  : byBatch.get(batch.id)?.requestedAt ? <p className="mt-3 text-sm font-medium">Awaiting technical administrator approval.</p>
-                    : byBatch.get(batch.id)?.canDeleteUnused ? <>
-                      <p className="mt-2 text-sm">This batch is unused. Deleting it removes its setup from the database.</p>
-                      <BatchDeletionForm batchId={batch.id} name={batch.name} unused />
-                    </> : batch.endsOn < today && byBatch.get(batch.id)?.canRequest ? <>
-                      <p className="mt-2 text-sm">Save the workbook before requesting deletion of the batch, its student records, and related files.</p>
-                      <BatchDeletionForm batchId={batch.id} name={batch.name} />
-                    </> : <p className="mt-3 text-sm">{!requests.success ? "Deletion is unavailable right now."
-                      : batch.endsOn < today ? "You can request deletion once a new batch starts."
-                        : "Batches with linked records require administrator review. The Excel report is available after the batch ends."}</p>}
-              </details>
-              <details className="mt-4">
-                <summary className="cursor-pointer text-sm font-semibold text-primary">Edit batch</summary>
-                <div className="mt-3 max-w-md"><CreateBatchForm id={batch.id} existing={batch} /></div>
-              </details>
-              {batch.defaultLearningExpiry && <details className="mt-3">
-                <summary className="cursor-pointer text-sm font-semibold text-primary">Learning access expiry</summary>
-                <LearningExtensionForm batchId={batch.id} until={batch.learningAccessUntil} defaultExpiry={batch.defaultLearningExpiry} />
-              </details>}
-            </article>
-          ))}
+          {batches.map((batch) => {
+            const learningExpiry = batch.learningAccessUntil ?? batch.defaultLearningExpiry;
+            const expired = learningExpiry && learningExpiry < today;
+            return (
+              <article key={batch.id} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                <h2 className="break-words text-xl font-semibold">{batch.name}</h2>
+                <p className="text-sm text-muted-foreground">{batch.students} active students · {batch.medium === "si" ? "Sinhala" : "English"}</p>
+                <p className="mt-1 text-sm">{batch.startsOn} to {batch.endsOn}</p>
+                {learningExpiry && <p className="web-status mt-3" data-tone={expired ? "warning" : "positive"}>
+                  {expired ? "Learning access expired" : "Learning access through"} <time dateTime={learningExpiry}>{learningExpiry}</time>
+                </p>}
+                <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4">
+                  <ActionDialog label="Edit batch" title={`Edit ${batch.name}`} icon="edit">
+                    <CreateBatchForm id={batch.id} existing={batch} />
+                  </ActionDialog>
+                  {batch.defaultLearningExpiry && <ActionDialog label="Learning access" title="Learning access expiry" icon="date">
+                    <LearningExtensionForm batchId={batch.id} until={batch.learningAccessUntil} defaultExpiry={batch.defaultLearningExpiry} />
+                  </ActionDialog>}
+                  <ActionDialog label="Delete batch" title={`Delete ${batch.name}`} icon="remove" tone="danger">
+                    {batch.endsOn < today && <a href={`/teaching/export/${batch.id}`} download
+                      className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline">Download Excel report</a>}
+                    {byBatch.get(batch.id)?.approvedAt ? <p className="mt-3 text-sm font-medium">Approved. Permanent deletion pending.</p>
+                      : byBatch.get(batch.id)?.requestedAt ? <p className="mt-3 text-sm font-medium">Awaiting technical administrator approval.</p>
+                        : byBatch.get(batch.id)?.canDeleteUnused ? <>
+                          <p className="mt-2 text-sm">This batch is unused. Deleting it removes its setup from the database.</p>
+                          <BatchDeletionForm batchId={batch.id} name={batch.name} unused />
+                        </> : batch.endsOn < today && byBatch.get(batch.id)?.canRequest ? <>
+                          <p className="mt-2 text-sm">Save the workbook before requesting deletion of the batch, its student records, and related files.</p>
+                          <BatchDeletionForm batchId={batch.id} name={batch.name} />
+                        </> : <p className="mt-3 text-sm">{!requests.success ? "Deletion is unavailable right now."
+                          : batch.endsOn < today ? "You can request deletion once a new batch starts."
+                            : "Batches with linked records require administrator review. The Excel report is available after the batch ends."}</p>}
+                  </ActionDialog>
+                </div>
+              </article>
+            );
+          })}
         </section>
         <section className="rounded-2xl border border-border bg-card p-5 shadow-sm">
           <h2 className="mb-4 text-xl font-semibold">Create a batch</h2>

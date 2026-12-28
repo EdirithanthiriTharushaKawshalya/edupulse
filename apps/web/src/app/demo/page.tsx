@@ -7,7 +7,7 @@ export default async function DemoPage({ searchParams }: {
 }) {
   if (process.env.NODE_ENV === "development" && process.env.EDUPULSE_DEMO_MODE === "true") {
     const [{ role }, { DemoWorkspace }] = await Promise.all([searchParams, import("@edupulse/ui/demo")]);
-    return <DemoWorkspace initialRole={role} />;
+    return <div className="web-demo px-3 py-5 sm:px-6 sm:py-8"><DemoWorkspace initialRole={role} /></div>;
   }
 
   notFound();

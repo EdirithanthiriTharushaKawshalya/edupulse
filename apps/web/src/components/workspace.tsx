@@ -1,6 +1,6 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import Image from "next/image";
-import { LogOut } from "lucide-react";
+import { GraduationCap, LogOut } from "lucide-react";
 import type { ReactNode } from "react";
 import { logoutAction } from "@/lib/auth/actions";
 import { WorkspaceNav } from "./workspace-nav";
@@ -17,30 +17,30 @@ export function Workspace({ role, children }: {
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-dvh bg-[#f4f6fa] lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)]">
-      <aside className="bg-[#102039] text-slate-200 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col">
-        <div className="flex items-center justify-between px-4 py-4 lg:px-6 lg:py-7">
-          <Link href="/" className="flex items-center gap-3 text-lg font-bold tracking-tight text-white">
-            <Image src="/edupulse-mark.png" width={36} height={36} alt="" unoptimized className="rounded-lg" />
+    <div className="web-workspace mx-auto grid min-h-dvh max-w-[112rem] content-start gap-4 p-3 sm:p-5 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6 lg:p-6">
+      <aside className="web-glass rounded-[1.75rem] p-2.5 lg:sticky lg:top-6 lg:flex lg:max-h-[calc(100dvh-3rem)] lg:min-h-[min(44rem,calc(100dvh-3rem))] lg:flex-col lg:overflow-y-auto">
+        <div className="flex items-center justify-between gap-2 px-2 pb-3 pt-1 lg:px-3 lg:pb-6 lg:pt-3">
+          <Link href="/" className="flex min-h-11 items-center gap-2.5 text-xl font-semibold tracking-tight">
+            <Image src="/edupulse-mark.png" width={36} height={36} alt="" unoptimized className="rounded-full grayscale" />
             EduPulse
           </Link>
-          <span className="text-xs text-slate-300 lg:hidden">{roleLabels[role]}</span>
+          <span className="text-right text-xs text-muted-foreground lg:hidden">{roleLabels[role]}</span>
         </div>
         <WorkspaceNav role={role} />
-        <form action={logoutAction} className="border-t border-white/10 px-3 py-1 lg:mt-auto lg:px-4 lg:py-4">
-          <button className="inline-flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium hover:bg-white/8 hover:text-white focus-visible:outline-2 focus-visible:outline-teal-200">
+        <form action={logoutAction} className="mt-2 border-t border-border pt-2 lg:mt-auto">
+          <button className="inline-flex min-h-11 w-full items-center gap-3 rounded-full px-3 text-sm font-medium hover:bg-muted">
             <LogOut size={17} aria-hidden />Sign out
           </button>
         </form>
       </aside>
       <main className="min-w-0">
-        <div className="border-b border-slate-200 bg-white px-5 py-4 sm:px-8">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 text-sm">
-            <span className="font-semibold text-slate-800">O/L Mathematics</span>
-            <span className="hidden text-slate-600 lg:inline">{roleLabels[role]}</span>
-          </div>
+        <div className="web-glass flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-[1.5rem] px-4 py-2 sm:px-5">
+          <span className="flex items-center gap-2 text-sm font-semibold">
+            <GraduationCap size={18} aria-hidden /> O/L Mathematics
+          </span>
+          <span className="hidden rounded-full bg-white px-3 py-1.5 text-xs font-medium lg:inline">{roleLabels[role]}</span>
         </div>
-        <div className="mx-auto max-w-6xl px-5 pb-10 pt-7 sm:px-8 sm:pt-10">
+        <div className="mx-auto max-w-[88rem] px-1 pb-10 pt-5 sm:px-2 sm:pt-8">
           {children}
         </div>
       </main>
@@ -48,13 +48,17 @@ export function Workspace({ role, children }: {
   );
 }
 
-export function WorkspaceHeading({ children, featured = false }: { children: ReactNode; featured?: boolean }) {
-  if (featured) {
-    return (
-      <header className="student-study-banner mb-6 flex min-h-32 items-end overflow-hidden rounded-2xl bg-[#102039] p-5 text-white sm:mb-8 sm:min-h-44 sm:p-7">
-        <h1 className="max-w-md text-3xl font-bold tracking-tight sm:text-4xl">{children}</h1>
-      </header>
-    );
-  }
-  return <h1 className="mb-6 text-3xl font-bold tracking-tight text-[#102039] sm:mb-8 sm:text-4xl">{children}</h1>;
+export function WorkspaceHeading({ children, featured = false, action }: {
+  children: ReactNode;
+  featured?: boolean;
+  action?: ReactNode;
+}) {
+  return (
+    <header className={featured
+      ? "web-study-art student-study-banner mb-6 flex min-h-48 flex-col items-start justify-end gap-5 rounded-[1.75rem] p-6 text-white sm:mb-8 sm:min-h-64 sm:p-8"
+      : "mb-6 px-1 py-2 sm:mb-8"}>
+      <h1 className="max-w-3xl break-words text-[clamp(2rem,4vw,3.75rem)] leading-[1.04] font-semibold tracking-[-0.05em]">{children}</h1>
+      {action}
+    </header>
+  );
 }

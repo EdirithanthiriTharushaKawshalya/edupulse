@@ -111,7 +111,7 @@ export function ClassResourceForm({ id, upcoming, url, title, description, expir
 
       {upcoming ? (
 
-        <Button type="submit" name="operation" value="cancel" disabled={pending}>Confirm class cancellation</Button>
+        <Button type="submit" name="operation" value="cancel" disabled={pending} className="web-action" data-tone="danger">Confirm class cancellation</Button>
 
       ) : (
 
@@ -131,9 +131,9 @@ export function ClassResourceForm({ id, upcoming, url, title, description, expir
 
           <div className="flex flex-wrap gap-2">
 
-            <Button type="submit" name="operation" value="save" disabled={pending}>Save recording</Button>
+            <Button type="submit" name="operation" value="save" disabled={pending} className="web-action" data-tone="positive">Save recording</Button>
 
-            {url && <Button type="submit" name="operation" value="remove" disabled={pending} formNoValidate className="border border-border bg-card text-primary">Remove recording</Button>}
+            {url && <Button type="submit" name="operation" value="remove" disabled={pending} formNoValidate className="web-action" data-tone="danger">Remove recording</Button>}
 
           </div>
 
@@ -282,7 +282,7 @@ export function AddZoomSessionForm({ id, batches, selected, startsAt }: {
       <input name="startsAt" type="datetime-local" className={field} defaultValue={startsAt} required />
     </label>
     <label className="grid gap-1 text-sm">Zoom meeting link<input type="url" name="url" className={field} required /></label>
-    <Button type="submit" disabled={pending}>{pending ? "Sharing..." : "Share Zoom session"}</Button>
+    <Button type="submit" disabled={pending} className="web-action" data-tone="positive">{pending ? "Sharing..." : "Share Zoom session"}</Button>
     {state.message && <p role="status" className="text-sm">{state.message}</p>}
   </form>;
 }

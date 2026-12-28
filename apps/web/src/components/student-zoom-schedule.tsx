@@ -19,10 +19,10 @@ export async function StudentZoomSchedule({ actor, past }: { actor: { id: string
   return <section>
     <WorkspaceHeading>Zoom classes</WorkspaceHeading>
     <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-border">
-      <nav aria-label="Class views" className="flex gap-2">
+      <nav aria-label="Class views" className="web-switcher">
         {[{ label: "Upcoming", href: "/zoom", current: !past }, { label: "Class history", href: "/zoom?view=finished", current: past }]
           .map(({ label, href, current }) => <Link key={href} href={href} aria-current={current ? "page" : undefined}
-            className={`inline-flex min-h-11 items-center border-b-2 px-3 text-sm font-semibold ${current ? "border-primary text-primary" : "border-transparent text-muted-foreground"}`}>{label}</Link>)}
+            className="web-action">{label}</Link>)}
       </nav>
       <Link href="/recordings" className="py-3 text-sm font-medium text-primary underline">Browse recordings</Link>
     </div>
@@ -32,7 +32,7 @@ export async function StudentZoomSchedule({ actor, past }: { actor: { id: string
           <p className="text-sm text-muted-foreground">{item.batch} · {states[item.state]}</p>
           <h2 className="mt-1 break-words text-lg font-semibold">{item.title}</h2>
           <time className="text-sm text-muted-foreground" dateTime={item.starts_at}>{date.format(new Date(item.starts_at))}</time>
-          {item.meeting_url && <a href={item.meeting_url} target="_blank" rel="noreferrer" className="mt-3 block w-fit py-2 text-sm font-semibold text-primary underline">Join Zoom</a>}
+          {item.meeting_url && <a href={item.meeting_url} target="_blank" rel="noreferrer" className="web-action mt-3" data-tone="positive">Join Zoom</a>}
         </li>
       ))}</ul> : <p className="text-sm text-muted-foreground">{past ? "No completed or cancelled classes yet." : "No Zoom sessions are available to you right now."}</p>
     )}

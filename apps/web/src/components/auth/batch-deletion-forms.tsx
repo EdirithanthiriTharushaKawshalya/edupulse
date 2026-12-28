@@ -16,7 +16,7 @@ export function BatchDeletionForm({ batchId, name, unused = false }: { batchId: 
       Type <strong>{name}</strong> to confirm
       <input name="name" autoComplete="off" maxLength={120} required className="min-h-11 rounded-lg border border-border px-3" />
     </label>
-    <Button type="submit" disabled={pending} className="w-fit">{pending ? "Working..." : unused ? "Permanently delete batch" : "Request deletion"}</Button>
+    <Button type="submit" disabled={pending} className="web-action" data-tone="danger">{pending ? "Working..." : unused ? "Permanently delete batch" : "Request deletion"}</Button>
     {state.message && <p role="status" className="text-sm">{state.message}</p>}
   </form>;
 }
